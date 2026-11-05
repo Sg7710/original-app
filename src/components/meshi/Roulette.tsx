@@ -36,7 +36,7 @@ const LAPS = 10;
 const SPIN_MS = 6000;
 
 function canGo(status: OpenStatus) {
-  return status === "open" || status === "soon";
+  return status === "open" || status === "closing" || status === "soon";
 }
 
 /**

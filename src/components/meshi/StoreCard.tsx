@@ -2,16 +2,34 @@
 
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
 import type { Store } from "@/types/store";
-import { opensAtText, PRICE_TIER_COLORS, PRICE_UNKNOWN_COLOR } from "@/lib/meshi/derived";
+import { clockText, PRICE_TIER_COLORS, PRICE_UNKNOWN_COLOR } from "@/lib/meshi/derived";
 import { TravelTime } from "./TravelTime";
 import { openStatus, type OpenStatus } from "@/lib/meshi/open-status";
 
 const OPEN_STATUS_TEXT: Record<OpenStatus, string> = {
   open: "営業中",
+  closing: "まもなく閉店",
   soon: "まもなく開店",
   unknown: "営業時間不明",
   closed: "営業時間外",
 };
+
+/** 写真の左下に出す「まもなく開店 17:30」「まもなく閉店 21:00」。それ以外は出さない。 */
+function timeBadge(store: Store, status: OpenStatus): { text: string; className: string } | null {
+  if (status === "soon" && store.opensAt) {
+    return {
+      text: `まもなく開店 ${clockText(store.opensAt)}`,
+      className: "bg-accent text-text-primary",
+    };
+  }
+  if (status === "closing" && store.closesAt) {
+    return {
+      text: `まもなく閉店 ${clockText(store.closesAt)}`,
+      className: "bg-[#E8663D] text-white",
+    };
+  }
+  return null;
+}
 
 export interface StoreCardHandle {
   commit: (direction: "like" | "pass") => void;
@@ -137,6 +155,10 @@ export const StoreCard = forwardRef<StoreCardHandle, StoreCardProps>(function St
   const mask = photoBox ? edgeFadeMask(photoBox) : undefined;
 
   const isTop = position === 0;
+  // 営業状況はカードが出た時刻で決める(スワイプする間くらいでは変わらないので十分)
+  const [shownAt] = useState(() => Date.now());
+  const status = openStatus(store, shownAt);
+  const badge = timeBadge(store, status);
 
   // Keyboard users tab/focus onto whichever card is currently on top; when a
   // card becomes the top card (after the previous one is swiped away), move
@@ -358,7 +380,7 @@ export const StoreCard = forwardRef<StoreCardHandle, StoreCardProps>(function St
         zIndex: 10 - position,
       }}
       tabIndex={isTop ? 0 : -1}
-      aria-label={`${store.name}。${store.opensAt ? `${opensAtText(store.opensAt)}。` : ""}右矢印キーで食べたいに追加、左矢印キーでパス${photos.length > 1 ? `、上下の矢印キーで写真を切り替え(${shownPhoto + 1}/${photos.length}枚目)` : ""}`}
+      aria-label={`${store.name}。${badge ? `${badge.text}。` : ""}右矢印キーで食べたいに追加、左矢印キーでパス${photos.length > 1 ? `、上下の矢印キーで写真を切り替え(${shownPhoto + 1}/${photos.length}枚目)` : ""}`}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
@@ -444,9 +466,9 @@ export const StoreCard = forwardRef<StoreCardHandle, StoreCardProps>(function St
           {/* 写真の下側: 開店時刻と撮影者名、その下に何枚目かのバー */}
           <div className="pointer-events-none absolute inset-x-3 bottom-2.5 flex flex-col gap-1.5">
             <div className="flex items-end justify-between gap-2">
-              {store.opensAt ? (
-                <span className="rounded-[11px] bg-accent px-2.5 py-1 text-xs font-bold text-text-primary">
-                  {opensAtText(store.opensAt)}
+              {badge ? (
+                <span className={`rounded-[11px] px-2.5 py-1 text-xs font-bold ${badge.className}`}>
+                  {badge.text}
                 </span>
               ) : (
                 <span />
@@ -490,11 +512,7 @@ export const StoreCard = forwardRef<StoreCardHandle, StoreCardProps>(function St
         <div className="flex flex-col gap-1 px-5 py-4">
           <h2 className="text-[26px] font-black leading-tight text-text-primary">{store.name}</h2>
           <p className="font-mono text-sm text-text-secondary">
-            {showTravelTime ? (
-              <TravelTime store={store} />
-            ) : (
-              OPEN_STATUS_TEXT[openStatus(store, Date.now())]
-            )}
+            {showTravelTime ? <TravelTime store={store} /> : OPEN_STATUS_TEXT[status]}
             {store.price ? ` / ${store.price}` : ""}
           </p>
         </div>

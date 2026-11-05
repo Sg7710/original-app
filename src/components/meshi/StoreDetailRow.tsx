@@ -1,7 +1,7 @@
 "use client";
 
 import type { Store } from "@/types/store";
-import { directionsUrl } from "@/lib/meshi/derived";
+import { clockText, directionsUrl } from "@/lib/meshi/derived";
 import { TravelTime } from "./TravelTime";
 import { useAccount } from "@/hooks/useAccount";
 import type { OpenStatus } from "@/lib/meshi/open-status";
@@ -57,6 +57,11 @@ export const OPEN_STATUS_LOOK: Record<
     background: "#FFFFFF",
     border: "rgba(62,158,104,0.45)",
     badge: { label: "営業中", className: "bg-[#E3F3EA] text-[#2E7D4F]" },
+  },
+  closing: {
+    background: "#FFF4EE",
+    border: "rgba(232,102,61,0.45)",
+    badge: { label: "まもなく閉店", className: "bg-[#FCE1D4] text-[#B4471F]" },
   },
   soon: {
     background: "#FFF8E8",
@@ -128,6 +133,8 @@ export function StoreDetailRow({
               className={`w-fit whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] font-bold ${OPEN_STATUS_LOOK[status].badge!.className}`}
             >
               {OPEN_STATUS_LOOK[status].badge!.label}
+              {status === "closing" && store.closesAt && ` ${clockText(store.closesAt)}`}
+              {status === "soon" && store.opensAt && ` ${clockText(store.opensAt)}`}
             </p>
           )}
           <p className="font-mono text-[11px] text-text-secondary">

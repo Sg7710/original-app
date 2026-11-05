@@ -53,10 +53,10 @@ export function priceTierColor(tier: 1 | 2 | 3 | 4 | null): string {
   return tier ? PRICE_TIER_COLORS[tier].bg : PRICE_UNKNOWN_COLOR;
 }
 
-/** "17:30開店" for a store that opens later, using the device's local time. */
-export function opensAtText(opensAt: string): string {
-  const d = new Date(opensAt);
-  return `${d.getHours()}:${String(d.getMinutes()).padStart(2, "0")}開店`;
+/** "17:30" in the device's local time. */
+export function clockText(iso: string): string {
+  const d = new Date(iso);
+  return `${d.getHours()}:${String(d.getMinutes()).padStart(2, "0")}`;
 }
 
 const GOOGLE_TRAVEL_MODE: Record<TravelMode, string> = {

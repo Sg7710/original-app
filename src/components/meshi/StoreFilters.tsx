@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import type { Store } from "@/types/store";
 import type { MaxPriceTier } from "@/hooks/useAccount";
 import { PRICE_TIER_COLORS } from "@/lib/meshi/derived";
-import { OPEN_STATUS_RANK, openStatus, type OpenStatus } from "@/lib/meshi/open-status";
+import { isOpenNow, OPEN_STATUS_RANK, openStatus, type OpenStatus } from "@/lib/meshi/open-status";
 import { PRICE_OPTIONS } from "./SearchConditions";
 
 /** オン/オフで切り替えるフィルターのボタン。 */
@@ -53,7 +53,7 @@ export function useStoreFilters() {
 
   function apply(stores: Store[]): Store[] {
     let result = stores;
-    if (openOnly) result = result.filter((s) => statusOf(s) === "open");
+    if (openOnly) result = result.filter((s) => isOpenNow(statusOf(s)));
     // 価格が分からない店は、スワイプの予算と同じく条件に関係なく残す。
     if (maxPriceTier !== null) {
       result = result.filter((s) => s.priceTier === null || s.priceTier <= maxPriceTier);
