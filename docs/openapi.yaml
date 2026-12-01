@@ -9,7 +9,8 @@ info:
        Google Places / Routes を呼ぶ窓口。Googleの鍵をブラウザに渡さないためにサーバー側に置いています。
        実装: `src/app/api/**/route.ts`
     2. **DB API**（Supabase が自動で用意する `/rest/v1/...`）
-       食べたいリストといいね履歴の保存先。テーブルは `supabase/schema.sql`。
+       食べたいリスト(と投票)の保存先。テーブルは `supabase/schema.sql`。
+       いいね履歴(like_history)はテーブルだけ用意してあり、現在アプリは端末の localStorage を使っている。
        自分でAPIを書く必要はなく、ブラウザから `supabase-js` で直接読み書きします。
        「本人の行しか触れない」はDB側のRLSで守られています。
 
@@ -26,7 +27,7 @@ tags:
   - name: 食べたいリスト
     description: DB の favorites テーブル（Supabase）
   - name: いいね履歴
-    description: DB の like_history テーブル（Supabase）
+    description: DB の like_history テーブル（Supabase）。現在は未使用(端末間の同期用に予約)
 
 paths:
   # ───────────────────────── お店API（Next.js） ─────────────────────────
@@ -35,8 +36,9 @@ paths:
       tags: [お店]
       summary: 近くのお店を探す
       description: |
-        現在地のまわりで、今開いている店（と1時間以内に開く店）を最大20件返します。
-        半径1500mで0件だったときは、自動で3000mに広げてもう一度探します。
+        選んだ移動手段と時間（例：徒歩10分）で行ける、今開いている店（と30分以内に開く店）を返します。
+        時間から決めた半径で探し、Routes API の実際の経路の時間が、選んだ時間を超える店は外します。
+        0件でも自動では広げません（画面の「もっとお店を見てみよう」で次の時間に広げます）。
         アプリを開いたときに1回だけ呼びます。
       requestBody:
         required: true
@@ -44,15 +46,18 @@ paths:
           application/json:
             schema:
               type: object
-              required: [lat, lng]
+              required: [lat, lng, mode, minutes]
               properties:
                 lat: { type: number, description: 緯度, example: 36.0623 }
                 lng: { type: number, description: 経度, example: 136.2232 }
-                radius:
+                mode:
+                  type: string
+                  enum: [walk, bike, car]
+                  description: 移動手段
+                minutes:
                   type: integer
-                  enum: [1500, 3000, 5000]
-                  default: 1500
-                  description: 探す半径（メートル）
+                  enum: [5, 10, 15, 20, 30]
+                  description: 何分で行ける店か。徒歩・自転車は 5/10/15/20、車は 5/10/20/30
       responses:
         "200":
           description: 見つかったお店
@@ -60,15 +65,17 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [stores, radius]
+                required: [stores, reach]
                 properties:
                   stores:
                     type: array
-                    maxItems: 20
                     items: { $ref: "#/components/schemas/Store" }
-                  radius:
-                    type: integer
-                    description: 実際に使った半径。自動で広げたときは 3000 になる
+                  reach:
+                    type: object
+                    description: 探した移動手段と時間（リクエストと同じ）
+                    properties:
+                      mode: { type: string, enum: [walk, bike, car] }
+                      minutes: { type: integer }
         "400": { $ref: "#/components/responses/BadRequest" }
         "502": { $ref: "#/components/responses/UpstreamError" }
 
@@ -228,6 +235,7 @@ paths:
           project: { default: your-project-ref }
     get:
       tags: [いいね履歴]
+      deprecated: true
       summary: 自分のいいね履歴を取る（直近7日・最大30件）
       description: |
         supabase-js:
@@ -254,6 +262,7 @@ paths:
         "401": { $ref: "#/components/responses/NotLoggedIn" }
     post:
       tags: [いいね履歴]
+      deprecated: true
       summary: いいねを記録する
       description: |
         右スワイプのたびに1行追加します（同じ店でも毎回）。
@@ -279,6 +288,7 @@ paths:
         "401": { $ref: "#/components/responses/NotLoggedIn" }
     delete:
       tags: [いいね履歴]
+      deprecated: true
       summary: 7日より古い記録を消す
       description: |
         履歴を開いたついでに呼ぶ掃除用。
