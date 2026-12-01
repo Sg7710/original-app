@@ -1,28 +1,19 @@
 "use client";
 
 import { useState } from "react";
-import {
-  saveSettings,
-  useAccount,
-  type MaxPriceTier,
-  type SearchRadius,
-  type TravelMode,
-  saveTravelMode,
-} from "@/hooks/useAccount";
+import { saveSettings, useAccount, type MaxPriceTier, type TravelMode } from "@/hooks/useAccount";
 import { PRICE_TIER_COLORS } from "@/lib/meshi/derived";
 import type { DeckKind } from "@/lib/meshi/open-status";
+import {
+  closestMinutes,
+  radiusText,
+  REACH_OPTIONS,
+  TRAVEL_MODE_EMOJI,
+  TRAVEL_MODE_LABEL,
+  type TravelMinutes,
+} from "@/lib/meshi/reach";
 
-const RADIUS_OPTIONS: { value: SearchRadius; label: string }[] = [
-  { value: 1500, label: "1.5km" },
-  { value: 3000, label: "3km" },
-  { value: 5000, label: "5km" },
-];
-
-const TRAVEL_OPTIONS: { value: TravelMode; label: string }[] = [
-  { value: "walk", label: "徒歩" },
-  { value: "bike", label: "自転車" },
-  { value: "car", label: "車" },
-];
+const TRAVEL_MODES: TravelMode[] = ["walk", "bike", "car"];
 
 export const PRICE_OPTIONS: { value: MaxPriceTier; label: string; dots: (1 | 2 | 3 | 4)[] }[] = [
   { value: 1, label: "〜¥2,000", dots: [1] },
@@ -83,10 +74,6 @@ function DeckKindChecks({
   );
 }
 
-export function radiusLabel(radiusM: number): string {
-  return `${radiusM / 1000}km`;
-}
-
 export function priceLimitLabel(tier: MaxPriceTier): string {
   return PRICE_OPTIONS.find((o) => o.value === tier)?.label ?? "上限なし";
 }
@@ -137,19 +124,20 @@ function Segmented<T>({
 /**
  * Distance + budget pickers, shared by the プロフィール tab and the conditions
  * sheet. Picks are a draft — nothing is saved or searched until
- * 「この条件でお店を探す」. `radiusValue` is the distance to start from (it may
+ * 「この条件でお店を探す」. `minutesValue` is the time to start from (it may
  * have been widened just for this session via 「もっとお店を見てみよう」).
  */
 export function SearchConditionsFields({
-  radiusValue,
+  minutesValue,
   onApplied,
 }: {
-  radiusValue?: number;
+  minutesValue?: TravelMinutes;
   onApplied: () => void;
 }) {
   const account = useAccount();
-  const [draftRadius, setDraftRadius] = useState<SearchRadius>(
-    (radiusValue ?? account.settings.radiusM) as SearchRadius,
+  const [draftMode, setDraftMode] = useState<TravelMode>(account.settings.travelMode);
+  const [draftMinutes, setDraftMinutes] = useState<TravelMinutes>(
+    minutesValue ?? account.settings.travelMinutes,
   );
   const [draftTier, setDraftTier] = useState<MaxPriceTier>(account.settings.maxPriceTier);
   const [draftKinds, setDraftKinds] = useState(account.settings.deckKinds);
@@ -161,9 +149,10 @@ export function SearchConditionsFields({
     setError(false);
     try {
       await saveSettings({
-        radiusM: draftRadius,
+        ...account.settings,
+        travelMinutes: draftMinutes,
         maxPriceTier: draftTier,
-        travelMode: account.settings.travelMode,
+        travelMode: draftMode,
         deckKinds: draftKinds,
       });
       onApplied();
@@ -177,21 +166,39 @@ export function SearchConditionsFields({
   return (
     <>
       <Segmented
-        label="移動手段（お店までの時間の目安）"
-        value={account.settings.travelMode}
+        label="移動手段"
+        value={draftMode}
         onChange={(mode) => {
-          setError(false);
-          // 表示が変わるだけなので、押したらすぐ保存する(探し直さない)
-          saveTravelMode(mode).catch(() => setError(true));
+          setDraftMode(mode);
+          // 同じ時間のまま(車に15分はないので、そのときは近い時間に合わせる)
+          setDraftMinutes((m) => closestMinutes(mode, m));
         }}
-        options={TRAVEL_OPTIONS.map((o) => ({ ...o, key: o.value }))}
+        options={TRAVEL_MODES.map((mode) => ({
+          key: mode,
+          value: mode,
+          label: `${TRAVEL_MODE_EMOJI[mode]} ${TRAVEL_MODE_LABEL[mode]}`,
+        }))}
       />
-      <Segmented
-        label="探す距離（半径）"
-        value={draftRadius}
-        onChange={setDraftRadius}
-        options={RADIUS_OPTIONS.map((o) => ({ ...o, key: String(o.value) }))}
-      />
+      <div className="flex flex-col gap-1">
+        <Segmented
+          label="何分で行けるお店？"
+          value={draftMinutes}
+          onChange={setDraftMinutes}
+          options={REACH_OPTIONS[draftMode].map((o) => ({
+            key: String(o.minutes),
+            value: o.minutes,
+            label: `${o.minutes}分`,
+          }))}
+        />
+        <p className="text-[11px] text-text-tertiary">
+          半径
+          {radiusText(
+            REACH_OPTIONS[draftMode].find((o) => o.minutes === draftMinutes)?.radiusM ?? 0,
+          )}
+          で探して、Google マップの経路で{draftMinutes}分を超えるお店は外します
+          {draftMode === "bike" && "（自転車は、徒歩の道のりを時速15kmで計算）"}
+        </p>
+      </div>
       <Segmented
         label="予算の上限"
         value={draftTier}
@@ -260,10 +267,10 @@ export function SlidersIcon() {
 
 /** Bottom sheet with only the distance + budget pickers, opened from the swipe header. */
 export function ConditionsSheet({
-  radiusValue,
+  minutesValue,
   onClose,
 }: {
-  radiusValue: number;
+  minutesValue: TravelMinutes;
   onClose: () => void;
 }) {
   return (
@@ -291,7 +298,7 @@ export function ConditionsSheet({
             閉じる
           </button>
         </div>
-        <SearchConditionsFields radiusValue={radiusValue} onApplied={onClose} />
+        <SearchConditionsFields minutesValue={minutesValue} onApplied={onClose} />
       </div>
     </div>
   );

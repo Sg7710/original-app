@@ -4,13 +4,21 @@ export function distText(meters: number): string {
   return meters >= 1000 ? `約${(meters / 1000).toFixed(1)}km` : `約${Math.round(meters)}m`;
 }
 
-const TRAVEL_LABEL: Record<TravelMode, string> = { walk: "徒歩", bike: "自転車", car: "車" };
+const TRAVEL_LABEL: Record<TravelMode, string> = {
+  walk: "徒歩",
+  bike: "自転車",
+  car: "車",
+};
 
 /**
  * 移動の速さ(m/分)。どれも Routes API を使わない目安。徒歩は不動産表示と同じ80m/分、
  * 自転車は時速15km、車は信号や混み具合を見込んだ街中の時速24km。
  */
-const TRAVEL_METERS_PER_MINUTE: Record<TravelMode, number> = { walk: 80, bike: 250, car: 400 };
+const TRAVEL_METERS_PER_MINUTE: Record<TravelMode, number> = {
+  walk: 80,
+  bike: 250,
+  car: 400,
+};
 
 /** "約1時間5分" / "約12分" / "約2時間". */
 export function durationText(minutes: number): string {
@@ -108,8 +116,13 @@ export function straightDistance(
  * Swipe order: stores open now first (shuffled), then stores that open soon,
  * earliest opening first.
  */
-export function orderForDeck<T extends { opensAt: string | null }>(stores: T[]): T[] {
-  const openNow = shuffle(stores.filter((s) => s.opensAt === null));
+export function orderForDeck<T extends { opensAt: string | null }>(
+  stores: T[],
+  /** false: keep the given order (Grill me — best matches first) instead of shuffling. */
+  shuffleOpen = true,
+): T[] {
+  const open = stores.filter((s) => s.opensAt === null);
+  const openNow = shuffleOpen ? shuffle(open) : open;
   const opensSoon = stores
     .filter((s) => s.opensAt !== null)
     .sort((a, b) => Date.parse(a.opensAt!) - Date.parse(b.opensAt!));

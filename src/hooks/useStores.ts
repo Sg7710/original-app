@@ -6,6 +6,8 @@ import { MOVE_THRESHOLD_M, type Coords } from "./useLocation";
 import { isMockStores } from "@/lib/meshi/dev-mode";
 import { MOCK_STORES } from "@/lib/meshi/mock-stores";
 import { straightDistance } from "@/lib/meshi/derived";
+import type { Reach } from "@/lib/meshi/reach";
+import { seedTravelMinutes } from "./useTravelTime";
 
 export type StoresStatus = "idle" | "loading" | "success" | "error";
 
@@ -22,8 +24,6 @@ const NO_STORES: Store[] = [];
 
 interface StoresResult {
   stores: Store[];
-  /** The radius actually searched — the server widens 1500m→3000m when nothing is nearby. */
-  radius: number;
 }
 
 /**
@@ -33,8 +33,8 @@ interface StoresResult {
  */
 // お店のデータの形を変えたら番号を上げる(古い形で保存された結果を使わないため)。
 // v2: 営業中かどうか(openNow)を追加。v3: 公式ホームページ(websiteUrl)を追加。
-// v4: 閉店時刻(closesAt)を追加。
-const CACHE_KEY = "meshi:lastSearch:v4";
+// v4: 閉店時刻(closesAt)を追加。v5: 「移動手段＋何分」で探し、本当の移動時間(travelMinutes)を追加。
+const CACHE_KEY = "meshi:lastSearch:v5";
 const CACHE_TTL_MS = 30 * 60 * 1000;
 
 interface CachedSearch {
@@ -44,7 +44,7 @@ interface CachedSearch {
   result: StoresResult;
 }
 
-/** 探した半径ごとに1件ずつ(「範囲を広げて探す」で上書きされないように)。 */
+/** 探した「移動手段＋何分」ごとに1件ずつ(「範囲を広げて探す」で上書きされないように)。 */
 type SearchCache = Record<string, CachedSearch>;
 
 function readCache(): SearchCache {
@@ -56,22 +56,24 @@ function readCache(): SearchCache {
   }
 }
 
-function findCached(coords: Coords, radius: number): StoresResult | null {
-  const hit = readCache()[radius];
+const reachKey = (reach: Reach) => `${reach.mode}:${reach.minutes}`;
+
+function findCached(coords: Coords, reach: Reach): StoresResult | null {
+  const hit = readCache()[reachKey(reach)];
   if (!hit || !hit.result || !Array.isArray(hit.result.stores)) return null;
   if (Date.now() - hit.savedAt > CACHE_TTL_MS) return null;
   if (straightDistance(hit, coords) >= MOVE_THRESHOLD_M) return null;
   return hit.result;
 }
 
-function saveCache(coords: Coords, radius: number, result: StoresResult) {
+function saveCache(coords: Coords, reach: Reach, result: StoresResult) {
   const now = Date.now();
   const cache = readCache();
   // 期限切れは掃除してから書く
   for (const key of Object.keys(cache)) {
     if (now - cache[key].savedAt > CACHE_TTL_MS) delete cache[key];
   }
-  cache[radius] = { lat: coords.lat, lng: coords.lng, savedAt: now, result };
+  cache[reachKey(reach)] = { lat: coords.lat, lng: coords.lng, savedAt: now, result };
   try {
     window.sessionStorage.setItem(CACHE_KEY, JSON.stringify(cache));
   } catch {
@@ -79,40 +81,43 @@ function saveCache(coords: Coords, radius: number, result: StoresResult) {
   }
 }
 
-async function searchStores(coords: Coords, radius: number): Promise<StoresResult> {
-  const cached = findCached(coords, radius);
-  if (cached) return cached;
-  const result = await fetchStoresFromApi(coords.lat, coords.lng, radius);
-  saveCache(coords, radius, result);
+async function searchStores(coords: Coords, reach: Reach): Promise<StoresResult> {
+  const cached = findCached(coords, reach);
+  const result = cached ?? (await fetchStoresFromApi(coords, reach));
+  if (!cached) saveCache(coords, reach, result);
+  seedTravelMinutes(coords, reach.mode, result.stores);
   return result;
 }
 
-async function fetchStoresFromApi(lat: number, lng: number, radius: number): Promise<StoresResult> {
+async function fetchStoresFromApi(coords: Coords, reach: Reach): Promise<StoresResult> {
   const res = await fetch("/api/stores", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ lat, lng, radius }),
+    body: JSON.stringify({
+      lat: coords.lat,
+      lng: coords.lng,
+      mode: reach.mode,
+      minutes: reach.minutes,
+    }),
   });
   if (!res.ok) throw new Error(`status ${res.status}`);
   return (await res.json()) as StoresResult;
 }
 
 /**
- * Fetches stores within `radius` of `coords` via SWR. Pass `radius: null` to
- * skip fetching. With mock stores on (see isMockStores()), returns MOCK_STORES
+ * Fetches stores reachable within `reach` (e.g. walk 10 min) of `coords` via SWR.
+ * Pass `reach: null` to skip fetching. With mock stores on (see isMockStores()), returns MOCK_STORES
  * instead of calling the paid Places/Routes APIs. A search from (almost) the
  * same place within the last 30 minutes is reused instead of paid for again.
  */
-export function useStores(coords: Coords | null, radius: number | null) {
+export function useStores(coords: Coords | null, reach: Reach | null) {
   const mock = isMockStores();
-  const key = coords && radius ? ["stores", coords.lat, coords.lng, radius, mock] : null;
+  const key =
+    coords && reach ? ["stores", coords.lat, coords.lng, reach.mode, reach.minutes, mock] : null;
 
   const { data, error, isLoading, mutate } = useSWR(
     key,
-    () =>
-      mock
-        ? Promise.resolve({ stores: MOCK_STORES, radius: radius! })
-        : searchStores(coords!, radius!),
+    () => (mock ? Promise.resolve({ stores: MOCK_STORES }) : searchStores(coords!, reach!)),
     FETCH_ONCE,
   );
 
@@ -127,7 +132,6 @@ export function useStores(coords: Coords | null, radius: number | null) {
   return {
     status,
     stores: data?.stores ?? NO_STORES,
-    radius: data?.radius ?? null,
     retry: () => mutate(),
   };
 }

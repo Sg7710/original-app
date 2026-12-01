@@ -4,19 +4,23 @@ import { useSyncExternalStore } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { isAuthBypassed } from "@/lib/meshi/dev-mode";
 import type { DeckKind } from "@/lib/meshi/open-status";
+import { DEFAULT_QUICK_PICKS, QUICK_PICK_IDS, type QuickPickId } from "@/lib/meshi/quick-picks";
+import { closestMinutes, DEFAULT_REACH, type TravelMinutes } from "@/lib/meshi/reach";
 
-export type SearchRadius = 1500 | 3000 | 5000;
 export type MaxPriceTier = 1 | 2 | 3 | null;
-/** お店までの時間を何で行く前提で出すか(表示と「経路」だけに使い、検索には影響しない)。 */
+/** お店まで何で行くか。探す範囲(travelMinutes と合わせて)と、カードの「◯分」に使う。 */
 export type TravelMode = "walk" | "bike" | "car";
 
 export interface SearchSettings {
-  radiusM: SearchRadius;
+  /** 何分で行けるお店を探すか(選べる時間は移動手段ごと、@/lib/meshi/reach) */
+  travelMinutes: TravelMinutes;
   /** Highest price band to show (see Store.priceTier); null = no limit. */
   maxPriceTier: MaxPriceTier;
   travelMode: TravelMode;
   /** スワイプに出すお店の種類(営業中・まもなく開店・まもなく閉店)。最低1つは true。 */
   deckKinds: Record<DeckKind, boolean>;
+  /** スワイプ画面の上に出す「あるある」ボタン(モーニング・ランチなど)。並び順もこの順 */
+  quickPicks: QuickPickId[];
 }
 
 export interface Account {
@@ -35,13 +39,13 @@ export const DEFAULT_DECK_KINDS: Record<DeckKind, boolean> = {
   closesSoon: false,
 };
 export const DEFAULT_SETTINGS: SearchSettings = {
-  radiusM: 1500,
+  travelMinutes: DEFAULT_REACH.minutes,
   maxPriceTier: null,
-  travelMode: "walk",
+  travelMode: DEFAULT_REACH.mode,
   deckKinds: DEFAULT_DECK_KINDS,
+  quickPicks: DEFAULT_QUICK_PICKS,
 };
 const TRAVEL_MODES: TravelMode[] = ["walk", "bike", "car"];
-const RADII: SearchRadius[] = [1500, 3000, 5000];
 const LOCAL_KEY = "meshi:account";
 
 const INITIAL: Account = {
@@ -66,15 +70,24 @@ function emit(next: Account) {
 
 function parseSettings(raw: unknown): SearchSettings {
   const s = (raw ?? {}) as Partial<SearchSettings>;
+  const travelMode = TRAVEL_MODES.includes(s.travelMode as TravelMode)
+    ? (s.travelMode as TravelMode)
+    : DEFAULT_REACH.mode;
   return {
-    radiusM: RADII.includes(s.radiusM as SearchRadius) ? (s.radiusM as SearchRadius) : 1500,
+    // 古い保存データ(km で選んでいたころ)は時間がないので、初めの10分にする
+    travelMinutes: closestMinutes(
+      travelMode,
+      typeof s.travelMinutes === "number" ? s.travelMinutes : DEFAULT_REACH.minutes,
+    ),
     maxPriceTier: [1, 2, 3].includes(s.maxPriceTier as number)
       ? (s.maxPriceTier as MaxPriceTier)
       : null,
-    travelMode: TRAVEL_MODES.includes(s.travelMode as TravelMode)
-      ? (s.travelMode as TravelMode)
-      : "walk",
+    travelMode,
     deckKinds: parseDeckKinds(s.deckKinds),
+    // まだ選んだことがない(古い保存データ)なら初めのボタン。全部オフ(空)はそのまま
+    quickPicks: Array.isArray(s.quickPicks)
+      ? QUICK_PICK_IDS.filter((id) => (s.quickPicks as unknown[]).includes(id))
+      : DEFAULT_QUICK_PICKS,
   };
 }
 
@@ -164,12 +177,9 @@ export async function saveSettings(settings: SearchSettings) {
   await persist(next);
 }
 
-/**
- * 移動手段だけをすぐ保存する。表示が変わるだけで探し直しは要らないので、
- * 「この条件でお店を探す」を待たずに反映する(距離・予算の下書きには触れない)。
- */
-export async function saveTravelMode(travelMode: TravelMode) {
-  await saveSettings({ ...cache.settings, travelMode });
+/** スワイプ画面の上に出すボタンをすぐ保存する(探し直しは要らない)。 */
+export async function saveQuickPicks(quickPicks: QuickPickId[]) {
+  await saveSettings({ ...cache.settings, quickPicks });
 }
 
 export async function saveDisplayName(displayName: string) {

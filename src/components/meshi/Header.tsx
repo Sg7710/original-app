@@ -2,12 +2,14 @@
 
 import type { LocationStatus } from "@/hooks/useLocation";
 import type { MaxPriceTier } from "@/hooks/useAccount";
-import { priceLimitLabel, radiusLabel, SlidersIcon } from "./SearchConditions";
+import { priceLimitLabel, SlidersIcon } from "./SearchConditions";
+import { reachLabel, type Reach } from "@/lib/meshi/reach";
 
 interface HeaderProps {
   locationStatus: LocationStatus;
   /** The radius actually being searched (may be widened just for this session). */
-  radiusM: number;
+  /** 探している「移動手段＋何分」 */
+  reach: Reach;
   maxPriceTier: MaxPriceTier;
   onOpenConditions: () => void;
 }
@@ -28,8 +30,8 @@ const STATUS_LABEL: Record<LocationStatus, string> = {
   error: "現在地を取得できませんでした",
 };
 
-export function Header({ locationStatus, radiusM, maxPriceTier, onOpenConditions }: HeaderProps) {
-  const conditions = `${radiusLabel(radiusM)} · ${priceLimitLabel(maxPriceTier)}`;
+export function Header({ locationStatus, reach, maxPriceTier, onOpenConditions }: HeaderProps) {
+  const conditions = `${reachLabel(reach)} · ${priceLimitLabel(maxPriceTier)}`;
   return (
     <div className="flex shrink-0 items-center justify-between gap-2 px-5 pt-5">
       <button

@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { saveDisplayName, useAccount } from "@/hooks/useAccount";
+import { saveDisplayName, saveQuickPicks, useAccount } from "@/hooks/useAccount";
+import { QUICK_PICK_IDS, QUICK_PICKS, usableLabel } from "@/lib/meshi/quick-picks";
 import { SearchConditionsFields } from "./SearchConditions";
 import { signOutToLogin } from "@/lib/supabase/sign-out";
 
@@ -89,6 +90,54 @@ export function SettingsPanel({ onShowTutorial, onSearch }: SettingsPanelProps) 
 
         <Section title="お店の探し方">
           <SearchConditionsFields onApplied={onSearch} />
+        </Section>
+
+        <Section title="スワイプ画面の上のボタン">
+          <p className="text-[11px] text-text-tertiary">
+            オンにしたボタンがスワイプ画面の上に出ます。押すと、その条件のお店だけを探します。
+          </p>
+          <ul className="flex flex-col gap-2">
+            {QUICK_PICK_IDS.map((id) => {
+              const pick = QUICK_PICKS[id];
+              const on = account.settings.quickPicks.includes(id);
+              return (
+                <li key={id}>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={on}
+                    onClick={() => {
+                      const next = on
+                        ? account.settings.quickPicks.filter((p) => p !== id)
+                        : QUICK_PICK_IDS.filter(
+                            (p) => p === id || account.settings.quickPicks.includes(p),
+                          );
+                      void saveQuickPicks(next);
+                    }}
+                    className="flex w-full items-center gap-3 rounded-[14px] border border-card-border px-3 py-2.5 text-left"
+                  >
+                    <span className="text-xl" aria-hidden>
+                      {pick.emoji}
+                    </span>
+                    <span className="flex min-w-0 flex-1 flex-col">
+                      <span className="text-sm font-bold text-text-primary">{pick.label}</span>
+                      <span className="text-[11px] text-text-tertiary">
+                        {usableLabel(pick)} に使えます
+                      </span>
+                    </span>
+                    <span
+                      aria-hidden
+                      className={`flex h-6 w-10 shrink-0 items-center rounded-full p-0.5 transition-colors ${
+                        on ? "justify-end bg-text-primary" : "justify-start bg-card-border"
+                      }`}
+                    >
+                      <span className="h-5 w-5 rounded-full bg-white shadow" />
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
         </Section>
 
         <Section title="その他">

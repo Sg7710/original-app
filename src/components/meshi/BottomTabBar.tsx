@@ -1,6 +1,6 @@
 "use client";
 
-export type Tab = "swipe" | "fav" | "profile";
+export type Tab = "swipe" | "fav" | "grill" | "profile";
 
 interface BottomTabBarProps {
   tab: Tab;
@@ -11,12 +11,13 @@ interface BottomTabBarProps {
 const TABS: { key: Tab; icon: string; label: string }[] = [
   { key: "swipe", icon: "👍", label: "スワイプ" },
   { key: "fav", icon: "📋", label: "食べたいリスト" },
+  { key: "grill", icon: "💬", label: "Grill me" },
   { key: "profile", icon: "👤", label: "プロフィール" },
 ];
 
 export function BottomTabBar({ tab, favCount, onChange }: BottomTabBarProps) {
   return (
-    <div className="flex shrink-0 gap-2 border-t border-card-border bg-white px-5 pb-3 pt-2.5 sm:pb-[30px]">
+    <div className="flex shrink-0 gap-1.5 border-t border-card-border bg-white px-3 pb-3 pt-2.5 sm:pb-[30px]">
       {TABS.map((t) => {
         const active = tab === t.key;
         return (

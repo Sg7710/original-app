@@ -32,4 +32,14 @@ export interface Store {
   closesAt: string | null;
   /** The store's own homepage (http/https only); null when Google has none. */
   websiteUrl: string | null;
+  /**
+   * カードのジャンルの横に出す一言。Grill me の外せない条件を口コミで確かめた店なら
+   * 「✓ 口コミに「食べ放題」」、モーニングのボタンで探した店なら「☕ モーニング 7:00〜」など。
+   */
+  highlight?: string;
+  /**
+   * 探したときの移動手段での、Google の本当の移動時間(分)。カードの「◯分」にそのまま使う
+   * (同じ計算を二重に払わないため)。探したあとで移動手段を変えたら使わない。
+   */
+  travelMinutes?: number;
 }

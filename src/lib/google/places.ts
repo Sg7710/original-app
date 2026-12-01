@@ -12,11 +12,13 @@ const PLACE_FIELDS = [
   // 公式ホームページ。値段・営業時間と同じEnterprise区分なので、足しても料金は変わらない。
   "websiteUri",
 ];
+// 今週の営業時間(periods)は、開いているかをアプリで計算するため(openNow などと同じ料金区分)。
 const SEARCH_FIELD_MASK = [
   ...PLACE_FIELDS,
   "currentOpeningHours.openNow",
   "currentOpeningHours.nextOpenTime",
   "currentOpeningHours.nextCloseTime",
+  "currentOpeningHours.periods",
 ]
   .map((f) => `places.${f}`)
   .join(",");
@@ -26,6 +28,7 @@ const DETAILS_FIELD_MASK = [
   "currentOpeningHours.openNow",
   "currentOpeningHours.nextOpenTime",
   "currentOpeningHours.nextCloseTime",
+  "currentOpeningHours.periods",
 ].join(",");
 
 /** Stores that open within this window are shown after the open ones, labelled with the time. */
@@ -70,8 +73,109 @@ export interface RawPlace {
     authorAttributions?: Array<{ displayName: string }>;
   }>;
   location?: { latitude: number; longitude: number };
-  currentOpeningHours?: { openNow?: boolean; nextOpenTime?: string; nextCloseTime?: string };
+  currentOpeningHours?: {
+    openNow?: boolean;
+    nextOpenTime?: string;
+    nextCloseTime?: string;
+    /** 今日から7日分の営業時間(祝日・臨時休業込み)。日付つき。close がなければ24時間営業 */
+    periods?: Array<{ open?: PeriodPoint; close?: PeriodPoint }>;
+  };
   websiteUri?: string;
+  // ここから下は extraFields で頼んだときだけ入る(料金区分が Enterprise + Atmosphere に上がる)
+  /** 口コミ(最大5件) */
+  reviews?: Array<{
+    text?: { text?: string };
+    originalText?: { text?: string };
+  }>;
+  /** 朝食・ランチを出しているか(Google に情報がなければ入らない) */
+  servesBreakfast?: boolean;
+  servesLunch?: boolean;
+  /** いつもの営業時間。day は 0 = 日曜。close がなければ24時間営業 */
+  regularOpeningHours?: {
+    periods?: Array<{
+      open?: { day: number; hour?: number; minute?: number };
+      close?: { day: number; hour?: number; minute?: number };
+    }>;
+  };
+}
+
+/**
+ * 検索で追加で取る項目(例: "reviews", "servesBreakfast", "regularOpeningHours.periods")。
+ * どれも Enterprise + Atmosphere 区分なので、料金は1,000回あたり $35 → $40 に上がる。
+ */
+export type ExtraPlaceField =
+  "reviews" | "servesBreakfast" | "servesLunch" | "regularOpeningHours.periods";
+
+function extraMask(extraFields: ExtraPlaceField[]): string {
+  return extraFields.map((f) => `,places.${f}`).join("");
+}
+
+interface PeriodPoint {
+  day: number;
+  hour?: number;
+  minute?: number;
+  date?: { year: number; month: number; day: number };
+}
+
+/** 営業時間の日付と時刻(日本時間)を、時刻の数値(ms)に。日付がなければ null。 */
+function pointTime(p: PeriodPoint | undefined): number | null {
+  if (!p?.date) return null;
+  const { year, month, day } = p.date;
+  return Date.UTC(year, month - 1, day, p.hour ?? 0, p.minute ?? 0) - 9 * 60 * 60 * 1000;
+}
+
+/**
+ * 開いているか・次に開く/閉まる時刻を、今週の営業時間(periods)からアプリで計算し直す。
+ * Google の openNow は検索の種類によって判断がずれることがあり(夜中・日付をまたぐ営業など)、
+ * どの検索で見つけた店も同じ基準で判断するため。営業時間がなければ Google の値のまま。
+ */
+function withOwnOpenStatus(place: RawPlace, now: number): RawPlace {
+  const hours = place.currentOpeningHours;
+  const periods = hours?.periods;
+  if (!hours || !periods || periods.length === 0) return place;
+  // close がない = 24時間営業
+  if (periods.some((p) => p.open && !p.close)) {
+    return {
+      ...place,
+      currentOpeningHours: {
+        ...hours,
+        openNow: true,
+        nextOpenTime: undefined,
+        nextCloseTime: undefined,
+      },
+    };
+  }
+  const spans = periods
+    .map((p) => ({ open: pointTime(p.open), close: pointTime(p.close) }))
+    .filter((s): s is { open: number; close: number } => s.open !== null && s.close !== null)
+    .sort((a, b) => a.open - b.open);
+  if (spans.length === 0) return place;
+
+  const current = spans.find((s) => s.open <= now && now < s.close);
+  if (current) {
+    // 「〜23:59」「0:00〜」のように続けて開いている営業時間は1つにつなげる
+    let close = current.close;
+    for (const s of spans) if (s.open <= close && s.close > close) close = s.close;
+    return {
+      ...place,
+      currentOpeningHours: {
+        ...hours,
+        openNow: true,
+        nextOpenTime: undefined,
+        nextCloseTime: new Date(close).toISOString(),
+      },
+    };
+  }
+  const next = spans.find((s) => s.open > now);
+  return {
+    ...place,
+    currentOpeningHours: {
+      ...hours,
+      openNow: false,
+      nextOpenTime: next ? new Date(next.open).toISOString() : undefined,
+      nextCloseTime: undefined,
+    },
+  };
 }
 
 function getApiKey(): string {
@@ -115,6 +219,18 @@ export async function searchNearbyRestaurants(
   lat: number,
   lng: number,
   radiusMeters: number,
+  /**
+   * Grill me で気分から選んだ種類(最大50)。店の「主な種類」で一致させる(サブの種類まで
+   * 見ると、和食も持つ家系ラーメンが「さっぱり」に混ざるため)。指定しなければ飲食店全部。
+   */
+  primaryTypes?: string[],
+  /** 追加で取る項目(口コミ・朝食ありなど) */
+  extraFields: ExtraPlaceField[] = [],
+  /**
+   * どの20件を返してもらうか。POPULARITY = 人気順(昼に向く)、DISTANCE = 近い順
+   * (夜など、人気店が閉まっていても近くの開いている店がこぼれにくい)。
+   */
+  rankPreference: "POPULARITY" | "DISTANCE" = "POPULARITY",
 ): Promise<{ places: RawPlace[]; saturated: boolean }> {
   const apiKey = getApiKey();
 
@@ -123,11 +239,14 @@ export async function searchNearbyRestaurants(
     headers: {
       "Content-Type": "application/json",
       "X-Goog-Api-Key": apiKey,
-      "X-Goog-FieldMask": SEARCH_FIELD_MASK,
+      "X-Goog-FieldMask": SEARCH_FIELD_MASK + extraMask(extraFields),
     },
     body: JSON.stringify({
-      includedTypes: ["restaurant"],
+      ...(primaryTypes
+        ? { includedPrimaryTypes: primaryTypes }
+        : { includedTypes: ["restaurant"] }),
       maxResultCount: MAX_RESULTS,
+      rankPreference,
       languageCode: "ja",
       locationRestriction: {
         circle: {
@@ -144,9 +263,9 @@ export async function searchNearbyRestaurants(
   }
 
   const data = (await res.json()) as { places?: RawPlace[] };
-  const places = data.places ?? [];
-
   const now = Date.now();
+  const places = (data.places ?? []).map((p) => withOwnOpenStatus(p, now));
+
   return {
     places: places.filter((place) => isUsable(place) && opensAtFor(place, now) !== undefined),
     saturated: places.length >= MAX_RESULTS,
@@ -168,6 +287,13 @@ export async function searchOpenRestaurantsByText(
   lng: number,
   radiusMeters: number,
   pageToken?: string,
+  /**
+   * Grill me で気分から作った検索語(例: "さっぱり 和食")。指定すると種類で絞らず、
+   * Google マップの検索窓と同じように言葉の近さで選んでもらう。
+   */
+  query?: string,
+  /** 追加で取る項目(Grill me の外せない条件なら口コミ、モーニングなら朝食ありと営業時間) */
+  extraFields: ExtraPlaceField[] = [],
 ): Promise<{ places: RawPlace[]; nextPageToken?: string }> {
   const apiKey = getApiKey();
   const dLat = radiusMeters / METERS_PER_DEGREE_LAT;
@@ -178,15 +304,19 @@ export async function searchOpenRestaurantsByText(
     headers: {
       "Content-Type": "application/json",
       "X-Goog-Api-Key": apiKey,
-      "X-Goog-FieldMask": `${SEARCH_FIELD_MASK},nextPageToken`,
+      "X-Goog-FieldMask": `${SEARCH_FIELD_MASK},nextPageToken${extraMask(extraFields)}`,
     },
     body: JSON.stringify({
-      textQuery: "レストラン",
-      includedType: "restaurant",
-      strictTypeFiltering: true,
+      ...(query
+        ? { textQuery: query, rankPreference: "RELEVANCE" }
+        : {
+            textQuery: "レストラン",
+            includedType: "restaurant",
+            strictTypeFiltering: true,
+            rankPreference: "DISTANCE",
+          }),
       openNow: true,
       pageSize: MAX_RESULTS,
-      rankPreference: "DISTANCE",
       languageCode: "ja",
       locationRestriction: {
         rectangle: {
@@ -203,17 +333,22 @@ export async function searchOpenRestaurantsByText(
     throw new Error(`Places API (text) error: ${res.status}`);
   }
 
-  const data = (await res.json()) as { places?: RawPlace[]; nextPageToken?: string };
+  const data = (await res.json()) as {
+    places?: RawPlace[];
+    nextPageToken?: string;
+  };
   const now = Date.now();
-  const places = (data.places ?? []).filter(
-    (place) =>
-      isUsable(place) &&
-      opensAtFor(place, now) !== undefined &&
-      straightDistance(
-        { lat, lng },
-        { lat: place.location!.latitude, lng: place.location!.longitude },
-      ) <= radiusMeters,
-  );
+  const places = (data.places ?? [])
+    .map((p) => withOwnOpenStatus(p, now))
+    .filter(
+      (place) =>
+        isUsable(place) &&
+        opensAtFor(place, now) !== undefined &&
+        straightDistance(
+          { lat, lng },
+          { lat: place.location!.latitude, lng: place.location!.longitude },
+        ) <= radiusMeters,
+    );
   return { places, nextPageToken: data.nextPageToken };
 }
 
@@ -228,7 +363,10 @@ export async function getPlaceDetails(placeId: string): Promise<RawPlace | null>
   const res = await fetch(
     `https://places.googleapis.com/v1/places/${encodeURIComponent(placeId)}?languageCode=ja`,
     {
-      headers: { "X-Goog-Api-Key": apiKey, "X-Goog-FieldMask": DETAILS_FIELD_MASK },
+      headers: {
+        "X-Goog-Api-Key": apiKey,
+        "X-Goog-FieldMask": DETAILS_FIELD_MASK,
+      },
       cache: "no-store",
     },
   );
@@ -236,6 +374,6 @@ export async function getPlaceDetails(placeId: string): Promise<RawPlace | null>
   if (!res.ok) {
     throw new Error(`Places API error: ${res.status}`);
   }
-  const place = (await res.json()) as RawPlace;
+  const place = withOwnOpenStatus((await res.json()) as RawPlace, Date.now());
   return place.photos?.length && place.location ? place : null;
 }

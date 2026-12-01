@@ -1,0 +1,112 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import {
+  isQuickPickUsable,
+  QUICK_PICKS,
+  usableLabel,
+  type QuickPickId,
+} from "@/lib/meshi/quick-picks";
+
+interface QuickPickBarProps {
+  /** 設定でオンにしたボタン(この順に並べる) */
+  ids: QuickPickId[];
+  /** 今このボタンの条件でスワイプしている */
+  activeId: QuickPickId | null;
+  /** このボタンの条件で探している途中 */
+  loadingId: QuickPickId | null;
+  onPick: (id: QuickPickId) => void;
+  /** 押してあるボタンをもう一度押した: いつものスワイプに戻る */
+  onClear: () => void;
+  /** 探せなかったときの一言 */
+  error?: string | null;
+}
+
+/** 押せる時間が変わるので、この間隔で表示を見直す。 */
+const CLOCK_REFRESH_MS = 30_000;
+
+/**
+ * スワイプ画面の上に並ぶ「あるある」ボタン(☕ モーニング・🍱 ランチなど)。横にスクロールできる。
+ * 時間外のボタンは薄く出し、押すと使える時間を伝える。
+ */
+export function QuickPickBar({
+  ids,
+  activeId,
+  loadingId,
+  onPick,
+  onClear,
+  error,
+}: QuickPickBarProps) {
+  const [now, setNow] = useState(() => Date.now());
+  const [notice, setNotice] = useState<string | null>(null);
+
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), CLOCK_REFRESH_MS);
+    return () => clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    if (!notice) return;
+    const timer = setTimeout(() => setNotice(null), 3000);
+    return () => clearTimeout(timer);
+  }, [notice]);
+
+  if (ids.length === 0) return null;
+
+  return (
+    <div className="shrink-0">
+      <div
+        className="flex gap-2 overflow-x-auto px-5 pb-1 pt-2 [scrollbar-width:none]"
+        role="group"
+        aria-label="条件のボタン"
+      >
+        {ids.map((id) => {
+          const pick = QUICK_PICKS[id];
+          const active = activeId === id;
+          const loading = loadingId === id;
+          const usable = isQuickPickUsable(pick, now);
+          return (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={active}
+              disabled={loadingId !== null}
+              onClick={() => {
+                if (active) return onClear();
+                if (!usable) {
+                  setNotice(`${pick.label}は ${usableLabel(pick)} に使えます`);
+                  return;
+                }
+                setNotice(null);
+                onPick(id);
+              }}
+              className={`flex h-9 shrink-0 items-center gap-1 rounded-full px-3.5 text-xs font-bold ${
+                active
+                  ? "bg-text-primary text-white"
+                  : usable
+                    ? "border border-card-border bg-white text-text-primary"
+                    : "border border-card-border bg-white text-text-primary opacity-40"
+              } disabled:cursor-wait`}
+            >
+              <span aria-hidden>{pick.emoji}</span>
+              {loading ? "探しています…" : pick.label}
+              {active && (
+                <span aria-label="やめる" className="ml-0.5">
+                  ✕
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+      {(notice || error) && (
+        <p
+          role={error && !notice ? "alert" : "status"}
+          className={`px-5 pt-1 text-[11px] font-bold ${notice ? "text-text-secondary" : "text-[#D8452F]"}`}
+        >
+          {notice ?? error}
+        </p>
+      )}
+    </div>
+  );
+}

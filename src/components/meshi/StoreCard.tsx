@@ -390,6 +390,11 @@ export const StoreCard = forwardRef<StoreCardHandle, StoreCardProps>(function St
       {/* ヘッダー帯: ジャンル(+再登場)。色は外枠と同じ(価格帯の色) */}
       <div className="flex h-10 shrink-0 items-center gap-2 px-2" style={{ color: frame.fg }}>
         <span className="truncate text-[15px] font-bold">{store.genre}</span>
+        {store.highlight && (
+          <span className="shrink-0 rounded-full bg-white/90 px-2 py-0.5 text-[11px] font-bold text-text-primary">
+            {store.highlight}
+          </span>
+        )}
         {isRelapse && (
           <span className="shrink-0 rounded-full bg-white/90 px-2 py-0.5 text-[11px] font-bold text-text-primary">
             再登場

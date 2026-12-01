@@ -33,6 +33,25 @@ function notify() {
   listeners.forEach((l) => l());
 }
 
+/**
+ * お店を探したときにサーバーが出した本当の移動時間(Store.travelMinutes)を覚えておく。
+ * カードが同じ時間をもう一度 Google に聞かない(二重に払わない)ため。
+ */
+export function seedTravelMinutes(
+  origin: Coords,
+  mode: TravelMode,
+  stores: { placeId: string; travelMinutes?: number }[],
+) {
+  const key = `${origin.lat.toFixed(4)},${origin.lng.toFixed(4)}`;
+  let changed = false;
+  for (const s of stores) {
+    if (s.travelMinutes === undefined) continue;
+    minutes.set(keyOf(key, mode, s.placeId), s.travelMinutes);
+    changed = true;
+  }
+  if (changed) notify();
+}
+
 /** MeshiApp calls this with the location stores were searched from. */
 export function setTravelOrigin(next: Coords | null) {
   // ~10 m precision: GPS jitter below that shouldn't re-bill every store.
