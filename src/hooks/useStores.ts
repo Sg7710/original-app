@@ -34,7 +34,8 @@ interface StoresResult {
 // お店のデータの形を変えたら番号を上げる(古い形で保存された結果を使わないため)。
 // v2: 営業中かどうか(openNow)を追加。v3: 公式ホームページ(websiteUrl)を追加。
 // v4: 閉店時刻(closesAt)を追加。v5: 「移動手段＋何分」で探し、本当の移動時間(travelMinutes)を追加。
-const CACHE_KEY = "meshi:lastSearch:v5";
+// v6: カフェ・喫茶・パン屋・バーも探すようにした。v7: レストランだけに戻した(v6 の結果を使わないため)。
+const CACHE_KEY = "meshi:lastSearch:v7";
 const CACHE_TTL_MS = 30 * 60 * 1000;
 
 interface CachedSearch {
@@ -84,7 +85,8 @@ function saveCache(coords: Coords, reach: Reach, result: StoresResult) {
 async function searchStores(coords: Coords, reach: Reach): Promise<StoresResult> {
   const cached = findCached(coords, reach);
   const result = cached ?? (await fetchStoresFromApi(coords, reach));
-  if (!cached) saveCache(coords, reach, result);
+  // 0件の結果は覚えない(覚えると、お店が開いたあとや距離を戻したときも30分ずっと0件になるため)
+  if (!cached && result.stores.length > 0) saveCache(coords, reach, result);
   seedTravelMinutes(coords, reach.mode, result.stores);
   return result;
 }

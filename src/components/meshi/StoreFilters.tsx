@@ -109,7 +109,7 @@ export function StoreFilterBar({
           近い順
         </ToggleChip>
         {filters.narrowing && (
-          <span className="ml-auto font-mono text-[11px] text-text-tertiary">
+          <span className="ml-auto font-mono text-xs text-text-tertiary">
             {shown}/{total}件
           </span>
         )}
@@ -141,7 +141,7 @@ export function StoreFilterBar({
                   />
                 ))}
               </span>
-              <span className="text-[10px] leading-none">{o.label}</span>
+              <span className="text-xs leading-none">{o.label}</span>
             </button>
           );
         })}

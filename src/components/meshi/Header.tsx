@@ -18,8 +18,8 @@ const STATUS_DOT: Record<LocationStatus, string> = {
   idle: "bg-text-tertiary",
   requesting: "bg-[#C8811A]",
   granted: "bg-[#2E9E63]",
-  denied: "bg-[#D8452F]",
-  error: "bg-[#D8452F]",
+  denied: "bg-[#BF3A25]",
+  error: "bg-[#BF3A25]",
 };
 
 const STATUS_LABEL: Record<LocationStatus, string> = {
@@ -43,7 +43,7 @@ export function Header({ locationStatus, reach, maxPriceTier, onOpenConditions }
         <SlidersIcon />
         <span className="truncate font-mono">{conditions}</span>
       </button>
-      <p className="flex min-w-0 items-center gap-1.5 text-[11px] font-bold text-text-secondary">
+      <p className="flex min-w-0 items-center gap-1.5 text-xs font-bold text-text-secondary">
         <span className={`h-2 w-2 shrink-0 rounded-full ${STATUS_DOT[locationStatus]}`} />
         <span className="truncate">{STATUS_LABEL[locationStatus]}</span>
       </p>

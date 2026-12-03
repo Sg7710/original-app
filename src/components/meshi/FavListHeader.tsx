@@ -36,11 +36,11 @@ export function FavListHeader({ view, onChangeView, mineCount, historyCount }: F
               className={`flex h-10 flex-1 items-center justify-center gap-1.5 rounded-[18px] text-[13px] font-bold transition-colors ${
                 active
                   ? "bg-white text-text-primary shadow-[0_2px_8px_rgba(26,24,19,0.08)]"
-                  : "text-[#8A8474]"
+                  : "text-text-secondary"
               }`}
             >
               <span>{segment.label}</span>
-              <span className="font-mono text-[11px] opacity-70">{counts[segment.key]}</span>
+              <span className="font-mono text-xs opacity-70">{counts[segment.key]}</span>
             </button>
           );
         })}

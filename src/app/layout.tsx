@@ -1,11 +1,33 @@
 import type { Metadata, Viewport } from "next";
-import { Zen_Kaku_Gothic_New, JetBrains_Mono } from "next/font/google";
+import {
+  Instrument_Serif,
+  JetBrains_Mono,
+  Zen_Kaku_Gothic_New,
+  Zen_Old_Mincho,
+} from "next/font/google";
 import "./globals.css";
 
 const zenKaku = Zen_Kaku_Gothic_New({
   variable: "--font-zen-kaku",
   subsets: ["latin"],
   weight: ["400", "700", "900"],
+});
+
+// Grill me のロゴ「Grill me」(英字だけ。正体と斜体)
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+});
+
+// Grill me の AI の吹き出し。文字の太さは 400 と 700 だけにそろえる(デジタル庁デザインシステム)
+// 日本語の字形が多く重いので、最初の読み込みには含めない(使う画面で読み込む)
+const zenOldMincho = Zen_Old_Mincho({
+  variable: "--font-zen-old-mincho",
+  subsets: ["latin"],
+  weight: "400",
+  preload: false,
 });
 
 const jetBrainsMono = JetBrains_Mono({
@@ -31,7 +53,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="ja"
-      className={`${zenKaku.variable} ${jetBrainsMono.variable} h-full antialiased`}
+      className={`${zenKaku.variable} ${jetBrainsMono.variable} ${instrumentSerif.variable} ${zenOldMincho.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col items-center justify-center bg-outer font-sans">
         {children}

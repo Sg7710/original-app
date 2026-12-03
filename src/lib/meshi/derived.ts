@@ -48,12 +48,18 @@ export function travelText(walkMinutes: number | null, mode: TravelMode): string
   return `${label}${durationText(minutes)}`;
 }
 
-/** Badge colors per price band (green → red = cheap → expensive). Gray when unknown. */
+/**
+ * 価格帯ごとの色(安い → 高い = 緑 → 黄 → 赤 → 紫)。分からないときはグレー。
+ * カラーユニバーサルデザイン推奨配色セット ver.4 のアクセントカラーから、色の見え方が違う人
+ * (P型・D型・T型)でも4色の区別がつきやすい組み合わせを選んだ(以前の緑・黄・オレンジ・赤は、
+ * D型の見え方でオレンジと赤がほぼ同じに見えた)。色だけでなく、カードには値段の文字も出している。
+ */
 export const PRICE_TIER_COLORS: Record<1 | 2 | 3 | 4, { bg: string; fg: string }> = {
-  1: { bg: "#3E9E68", fg: "#FFFFFF" },
-  2: { bg: "#E2B33A", fg: "#1A1813" },
-  3: { bg: "#E5782E", fg: "#FFFFFF" },
-  4: { bg: "#C9432E", fg: "#FFFFFF" },
+  // fg はカード上部のジャンル名の色。帯の色とのコントラスト比 4.5:1 以上になるほうを使う
+  1: { bg: "#03AF7A", fg: "#1A1813" }, // 緑  黒文字 6.3:1
+  2: { bg: "#FFF100", fg: "#1A1813" }, // 黄  黒文字 15.1:1
+  3: { bg: "#FF4B00", fg: "#1A1813" }, // 赤  黒文字 5.3:1
+  4: { bg: "#990099", fg: "#FFFFFF" }, // 紫  白文字 7.5:1
 };
 export const PRICE_UNKNOWN_COLOR = "#A39C8C";
 

@@ -1,0 +1,7442 @@
+{
+  "version": "2026-12-03",
+  "description": "直観メシ 地元タグ用 都道府県別名物マスタ",
+  "availabilityLegend": {
+    "high": "専門店や多くの店で食べられる",
+    "medium": "一部の店で食べられる",
+    "low": "家庭料理中心で店は少ない（初期設定では検索対象外を推奨）"
+  },
+  "prefectures": [
+    {
+      "code": "01",
+      "name": "北海道",
+      "dishes": [
+        {
+          "id": "01-01",
+          "name": "味噌ラーメン",
+          "category": "麺",
+          "areas": [
+            "札幌"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "札幌ラーメン",
+            "味噌ラーメン"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "01-02",
+          "name": "旭川ラーメン",
+          "category": "麺",
+          "areas": [
+            "旭川"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "旭川ラーメン"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "01-03",
+          "name": "函館塩ラーメン",
+          "category": "麺",
+          "areas": [
+            "函館"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "函館ラーメン",
+            "塩ラーメン"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "01-04",
+          "name": "スープカレー",
+          "category": "カレー",
+          "areas": [
+            "札幌"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "スープカレー"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "01-05",
+          "name": "ジンギスカン",
+          "category": "肉料理",
+          "areas": [
+            "全域"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "ジンギスカン"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "01-06",
+          "name": "ザンギ",
+          "category": "揚げ物",
+          "areas": [
+            "全域"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "ザンギ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "01-07",
+          "name": "豚丼",
+          "category": "丼",
+          "areas": [
+            "帯広"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "豚丼",
+            "帯広豚丼"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "01-08",
+          "name": "海鮮丼",
+          "category": "丼",
+          "areas": [
+            "全域"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "海鮮丼"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "01-09",
+          "name": "小樽の寿司",
+          "category": "寿司",
+          "areas": [
+            "小樽"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "小樽 寿司"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "01-10",
+          "name": "かに料理",
+          "category": "海鮮",
+          "areas": [
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "かに料理",
+            "毛ガニ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "01-11",
+          "name": "ちゃんちゃん焼き",
+          "category": "海鮮",
+          "areas": [
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "ちゃんちゃん焼き"
+          ],
+          "seasonMonths": [
+            9,
+            10,
+            11
+          ],
+          "needsReview": false
+        },
+        {
+          "id": "01-12",
+          "name": "石狩鍋",
+          "category": "鍋",
+          "areas": [
+            "石狩"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "石狩鍋"
+          ],
+          "seasonMonths": [
+            1,
+            2,
+            9,
+            10,
+            11,
+            12
+          ],
+          "needsReview": false
+        },
+        {
+          "id": "01-13",
+          "name": "炉端焼き",
+          "category": "海鮮",
+          "areas": [
+            "釧路"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "炉端焼き"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "01-14",
+          "name": "室蘭やきとり",
+          "category": "焼き鳥",
+          "areas": [
+            "室蘭"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "室蘭やきとり"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "01-15",
+          "name": "美唄焼き鳥",
+          "category": "焼き鳥",
+          "areas": [
+            "美唄"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "美唄焼き鳥"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "01-16",
+          "name": "エスカロップ",
+          "category": "洋食",
+          "areas": [
+            "根室"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "エスカロップ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "01-17",
+          "name": "いかめし",
+          "category": "ご飯",
+          "areas": [
+            "森町"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "いかめし"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "01-18",
+          "name": "三平汁",
+          "category": "汁物",
+          "areas": [
+            "全域"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "三平汁"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "code": "02",
+      "name": "青森県",
+      "dishes": [
+        {
+          "id": "02-01",
+          "name": "煮干しラーメン",
+          "category": "麺",
+          "areas": [
+            "津軽",
+            "青森市",
+            "弘前"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "煮干しラーメン",
+            "津軽ラーメン"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "02-02",
+          "name": "味噌カレー牛乳ラーメン",
+          "category": "麺",
+          "areas": [
+            "青森市"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "味噌カレー牛乳ラーメン"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "02-03",
+          "name": "十和田バラ焼き",
+          "category": "肉料理",
+          "areas": [
+            "十和田"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "バラ焼き"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "02-04",
+          "name": "せんべい汁",
+          "category": "汁物",
+          "areas": [
+            "八戸"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "せんべい汁"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "02-05",
+          "name": "八戸ラーメン",
+          "category": "麺",
+          "areas": [
+            "八戸"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "八戸ラーメン"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "02-06",
+          "name": "のっけ丼",
+          "category": "丼",
+          "areas": [
+            "青森市"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "のっけ丼"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "02-07",
+          "name": "大間まぐろ",
+          "category": "海鮮",
+          "areas": [
+            "大間"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "大間まぐろ",
+            "まぐろ丼"
+          ],
+          "seasonMonths": [
+            1,
+            9,
+            10,
+            11,
+            12
+          ],
+          "needsReview": false
+        },
+        {
+          "id": "02-08",
+          "name": "黒石つゆやきそば",
+          "category": "麺",
+          "areas": [
+            "黒石"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "つゆやきそば"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "02-09",
+          "name": "貝焼き味噌",
+          "category": "郷土料理",
+          "areas": [
+            "全域"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "貝焼き味噌"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "02-10",
+          "name": "じゃっぱ汁",
+          "category": "汁物",
+          "areas": [
+            "全域"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "じゃっぱ汁"
+          ],
+          "seasonMonths": [
+            1,
+            2,
+            12
+          ],
+          "needsReview": false
+        },
+        {
+          "id": "02-11",
+          "name": "いちご煮",
+          "category": "汁物",
+          "areas": [
+            "八戸"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "いちご煮"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "02-12",
+          "name": "けの汁",
+          "category": "汁物",
+          "areas": [
+            "津軽"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "けの汁"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "code": "03",
+      "name": "岩手県",
+      "dishes": [
+        {
+          "id": "03-01",
+          "name": "わんこそば",
+          "category": "麺",
+          "areas": [
+            "盛岡",
+            "花巻"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "わんこそば"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "03-02",
+          "name": "盛岡冷麺",
+          "category": "麺",
+          "areas": [
+            "盛岡"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "盛岡冷麺",
+            "冷麺"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "03-03",
+          "name": "じゃじゃ麺",
+          "category": "麺",
+          "areas": [
+            "盛岡"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "じゃじゃ麺"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "03-04",
+          "name": "ひっつみ",
+          "category": "汁物",
+          "areas": [
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "ひっつみ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "03-05",
+          "name": "前沢牛",
+          "category": "肉料理",
+          "areas": [
+            "奥州"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "前沢牛"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "03-06",
+          "name": "うに丼",
+          "category": "丼",
+          "areas": [
+            "三陸沿岸"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "うに丼"
+          ],
+          "seasonMonths": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "needsReview": false
+        },
+        {
+          "id": "03-07",
+          "name": "一関のもち料理",
+          "category": "郷土料理",
+          "areas": [
+            "一関",
+            "平泉"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "もち料理",
+            "もち膳"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "03-08",
+          "name": "まめぶ汁",
+          "category": "汁物",
+          "areas": [
+            "久慈"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "まめぶ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "03-09",
+          "name": "南部せんべい",
+          "category": "菓子",
+          "areas": [
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "南部せんべい"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "code": "04",
+      "name": "宮城県",
+      "dishes": [
+        {
+          "id": "04-01",
+          "name": "牛たん焼き",
+          "category": "肉料理",
+          "areas": [
+            "仙台"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "牛タン"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "04-02",
+          "name": "ずんだ餅",
+          "category": "菓子",
+          "areas": [
+            "全域"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "ずんだ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "04-03",
+          "name": "仙台せり鍋",
+          "category": "鍋",
+          "areas": [
+            "仙台"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "せり鍋"
+          ],
+          "seasonMonths": [
+            1,
+            2,
+            3,
+            11,
+            12
+          ],
+          "needsReview": false
+        },
+        {
+          "id": "04-04",
+          "name": "はらこ飯",
+          "category": "ご飯",
+          "areas": [
+            "亘理"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "はらこ飯"
+          ],
+          "seasonMonths": [
+            9,
+            10,
+            11
+          ],
+          "needsReview": false
+        },
+        {
+          "id": "04-05",
+          "name": "笹かまぼこ",
+          "category": "その他",
+          "areas": [
+            "仙台",
+            "塩竈"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "笹かまぼこ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "04-06",
+          "name": "牡蠣料理",
+          "category": "海鮮",
+          "areas": [
+            "松島",
+            "石巻"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "牡蠣"
+          ],
+          "seasonMonths": [
+            1,
+            2,
+            3,
+            10,
+            11,
+            12
+          ],
+          "needsReview": false
+        },
+        {
+          "id": "04-07",
+          "name": "マーボー焼きそば",
+          "category": "麺",
+          "areas": [
+            "仙台"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "マーボー焼きそば"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "04-08",
+          "name": "石巻焼きそば",
+          "category": "麺",
+          "areas": [
+            "石巻"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "石巻焼きそば"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "04-09",
+          "name": "気仙沼ホルモン",
+          "category": "肉料理",
+          "areas": [
+            "気仙沼"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "気仙沼ホルモン"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "04-10",
+          "name": "塩竈の寿司",
+          "category": "寿司",
+          "areas": [
+            "塩竈"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "塩釜 寿司"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "code": "05",
+      "name": "秋田県",
+      "dishes": [
+        {
+          "id": "05-01",
+          "name": "きりたんぽ鍋",
+          "category": "鍋",
+          "areas": [
+            "全域",
+            "鹿角",
+            "大館"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "きりたんぽ"
+          ],
+          "seasonMonths": [
+            1,
+            2,
+            3,
+            10,
+            11,
+            12
+          ],
+          "needsReview": false
+        },
+        {
+          "id": "05-02",
+          "name": "稲庭うどん",
+          "category": "麺",
+          "areas": [
+            "湯沢"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "稲庭うどん"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "05-03",
+          "name": "比内地鶏",
+          "category": "肉料理",
+          "areas": [
+            "大館"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "比内地鶏",
+            "親子丼"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "05-04",
+          "name": "横手やきそば",
+          "category": "麺",
+          "areas": [
+            "横手"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "横手やきそば"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "05-05",
+          "name": "十文字中華そば",
+          "category": "麺",
+          "areas": [
+            "横手(十文字)"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "十文字中華そば",
+            "十文字ラーメン"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "05-06",
+          "name": "いぶりがっこ",
+          "category": "その他",
+          "areas": [
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "いぶりがっこ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "05-07",
+          "name": "しょっつる鍋",
+          "category": "鍋",
+          "areas": [
+            "男鹿"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "しょっつる"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "05-08",
+          "name": "男鹿の石焼き料理",
+          "category": "鍋",
+          "areas": [
+            "男鹿"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "石焼き"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "05-09",
+          "name": "だまこ鍋",
+          "category": "鍋",
+          "areas": [
+            "県央"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "だまこ鍋"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "05-10",
+          "name": "ハタハタ料理",
+          "category": "海鮮",
+          "areas": [
+            "男鹿",
+            "県沿岸"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "ハタハタ"
+          ],
+          "seasonMonths": [
+            1,
+            12
+          ],
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "code": "06",
+      "name": "山形県",
+      "dishes": [
+        {
+          "id": "06-01",
+          "name": "米沢牛",
+          "category": "肉料理",
+          "areas": [
+            "米沢"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "米沢牛"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "06-02",
+          "name": "冷たい肉そば",
+          "category": "麺",
+          "areas": [
+            "河北",
+            "村山"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "冷たい肉そば"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "06-03",
+          "name": "冷やしラーメン",
+          "category": "麺",
+          "areas": [
+            "山形市"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "冷やしラーメン"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "06-04",
+          "name": "赤湯辛味噌ラーメン",
+          "category": "麺",
+          "areas": [
+            "南陽"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "辛味噌ラーメン",
+            "赤湯ラーメン"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "06-05",
+          "name": "酒田ラーメン",
+          "category": "麺",
+          "areas": [
+            "酒田"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "酒田ラーメン"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "06-06",
+          "name": "板そば",
+          "category": "麺",
+          "areas": [
+            "村山"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "板そば"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "06-07",
+          "name": "芋煮",
+          "category": "汁物",
+          "areas": [
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "芋煮"
+          ],
+          "seasonMonths": [
+            9,
+            10,
+            11
+          ],
+          "needsReview": false
+        },
+        {
+          "id": "06-08",
+          "name": "どんどん焼き",
+          "category": "粉もの",
+          "areas": [
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "どんどん焼き"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "06-09",
+          "name": "玉こんにゃく",
+          "category": "その他",
+          "areas": [
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "玉こんにゃく"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "06-10",
+          "name": "だし",
+          "category": "郷土料理",
+          "areas": [
+            "全域"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "山形のだし"
+          ],
+          "seasonMonths": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "code": "07",
+      "name": "福島県",
+      "dishes": [
+        {
+          "id": "07-01",
+          "name": "喜多方ラーメン",
+          "category": "麺",
+          "areas": [
+            "喜多方"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "喜多方ラーメン"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "07-02",
+          "name": "白河ラーメン",
+          "category": "麺",
+          "areas": [
+            "白河"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "白河ラーメン"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "07-03",
+          "name": "会津ソースカツ丼",
+          "category": "丼",
+          "areas": [
+            "会津"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "ソースカツ丼"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "07-04",
+          "name": "円盤餃子",
+          "category": "餃子",
+          "areas": [
+            "福島市"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "円盤餃子"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "07-05",
+          "name": "ねぎそば",
+          "category": "麺",
+          "areas": [
+            "下郷(大内宿)"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "ねぎそば"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "07-06",
+          "name": "なみえ焼そば",
+          "category": "麺",
+          "areas": [
+            "浪江"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "なみえ焼そば"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "07-07",
+          "name": "会津の馬刺し",
+          "category": "肉料理",
+          "areas": [
+            "会津"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "馬刺し"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "07-08",
+          "name": "こづゆ",
+          "category": "汁物",
+          "areas": [
+            "会津"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "こづゆ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "07-09",
+          "name": "にしんの山椒漬け",
+          "category": "郷土料理",
+          "areas": [
+            "会津"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "にしんの山椒漬け"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "07-10",
+          "name": "いかにんじん",
+          "category": "郷土料理",
+          "areas": [
+            "県北"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "いかにんじん"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "code": "08",
+      "name": "茨城県",
+      "dishes": [
+        {
+          "id": "08-01",
+          "name": "あんこう鍋",
+          "category": "鍋",
+          "areas": [
+            "県北沿岸",
+            "北茨城",
+            "大洗"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "あんこう鍋"
+          ],
+          "seasonMonths": [
+            1,
+            2,
+            3,
+            11,
+            12
+          ],
+          "needsReview": false
+        },
+        {
+          "id": "08-02",
+          "name": "スタミナラーメン",
+          "category": "麺",
+          "areas": [
+            "ひたちなか",
+            "水戸"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "スタミナラーメン"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "08-03",
+          "name": "けんちんそば",
+          "category": "麺",
+          "areas": [
+            "県北",
+            "常陸太田"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "けんちんそば"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "08-04",
+          "name": "常陸秋そば",
+          "category": "麺",
+          "areas": [
+            "県北"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "常陸秋そば"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "08-05",
+          "name": "しらす丼",
+          "category": "丼",
+          "areas": [
+            "大洗",
+            "日立"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "しらす丼"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "08-06",
+          "name": "常陸牛",
+          "category": "肉料理",
+          "areas": [
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "常陸牛"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "08-07",
+          "name": "納豆料理",
+          "category": "その他",
+          "areas": [
+            "水戸"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "納豆料理"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "08-08",
+          "name": "干し芋",
+          "category": "菓子",
+          "areas": [
+            "ひたちなか"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "干し芋"
+          ],
+          "seasonMonths": [
+            1,
+            2,
+            3,
+            12
+          ],
+          "needsReview": false
+        },
+        {
+          "id": "08-09",
+          "name": "そぼろ納豆",
+          "category": "郷土料理",
+          "areas": [
+            "全域"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "そぼろ納豆"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "code": "09",
+      "name": "栃木県",
+      "dishes": [
+        {
+          "id": "09-01",
+          "name": "宇都宮餃子",
+          "category": "餃子",
+          "areas": [
+            "宇都宮"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "餃子",
+            "宇都宮餃子"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "09-02",
+          "name": "佐野ラーメン",
+          "category": "麺",
+          "areas": [
+            "佐野"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "佐野ラーメン"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "09-03",
+          "name": "いもフライ",
+          "category": "揚げ物",
+          "areas": [
+            "佐野"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "いもフライ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "09-04",
+          "name": "日光の湯波料理",
+          "category": "郷土料理",
+          "areas": [
+            "日光"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "湯波",
+            "ゆば"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "09-05",
+          "name": "足利シュウマイ",
+          "category": "中華",
+          "areas": [
+            "足利"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "足利シュウマイ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "09-06",
+          "name": "ちたけそば",
+          "category": "麺",
+          "areas": [
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "ちたけそば"
+          ],
+          "seasonMonths": [
+            7,
+            8,
+            9
+          ],
+          "needsReview": false
+        },
+        {
+          "id": "09-07",
+          "name": "とちおとめのスイーツ",
+          "category": "甘味",
+          "areas": [
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "とちおとめ"
+          ],
+          "seasonMonths": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            12
+          ],
+          "needsReview": false
+        },
+        {
+          "id": "09-08",
+          "name": "耳うどん",
+          "category": "麺",
+          "areas": [
+            "佐野"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "耳うどん"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "09-09",
+          "name": "しもつかれ",
+          "category": "郷土料理",
+          "areas": [
+            "全域"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "しもつかれ"
+          ],
+          "seasonMonths": [
+            2
+          ],
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "code": "10",
+      "name": "群馬県",
+      "dishes": [
+        {
+          "id": "10-01",
+          "name": "水沢うどん",
+          "category": "麺",
+          "areas": [
+            "渋川(水沢)"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "水沢うどん"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "10-02",
+          "name": "焼きまんじゅう",
+          "category": "菓子",
+          "areas": [
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "焼きまんじゅう"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "10-03",
+          "name": "おっきりこみ",
+          "category": "麺",
+          "areas": [
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "おっきりこみ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "10-04",
+          "name": "ひもかわうどん",
+          "category": "麺",
+          "areas": [
+            "桐生"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "ひもかわ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "10-05",
+          "name": "桐生ソースカツ丼",
+          "category": "丼",
+          "areas": [
+            "桐生"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "ソースカツ丼"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "10-06",
+          "name": "太田焼きそば",
+          "category": "麺",
+          "areas": [
+            "太田"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "太田焼きそば"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "10-07",
+          "name": "館林うどん",
+          "category": "麺",
+          "areas": [
+            "館林"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "館林うどん"
+          ],
+          "seasonMonths": null,
+          "needsReview": true
+        }
+      ]
+    },
+    {
+      "code": "11",
+      "name": "埼玉県",
+      "dishes": [
+        {
+          "id": "11-01",
+          "name": "武蔵野うどん",
+          "category": "麺",
+          "areas": [
+            "県西",
+            "所沢",
+            "東松山"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "武蔵野うどん",
+            "肉汁うどん"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "11-02",
+          "name": "秩父わらじかつ丼",
+          "category": "丼",
+          "areas": [
+            "秩父"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "わらじかつ丼"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "11-03",
+          "name": "秩父豚みそ丼",
+          "category": "丼",
+          "areas": [
+            "秩父"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "豚みそ丼"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "11-04",
+          "name": "川越のうなぎ",
+          "category": "海鮮",
+          "areas": [
+            "川越"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "うなぎ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "11-05",
+          "name": "ゼリーフライ",
+          "category": "揚げ物",
+          "areas": [
+            "行田"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "ゼリーフライ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "11-06",
+          "name": "行田のフライ",
+          "category": "粉もの",
+          "areas": [
+            "行田"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "行田 フライ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "11-07",
+          "name": "冷汁うどん",
+          "category": "麺",
+          "areas": [
+            "県北",
+            "川島"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "冷汁うどん"
+          ],
+          "seasonMonths": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "needsReview": false
+        },
+        {
+          "id": "11-08",
+          "name": "加須うどん",
+          "category": "麺",
+          "areas": [
+            "加須"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "加須うどん"
+          ],
+          "seasonMonths": null,
+          "needsReview": true
+        },
+        {
+          "id": "11-09",
+          "name": "草加せんべい",
+          "category": "菓子",
+          "areas": [
+            "草加"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "草加せんべい"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "code": "12",
+      "name": "千葉県",
+      "dishes": [
+        {
+          "id": "12-01",
+          "name": "勝浦タンタンメン",
+          "category": "麺",
+          "areas": [
+            "勝浦"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "勝浦タンタンメン"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "12-02",
+          "name": "竹岡式ラーメン",
+          "category": "麺",
+          "areas": [
+            "富津(竹岡)"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "竹岡式ラーメン"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "12-03",
+          "name": "アリランラーメン",
+          "category": "麺",
+          "areas": [
+            "長柄",
+            "長南"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "アリランラーメン"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "12-04",
+          "name": "なめろう",
+          "category": "海鮮",
+          "areas": [
+            "房総",
+            "鴨川",
+            "銚子"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "なめろう"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "12-05",
+          "name": "はかりめ丼",
+          "category": "丼",
+          "areas": [
+            "富津"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "はかりめ丼"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "12-06",
+          "name": "さんが焼き",
+          "category": "海鮮",
+          "areas": [
+            "房総"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "さんが焼き"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "12-07",
+          "name": "太巻き祭りずし",
+          "category": "寿司",
+          "areas": [
+            "全域"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "太巻き祭りずし"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "12-08",
+          "name": "カレー焼きそば",
+          "category": "麺",
+          "areas": [
+            "香取(小見川)"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "カレー焼きそば"
+          ],
+          "seasonMonths": null,
+          "needsReview": true
+        }
+      ]
+    },
+    {
+      "code": "13",
+      "name": "東京都",
+      "dishes": [
+        {
+          "id": "13-01",
+          "name": "もんじゃ焼き",
+          "category": "粉もの",
+          "areas": [
+            "中央区(月島)"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "もんじゃ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "13-02",
+          "name": "江戸前寿司",
+          "category": "寿司",
+          "areas": [
+            "都心"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "江戸前寿司"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "13-03",
+          "name": "江戸前天ぷら",
+          "category": "揚げ物",
+          "areas": [
+            "都心"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "天ぷら"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "13-04",
+          "name": "深川めし",
+          "category": "ご飯",
+          "areas": [
+            "江東(深川)"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "深川めし"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "13-05",
+          "name": "ちゃんこ鍋",
+          "category": "鍋",
+          "areas": [
+            "墨田(両国)"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "ちゃんこ鍋"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "13-06",
+          "name": "どじょう鍋",
+          "category": "鍋",
+          "areas": [
+            "台東(浅草)"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "どじょう",
+            "柳川鍋"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "13-07",
+          "name": "油そば",
+          "category": "麺",
+          "areas": [
+            "武蔵野",
+            "多摩"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "油そば"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "13-08",
+          "name": "八王子ラーメン",
+          "category": "麺",
+          "areas": [
+            "八王子"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "八王子ラーメン"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "13-09",
+          "name": "島寿司",
+          "category": "寿司",
+          "areas": [
+            "伊豆諸島",
+            "八丈島"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "島寿司"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "13-10",
+          "name": "くさや",
+          "category": "海鮮",
+          "areas": [
+            "伊豆諸島"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "くさや"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "13-11",
+          "name": "雷おこし",
+          "category": "菓子",
+          "areas": [
+            "台東(浅草)"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "雷おこし"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "code": "14",
+      "name": "神奈川県",
+      "dishes": [
+        {
+          "id": "14-01",
+          "name": "家系ラーメン",
+          "category": "麺",
+          "areas": [
+            "横浜"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "家系ラーメン"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "14-02",
+          "name": "サンマーメン",
+          "category": "麺",
+          "areas": [
+            "横浜"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "サンマーメン"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "14-03",
+          "name": "横浜中華街の中華",
+          "category": "中華",
+          "areas": [
+            "横浜(中華街)"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "中華街"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "14-04",
+          "name": "牛鍋",
+          "category": "鍋",
+          "areas": [
+            "横浜"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "牛鍋"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "14-05",
+          "name": "生しらす丼",
+          "category": "丼",
+          "areas": [
+            "鎌倉",
+            "藤沢(江の島)"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "生しらす丼"
+          ],
+          "seasonMonths": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "needsReview": false
+        },
+        {
+          "id": "14-06",
+          "name": "三崎まぐろ",
+          "category": "海鮮",
+          "areas": [
+            "三浦(三崎)"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "三崎まぐろ",
+            "まぐろ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "14-07",
+          "name": "よこすか海軍カレー",
+          "category": "カレー",
+          "areas": [
+            "横須賀"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "海軍カレー"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "14-08",
+          "name": "ヨコスカネイビーバーガー",
+          "category": "洋食",
+          "areas": [
+            "横須賀"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "ネイビーバーガー"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "14-09",
+          "name": "シロコロホルモン",
+          "category": "肉料理",
+          "areas": [
+            "厚木"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "シロコロホルモン"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "14-10",
+          "name": "小田原かまぼこ",
+          "category": "その他",
+          "areas": [
+            "小田原"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "小田原かまぼこ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "14-11",
+          "name": "小田原おでん",
+          "category": "鍋",
+          "areas": [
+            "小田原"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "小田原おでん"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "14-12",
+          "name": "湯河原の担々やきそば",
+          "category": "麺",
+          "areas": [
+            "湯河原"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "担々やきそば"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "code": "15",
+      "name": "新潟県",
+      "dishes": [
+        {
+          "id": "15-01",
+          "name": "へぎそば",
+          "category": "麺",
+          "areas": [
+            "魚沼",
+            "十日町",
+            "小千谷"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "へぎそば"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "15-02",
+          "name": "タレカツ丼",
+          "category": "丼",
+          "areas": [
+            "新潟市"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "タレカツ丼"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "15-03",
+          "name": "燕三条背脂ラーメン",
+          "category": "麺",
+          "areas": [
+            "燕",
+            "三条"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "燕三条ラーメン",
+            "背脂ラーメン"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "15-04",
+          "name": "長岡生姜醤油ラーメン",
+          "category": "麺",
+          "areas": [
+            "長岡"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "生姜醤油ラーメン"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "15-05",
+          "name": "イタリアン（焼きそば）",
+          "category": "麺",
+          "areas": [
+            "新潟市",
+            "長岡"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "みかづき イタリアン",
+            "フレンド イタリアン"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "15-06",
+          "name": "栃尾の油揚げ",
+          "category": "郷土料理",
+          "areas": [
+            "長岡(栃尾)"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "栃尾の油揚げ",
+            "油揚げ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "15-07",
+          "name": "村上の鮭料理",
+          "category": "海鮮",
+          "areas": [
+            "村上"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "村上 鮭"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "15-08",
+          "name": "笹団子",
+          "category": "菓子",
+          "areas": [
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "笹団子"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "15-09",
+          "name": "のっぺ",
+          "category": "汁物",
+          "areas": [
+            "全域"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "のっぺ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "15-10",
+          "name": "ぽっぽ焼き",
+          "category": "菓子",
+          "areas": [
+            "新潟市",
+            "新発田"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "ぽっぽ焼き"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "code": "16",
+      "name": "富山県",
+      "dishes": [
+        {
+          "id": "16-01",
+          "name": "富山ブラックラーメン",
+          "category": "麺",
+          "areas": [
+            "富山市"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "富山ブラック"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "16-02",
+          "name": "ます寿司",
+          "category": "寿司",
+          "areas": [
+            "富山市"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "ますのすし",
+            "鱒寿司"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "16-03",
+          "name": "白えび料理",
+          "category": "海鮮",
+          "areas": [
+            "全域",
+            "射水"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "白えび"
+          ],
+          "seasonMonths": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "needsReview": false
+        },
+        {
+          "id": "16-04",
+          "name": "寒ぶり",
+          "category": "海鮮",
+          "areas": [
+            "氷見"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "寒ぶり",
+            "ぶりしゃぶ"
+          ],
+          "seasonMonths": [
+            1,
+            2,
+            11,
+            12
+          ],
+          "needsReview": false
+        },
+        {
+          "id": "16-05",
+          "name": "ほたるいか",
+          "category": "海鮮",
+          "areas": [
+            "滑川",
+            "富山市"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "ホタルイカ"
+          ],
+          "seasonMonths": [
+            3,
+            4,
+            5
+          ],
+          "needsReview": false
+        },
+        {
+          "id": "16-06",
+          "name": "富山湾鮨",
+          "category": "寿司",
+          "areas": [
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "富山湾鮨",
+            "寿司"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "16-07",
+          "name": "氷見うどん",
+          "category": "麺",
+          "areas": [
+            "氷見"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "氷見うどん"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "16-08",
+          "name": "昆布締め",
+          "category": "郷土料理",
+          "areas": [
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "昆布締め"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "16-09",
+          "name": "高岡コロッケ",
+          "category": "揚げ物",
+          "areas": [
+            "高岡"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "高岡コロッケ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "code": "17",
+      "name": "石川県",
+      "dishes": [
+        {
+          "id": "17-01",
+          "name": "金沢カレー",
+          "category": "カレー",
+          "areas": [
+            "金沢"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "金沢カレー"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "17-02",
+          "name": "金沢おでん",
+          "category": "鍋",
+          "areas": [
+            "金沢"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "金沢おでん",
+            "おでん"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "17-03",
+          "name": "近江町市場の海鮮丼",
+          "category": "丼",
+          "areas": [
+            "金沢"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "海鮮丼",
+            "近江町市場"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "17-04",
+          "name": "治部煮",
+          "category": "郷土料理",
+          "areas": [
+            "金沢"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "治部煮"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "17-05",
+          "name": "ハントンライス",
+          "category": "洋食",
+          "areas": [
+            "金沢"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "ハントンライス"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "17-06",
+          "name": "香箱がに",
+          "category": "海鮮",
+          "areas": [
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "香箱ガニ"
+          ],
+          "seasonMonths": [
+            11,
+            12
+          ],
+          "needsReview": false
+        },
+        {
+          "id": "17-07",
+          "name": "能登丼",
+          "category": "丼",
+          "areas": [
+            "能登"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "能登丼"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "17-08",
+          "name": "かぶら寿し",
+          "category": "寿司",
+          "areas": [
+            "金沢"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "かぶら寿し"
+          ],
+          "seasonMonths": [
+            1,
+            2,
+            12
+          ],
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "code": "18",
+      "name": "福井県",
+      "dishes": [
+        {
+          "id": "18-01",
+          "name": "ソースカツ丼",
+          "category": "丼",
+          "areas": [
+            "全域",
+            "福井市"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "ソースカツ丼",
+            "ヨーロッパ軒"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "18-02",
+          "name": "越前おろしそば",
+          "category": "麺",
+          "areas": [
+            "全域"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "おろしそば",
+            "越前そば"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "18-03",
+          "name": "焼き鯖寿司",
+          "category": "寿司",
+          "areas": [
+            "全域",
+            "小浜"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "焼き鯖寿司"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "18-04",
+          "name": "越前がに",
+          "category": "海鮮",
+          "areas": [
+            "越前町",
+            "坂井(三国)",
+            "敦賀"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "越前がに"
+          ],
+          "seasonMonths": [
+            1,
+            2,
+            3,
+            11,
+            12
+          ],
+          "needsReview": false
+        },
+        {
+          "id": "18-05",
+          "name": "せいこがに",
+          "category": "海鮮",
+          "areas": [
+            "越前町",
+            "坂井(三国)"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "せいこがに"
+          ],
+          "seasonMonths": [
+            11,
+            12
+          ],
+          "needsReview": false
+        },
+        {
+          "id": "18-06",
+          "name": "ボルガライス",
+          "category": "洋食",
+          "areas": [
+            "越前市(武生)"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "ボルガライス"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "18-07",
+          "name": "敦賀ラーメン",
+          "category": "麺",
+          "areas": [
+            "敦賀"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "敦賀ラーメン"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "18-08",
+          "name": "秋吉の焼き鳥（純けい）",
+          "category": "焼き鳥",
+          "areas": [
+            "全域"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "秋吉",
+            "純けい"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "18-09",
+          "name": "甘えび",
+          "category": "海鮮",
+          "areas": [
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "甘えび"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "18-10",
+          "name": "焼き鯖",
+          "category": "海鮮",
+          "areas": [
+            "小浜",
+            "若狭"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "焼き鯖",
+            "浜焼き鯖"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "18-11",
+          "name": "若狭ふぐ",
+          "category": "海鮮",
+          "areas": [
+            "若狭",
+            "小浜"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "若狭ふぐ"
+          ],
+          "seasonMonths": [
+            1,
+            2,
+            3,
+            10,
+            11,
+            12
+          ],
+          "needsReview": false
+        },
+        {
+          "id": "18-12",
+          "name": "へしこ",
+          "category": "郷土料理",
+          "areas": [
+            "若狭",
+            "美浜"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "へしこ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "18-13",
+          "name": "竹田の油揚げ",
+          "category": "郷土料理",
+          "areas": [
+            "坂井(丸岡竹田)"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "油揚げ",
+            "谷口屋"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "18-14",
+          "name": "永平寺のごま豆腐",
+          "category": "郷土料理",
+          "areas": [
+            "永平寺"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "ごま豆腐"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "18-15",
+          "name": "水ようかん",
+          "category": "菓子",
+          "areas": [
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "水ようかん"
+          ],
+          "seasonMonths": [
+            1,
+            2,
+            3,
+            11,
+            12
+          ],
+          "needsReview": false
+        },
+        {
+          "id": "18-16",
+          "name": "羽二重餅",
+          "category": "菓子",
+          "areas": [
+            "福井市"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "羽二重餅"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "18-17",
+          "name": "小鯛ささ漬け",
+          "category": "海鮮",
+          "areas": [
+            "小浜"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "小鯛ささ漬け"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "code": "19",
+      "name": "山梨県",
+      "dishes": [
+        {
+          "id": "19-01",
+          "name": "ほうとう",
+          "category": "麺",
+          "areas": [
+            "全域",
+            "甲府",
+            "河口湖"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "ほうとう"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "19-02",
+          "name": "吉田のうどん",
+          "category": "麺",
+          "areas": [
+            "富士吉田"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "吉田のうどん"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "19-03",
+          "name": "甲府鳥もつ煮",
+          "category": "肉料理",
+          "areas": [
+            "甲府"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "鳥もつ煮"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "19-04",
+          "name": "おざら",
+          "category": "麺",
+          "areas": [
+            "甲府盆地"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "おざら"
+          ],
+          "seasonMonths": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "needsReview": false
+        },
+        {
+          "id": "19-05",
+          "name": "甲州の馬刺し",
+          "category": "肉料理",
+          "areas": [
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "馬刺し"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "19-06",
+          "name": "信玄餅",
+          "category": "菓子",
+          "areas": [
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "信玄餅"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "19-07",
+          "name": "煮貝",
+          "category": "海鮮",
+          "areas": [
+            "甲府"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "煮貝",
+            "あわびの煮貝"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "code": "20",
+      "name": "長野県",
+      "dishes": [
+        {
+          "id": "20-01",
+          "name": "信州そば",
+          "category": "麺",
+          "areas": [
+            "全域",
+            "戸隠",
+            "松本"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "信州そば",
+            "戸隠そば"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "20-02",
+          "name": "おやき",
+          "category": "粉もの",
+          "areas": [
+            "北信",
+            "東信",
+            "長野市"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "おやき"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "20-03",
+          "name": "山賊焼き",
+          "category": "揚げ物",
+          "areas": [
+            "松本",
+            "塩尻"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "山賊焼"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "20-04",
+          "name": "駒ヶ根ソースかつ丼",
+          "category": "丼",
+          "areas": [
+            "駒ヶ根"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "ソースかつ丼"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "20-05",
+          "name": "ローメン",
+          "category": "麺",
+          "areas": [
+            "伊那"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "ローメン"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "20-06",
+          "name": "伊那の馬刺し",
+          "category": "肉料理",
+          "areas": [
+            "伊那",
+            "松本"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "馬刺し"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "20-07",
+          "name": "五平餅",
+          "category": "菓子",
+          "areas": [
+            "南信",
+            "木曽"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "五平餅"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "20-08",
+          "name": "小布施の栗菓子",
+          "category": "菓子",
+          "areas": [
+            "小布施"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "栗おこわ",
+            "栗菓子"
+          ],
+          "seasonMonths": [
+            9,
+            10,
+            11
+          ],
+          "needsReview": false
+        },
+        {
+          "id": "20-09",
+          "name": "佐久の鯉料理",
+          "category": "海鮮",
+          "areas": [
+            "佐久"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "鯉料理"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "code": "21",
+      "name": "岐阜県",
+      "dishes": [
+        {
+          "id": "21-01",
+          "name": "飛騨牛",
+          "category": "肉料理",
+          "areas": [
+            "高山",
+            "飛騨"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "飛騨牛"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "21-02",
+          "name": "高山ラーメン",
+          "category": "麺",
+          "areas": [
+            "高山"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "高山ラーメン",
+            "飛騨中華そば"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "21-03",
+          "name": "鶏ちゃん",
+          "category": "肉料理",
+          "areas": [
+            "郡上",
+            "下呂",
+            "飛騨"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "鶏ちゃん"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "21-04",
+          "name": "朴葉味噌",
+          "category": "郷土料理",
+          "areas": [
+            "飛騨"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "朴葉味噌"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "21-05",
+          "name": "鮎料理",
+          "category": "海鮮",
+          "areas": [
+            "岐阜市(長良川)",
+            "関",
+            "郡上"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "鮎"
+          ],
+          "seasonMonths": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "needsReview": false
+        },
+        {
+          "id": "21-06",
+          "name": "栗きんとん",
+          "category": "菓子",
+          "areas": [
+            "中津川",
+            "恵那"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "栗きんとん"
+          ],
+          "seasonMonths": [
+            9,
+            10,
+            11
+          ],
+          "needsReview": false
+        },
+        {
+          "id": "21-07",
+          "name": "五平餅",
+          "category": "菓子",
+          "areas": [
+            "東濃",
+            "飛騨"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "五平餅"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "21-08",
+          "name": "岐阜タンメン",
+          "category": "麺",
+          "areas": [
+            "岐阜市",
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "岐阜タンメン"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "21-09",
+          "name": "関のうなぎ",
+          "category": "海鮮",
+          "areas": [
+            "関"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "うなぎ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "21-10",
+          "name": "漬物ステーキ",
+          "category": "郷土料理",
+          "areas": [
+            "飛騨"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "漬物ステーキ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "code": "22",
+      "name": "静岡県",
+      "dishes": [
+        {
+          "id": "22-01",
+          "name": "浜松餃子",
+          "category": "餃子",
+          "areas": [
+            "浜松"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "浜松餃子",
+            "餃子"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "22-02",
+          "name": "富士宮やきそば",
+          "category": "麺",
+          "areas": [
+            "富士宮"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "富士宮やきそば"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "22-03",
+          "name": "静岡おでん",
+          "category": "鍋",
+          "areas": [
+            "静岡市"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "静岡おでん"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "22-04",
+          "name": "浜名湖のうなぎ",
+          "category": "海鮮",
+          "areas": [
+            "浜松"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "うなぎ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "22-05",
+          "name": "さわやかのハンバーグ",
+          "category": "洋食",
+          "areas": [
+            "全域"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "さわやか"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "22-06",
+          "name": "桜えび",
+          "category": "海鮮",
+          "areas": [
+            "静岡市(由比)",
+            "富士"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "桜えび"
+          ],
+          "seasonMonths": [
+            3,
+            4,
+            5,
+            6,
+            10,
+            11,
+            12
+          ],
+          "needsReview": false
+        },
+        {
+          "id": "22-07",
+          "name": "生しらす",
+          "category": "海鮮",
+          "areas": [
+            "静岡市",
+            "焼津",
+            "用宗"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "生しらす"
+          ],
+          "seasonMonths": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "needsReview": false
+        },
+        {
+          "id": "22-08",
+          "name": "清水のまぐろ",
+          "category": "海鮮",
+          "areas": [
+            "静岡市(清水)"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "まぐろ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "22-09",
+          "name": "金目鯛の煮付け",
+          "category": "海鮮",
+          "areas": [
+            "伊豆",
+            "稲取",
+            "下田"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "金目鯛"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "22-10",
+          "name": "黒はんぺん",
+          "category": "その他",
+          "areas": [
+            "静岡市",
+            "焼津"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "黒はんぺん"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "22-11",
+          "name": "安倍川もち",
+          "category": "菓子",
+          "areas": [
+            "静岡市"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "安倍川もち"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "code": "23",
+      "name": "愛知県",
+      "dishes": [
+        {
+          "id": "23-01",
+          "name": "味噌カツ",
+          "category": "揚げ物",
+          "areas": [
+            "名古屋"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "味噌カツ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "23-02",
+          "name": "ひつまぶし",
+          "category": "海鮮",
+          "areas": [
+            "名古屋"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "ひつまぶし"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "23-03",
+          "name": "手羽先唐揚げ",
+          "category": "揚げ物",
+          "areas": [
+            "名古屋"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "手羽先"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "23-04",
+          "name": "味噌煮込みうどん",
+          "category": "麺",
+          "areas": [
+            "名古屋"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "味噌煮込みうどん"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "23-05",
+          "name": "きしめん",
+          "category": "麺",
+          "areas": [
+            "名古屋"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "きしめん"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "23-06",
+          "name": "台湾ラーメン",
+          "category": "麺",
+          "areas": [
+            "名古屋"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "台湾ラーメン"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "23-07",
+          "name": "あんかけスパゲティ",
+          "category": "洋食",
+          "areas": [
+            "名古屋"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "あんかけスパ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "23-08",
+          "name": "鉄板ナポリタン",
+          "category": "洋食",
+          "areas": [
+            "名古屋"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "鉄板ナポリタン"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "23-09",
+          "name": "天むす",
+          "category": "ご飯",
+          "areas": [
+            "名古屋"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "天むす"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "23-10",
+          "name": "どて煮",
+          "category": "肉料理",
+          "areas": [
+            "名古屋"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "どて煮"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "23-11",
+          "name": "小倉トースト",
+          "category": "喫茶",
+          "areas": [
+            "名古屋"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "小倉トースト"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "23-12",
+          "name": "喫茶店のモーニング",
+          "category": "喫茶",
+          "areas": [
+            "一宮",
+            "名古屋"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "モーニング 喫茶"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "23-13",
+          "name": "豊橋カレーうどん",
+          "category": "麺",
+          "areas": [
+            "豊橋"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "豊橋カレーうどん"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "code": "24",
+      "name": "三重県",
+      "dishes": [
+        {
+          "id": "24-01",
+          "name": "伊勢うどん",
+          "category": "麺",
+          "areas": [
+            "伊勢"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "伊勢うどん"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "24-02",
+          "name": "松阪牛",
+          "category": "肉料理",
+          "areas": [
+            "松阪"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "松阪牛"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "24-03",
+          "name": "四日市とんてき",
+          "category": "肉料理",
+          "areas": [
+            "四日市"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "とんてき"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "24-04",
+          "name": "赤福餅",
+          "category": "菓子",
+          "areas": [
+            "伊勢"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "赤福"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "24-05",
+          "name": "てこね寿司",
+          "category": "寿司",
+          "areas": [
+            "志摩",
+            "伊勢"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "てこね寿司"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "24-06",
+          "name": "伊勢海老",
+          "category": "海鮮",
+          "areas": [
+            "伊勢",
+            "志摩"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "伊勢海老"
+          ],
+          "seasonMonths": [
+            1,
+            2,
+            3,
+            4,
+            10,
+            11,
+            12
+          ],
+          "needsReview": false
+        },
+        {
+          "id": "24-07",
+          "name": "的矢かき",
+          "category": "海鮮",
+          "areas": [
+            "志摩"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "的矢かき",
+            "牡蠣"
+          ],
+          "seasonMonths": [
+            1,
+            2,
+            3,
+            11,
+            12
+          ],
+          "needsReview": false
+        },
+        {
+          "id": "24-08",
+          "name": "桑名のはまぐり",
+          "category": "海鮮",
+          "areas": [
+            "桑名"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "はまぐり"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "24-09",
+          "name": "津ぎょうざ",
+          "category": "餃子",
+          "areas": [
+            "津"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "津ぎょうざ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "24-10",
+          "name": "亀山みそ焼きうどん",
+          "category": "麺",
+          "areas": [
+            "亀山"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "みそ焼きうどん"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "24-11",
+          "name": "めはり寿司",
+          "category": "寿司",
+          "areas": [
+            "熊野",
+            "尾鷲"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "めはり寿司"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "code": "25",
+      "name": "滋賀県",
+      "dishes": [
+        {
+          "id": "25-01",
+          "name": "近江牛",
+          "category": "肉料理",
+          "areas": [
+            "近江八幡",
+            "彦根",
+            "全域"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "近江牛"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "25-02",
+          "name": "近江ちゃんぽん",
+          "category": "麺",
+          "areas": [
+            "彦根",
+            "全域"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "近江ちゃんぽん"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "25-03",
+          "name": "焼鯖そうめん",
+          "category": "麺",
+          "areas": [
+            "長浜"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "焼鯖そうめん"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "25-04",
+          "name": "のっぺいうどん",
+          "category": "麺",
+          "areas": [
+            "長浜"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "のっぺいうどん"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "25-05",
+          "name": "鴨鍋",
+          "category": "鍋",
+          "areas": [
+            "長浜",
+            "湖北"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "鴨鍋"
+          ],
+          "seasonMonths": [
+            1,
+            2,
+            3,
+            11,
+            12
+          ],
+          "needsReview": false
+        },
+        {
+          "id": "25-06",
+          "name": "サラダパン",
+          "category": "パン",
+          "areas": [
+            "長浜(木之本)"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "サラダパン"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "25-07",
+          "name": "鮒寿司",
+          "category": "寿司",
+          "areas": [
+            "全域",
+            "高島"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "鮒寿司"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "25-08",
+          "name": "赤こんにゃく",
+          "category": "郷土料理",
+          "areas": [
+            "近江八幡"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "赤こんにゃく"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "25-09",
+          "name": "湖魚料理",
+          "category": "海鮮",
+          "areas": [
+            "琵琶湖周辺"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "湖魚",
+            "鮎の佃煮"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "code": "26",
+      "name": "京都府",
+      "dishes": [
+        {
+          "id": "26-01",
+          "name": "おばんざい",
+          "category": "郷土料理",
+          "areas": [
+            "京都市"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "おばんざい"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "26-02",
+          "name": "湯豆腐",
+          "category": "郷土料理",
+          "areas": [
+            "京都市(嵯峨野・南禅寺)"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "湯豆腐"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "26-03",
+          "name": "にしんそば",
+          "category": "麺",
+          "areas": [
+            "京都市"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "にしんそば"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "26-04",
+          "name": "鯖寿司",
+          "category": "寿司",
+          "areas": [
+            "京都市"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "鯖寿司"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "26-05",
+          "name": "京都ラーメン",
+          "category": "麺",
+          "areas": [
+            "京都市"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "京都ラーメン"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "26-06",
+          "name": "宇治抹茶スイーツ",
+          "category": "甘味",
+          "areas": [
+            "宇治",
+            "京都市"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "抹茶 スイーツ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "26-07",
+          "name": "湯葉料理",
+          "category": "郷土料理",
+          "areas": [
+            "京都市"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "湯葉"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "26-08",
+          "name": "生麩料理",
+          "category": "郷土料理",
+          "areas": [
+            "京都市"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "生麩"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "26-09",
+          "name": "いもぼう",
+          "category": "郷土料理",
+          "areas": [
+            "京都市(円山)"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "いもぼう"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "26-10",
+          "name": "舞鶴の海鮮",
+          "category": "海鮮",
+          "areas": [
+            "舞鶴"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "舞鶴 海鮮"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "code": "27",
+      "name": "大阪府",
+      "dishes": [
+        {
+          "id": "27-01",
+          "name": "たこ焼き",
+          "category": "粉もの",
+          "areas": [
+            "全域"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "たこ焼き"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "27-02",
+          "name": "お好み焼き",
+          "category": "粉もの",
+          "areas": [
+            "全域"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "お好み焼き"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "27-03",
+          "name": "串カツ",
+          "category": "揚げ物",
+          "areas": [
+            "大阪市(新世界)",
+            "全域"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "串カツ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "27-04",
+          "name": "きつねうどん",
+          "category": "麺",
+          "areas": [
+            "全域"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "きつねうどん"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "27-05",
+          "name": "ホルモン焼き",
+          "category": "肉料理",
+          "areas": [
+            "大阪市(鶴橋)"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "ホルモン"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "27-06",
+          "name": "豚まん",
+          "category": "中華",
+          "areas": [
+            "全域"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "豚まん"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "27-07",
+          "name": "肉吸い",
+          "category": "汁物",
+          "areas": [
+            "大阪市(難波)"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "肉吸い"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "27-08",
+          "name": "ねぎ焼き",
+          "category": "粉もの",
+          "areas": [
+            "大阪市(十三)"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "ねぎ焼き"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "27-09",
+          "name": "かすうどん",
+          "category": "麺",
+          "areas": [
+            "南河内",
+            "羽曳野",
+            "富田林"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "かすうどん"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "27-10",
+          "name": "どて焼き",
+          "category": "肉料理",
+          "areas": [
+            "大阪市(新世界)"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "どて焼き"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "27-11",
+          "name": "いか焼き",
+          "category": "粉もの",
+          "areas": [
+            "大阪市(梅田)"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "いか焼き"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "27-12",
+          "name": "てっちり",
+          "category": "鍋",
+          "areas": [
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "てっちり",
+            "ふぐ"
+          ],
+          "seasonMonths": [
+            1,
+            2,
+            3,
+            10,
+            11,
+            12
+          ],
+          "needsReview": false
+        },
+        {
+          "id": "27-13",
+          "name": "箱寿司",
+          "category": "寿司",
+          "areas": [
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "箱寿司",
+            "大阪寿司"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "code": "28",
+      "name": "兵庫県",
+      "dishes": [
+        {
+          "id": "28-01",
+          "name": "明石焼き",
+          "category": "粉もの",
+          "areas": [
+            "明石"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "明石焼き",
+            "玉子焼"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "28-02",
+          "name": "神戸牛",
+          "category": "肉料理",
+          "areas": [
+            "神戸"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "神戸牛"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "28-03",
+          "name": "そばめし",
+          "category": "粉もの",
+          "areas": [
+            "神戸(長田)"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "そばめし"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "28-04",
+          "name": "神戸南京町の中華",
+          "category": "中華",
+          "areas": [
+            "神戸(南京町)"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "南京町",
+            "豚まん"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "28-05",
+          "name": "出石皿そば",
+          "category": "麺",
+          "areas": [
+            "豊岡(出石)"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "出石そば",
+            "皿そば"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "28-06",
+          "name": "松葉がに",
+          "category": "海鮮",
+          "areas": [
+            "香美(香住)",
+            "豊岡(城崎)"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "松葉ガニ"
+          ],
+          "seasonMonths": [
+            1,
+            2,
+            3,
+            11,
+            12
+          ],
+          "needsReview": false
+        },
+        {
+          "id": "28-07",
+          "name": "ぼっかけ",
+          "category": "郷土料理",
+          "areas": [
+            "神戸(長田)"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "ぼっかけ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "28-08",
+          "name": "姫路おでん",
+          "category": "鍋",
+          "areas": [
+            "姫路"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "姫路おでん"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "28-09",
+          "name": "揖保乃糸のそうめん",
+          "category": "麺",
+          "areas": [
+            "たつの"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "そうめん"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "28-10",
+          "name": "播磨の牡蠣",
+          "category": "海鮮",
+          "areas": [
+            "赤穂",
+            "相生",
+            "たつの(室津)"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "牡蠣"
+          ],
+          "seasonMonths": [
+            1,
+            2,
+            3,
+            11,
+            12
+          ],
+          "needsReview": false
+        },
+        {
+          "id": "28-11",
+          "name": "いかなごのくぎ煮",
+          "category": "郷土料理",
+          "areas": [
+            "神戸",
+            "明石"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "くぎ煮"
+          ],
+          "seasonMonths": [
+            3,
+            4
+          ],
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "code": "29",
+      "name": "奈良県",
+      "dishes": [
+        {
+          "id": "29-01",
+          "name": "柿の葉寿司",
+          "category": "寿司",
+          "areas": [
+            "全域",
+            "吉野"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "柿の葉寿司"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "29-02",
+          "name": "三輪そうめん",
+          "category": "麺",
+          "areas": [
+            "桜井"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "三輪そうめん"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "29-03",
+          "name": "天理ラーメン",
+          "category": "麺",
+          "areas": [
+            "天理"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "天理ラーメン",
+            "天理スタミナラーメン"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "29-04",
+          "name": "吉野葛のスイーツ",
+          "category": "甘味",
+          "areas": [
+            "吉野"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "吉野葛",
+            "葛餅"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "29-05",
+          "name": "茶粥",
+          "category": "郷土料理",
+          "areas": [
+            "全域"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "茶粥"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "29-06",
+          "name": "飛鳥鍋",
+          "category": "鍋",
+          "areas": [
+            "明日香"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "飛鳥鍋"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "29-07",
+          "name": "奈良漬",
+          "category": "郷土料理",
+          "areas": [
+            "全域"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "奈良漬"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "code": "30",
+      "name": "和歌山県",
+      "dishes": [
+        {
+          "id": "30-01",
+          "name": "和歌山ラーメン",
+          "category": "麺",
+          "areas": [
+            "和歌山市"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "和歌山ラーメン",
+            "中華そば"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "30-02",
+          "name": "勝浦の生まぐろ",
+          "category": "海鮮",
+          "areas": [
+            "那智勝浦"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "生まぐろ",
+            "まぐろ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "30-03",
+          "name": "めはり寿司",
+          "category": "寿司",
+          "areas": [
+            "新宮",
+            "熊野"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "めはり寿司"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "30-04",
+          "name": "クエ鍋",
+          "category": "鍋",
+          "areas": [
+            "日高",
+            "白浜"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "クエ"
+          ],
+          "seasonMonths": [
+            1,
+            2,
+            11,
+            12
+          ],
+          "needsReview": false
+        },
+        {
+          "id": "30-05",
+          "name": "鯨料理",
+          "category": "海鮮",
+          "areas": [
+            "太地"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "鯨"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "30-06",
+          "name": "梅干し",
+          "category": "その他",
+          "areas": [
+            "みなべ",
+            "田辺"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "梅干し"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "30-07",
+          "name": "茶がゆ",
+          "category": "郷土料理",
+          "areas": [
+            "全域"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "茶がゆ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "code": "31",
+      "name": "鳥取県",
+      "dishes": [
+        {
+          "id": "31-01",
+          "name": "松葉がに",
+          "category": "海鮮",
+          "areas": [
+            "全域",
+            "岩美",
+            "境港"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "松葉ガニ"
+          ],
+          "seasonMonths": [
+            1,
+            2,
+            3,
+            11,
+            12
+          ],
+          "needsReview": false
+        },
+        {
+          "id": "31-02",
+          "name": "鳥取牛骨ラーメン",
+          "category": "麺",
+          "areas": [
+            "中部",
+            "倉吉",
+            "琴浦"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "牛骨ラーメン"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "31-03",
+          "name": "境港の海鮮丼",
+          "category": "丼",
+          "areas": [
+            "境港"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "海鮮丼"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "31-04",
+          "name": "とうふちくわ",
+          "category": "その他",
+          "areas": [
+            "鳥取市"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "とうふちくわ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "31-05",
+          "name": "大山おこわ",
+          "category": "ご飯",
+          "areas": [
+            "大山",
+            "米子"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "大山おこわ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "31-06",
+          "name": "あご野焼き",
+          "category": "その他",
+          "areas": [
+            "全域"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "あご野焼き"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "31-07",
+          "name": "いただき",
+          "category": "ご飯",
+          "areas": [
+            "米子(弓ヶ浜)"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "いただき"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "code": "32",
+      "name": "島根県",
+      "dishes": [
+        {
+          "id": "32-01",
+          "name": "出雲そば",
+          "category": "麺",
+          "areas": [
+            "出雲",
+            "松江"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "出雲そば",
+            "割子そば"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "32-02",
+          "name": "しじみ汁",
+          "category": "汁物",
+          "areas": [
+            "松江(宍道湖)"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "しじみ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "32-03",
+          "name": "のどぐろ",
+          "category": "海鮮",
+          "areas": [
+            "浜田",
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "のどぐろ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "32-04",
+          "name": "出雲ぜんざい",
+          "category": "甘味",
+          "areas": [
+            "出雲"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "出雲ぜんざい"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "32-05",
+          "name": "隠岐の岩がき",
+          "category": "海鮮",
+          "areas": [
+            "隠岐"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "岩がき"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "32-06",
+          "name": "松江の鯛めし",
+          "category": "ご飯",
+          "areas": [
+            "松江"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "鯛めし"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "32-07",
+          "name": "津和野のうずめ飯",
+          "category": "ご飯",
+          "areas": [
+            "津和野"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "うずめ飯"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "code": "33",
+      "name": "岡山県",
+      "dishes": [
+        {
+          "id": "33-01",
+          "name": "デミカツ丼",
+          "category": "丼",
+          "areas": [
+            "岡山市"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "デミカツ丼"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "33-02",
+          "name": "日生カキオコ",
+          "category": "粉もの",
+          "areas": [
+            "備前(日生)"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "カキオコ"
+          ],
+          "seasonMonths": [
+            1,
+            2,
+            3,
+            11,
+            12
+          ],
+          "needsReview": false
+        },
+        {
+          "id": "33-03",
+          "name": "津山ホルモンうどん",
+          "category": "麺",
+          "areas": [
+            "津山"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "ホルモンうどん"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "33-04",
+          "name": "蒜山焼きそば",
+          "category": "麺",
+          "areas": [
+            "真庭(蒜山)"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "ひるぜん焼そば"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "33-05",
+          "name": "えびめし",
+          "category": "ご飯",
+          "areas": [
+            "岡山市"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "えびめし"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "33-06",
+          "name": "笠岡ラーメン",
+          "category": "麺",
+          "areas": [
+            "笠岡"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "笠岡ラーメン"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "33-07",
+          "name": "ばら寿司",
+          "category": "寿司",
+          "areas": [
+            "岡山市",
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "ばら寿司",
+            "祭り寿司"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "33-08",
+          "name": "ままかり寿司",
+          "category": "寿司",
+          "areas": [
+            "岡山市",
+            "倉敷"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "ままかり"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "33-09",
+          "name": "きびだんご",
+          "category": "菓子",
+          "areas": [
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "きびだんご"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "code": "34",
+      "name": "広島県",
+      "dishes": [
+        {
+          "id": "34-01",
+          "name": "広島お好み焼き",
+          "category": "粉もの",
+          "areas": [
+            "広島市",
+            "全域"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "お好み焼き"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "34-02",
+          "name": "広島の牡蠣料理",
+          "category": "海鮮",
+          "areas": [
+            "全域",
+            "広島市",
+            "廿日市"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "牡蠣"
+          ],
+          "seasonMonths": [
+            1,
+            2,
+            3,
+            10,
+            11,
+            12
+          ],
+          "needsReview": false
+        },
+        {
+          "id": "34-03",
+          "name": "尾道ラーメン",
+          "category": "麺",
+          "areas": [
+            "尾道"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "尾道ラーメン"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "34-04",
+          "name": "汁なし担担麺",
+          "category": "麺",
+          "areas": [
+            "広島市"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "汁なし担担麺"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "34-05",
+          "name": "広島つけ麺",
+          "category": "麺",
+          "areas": [
+            "広島市"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "広島つけ麺"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "34-06",
+          "name": "宮島のあなご飯",
+          "category": "ご飯",
+          "areas": [
+            "廿日市(宮島)"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "あなごめし"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "34-07",
+          "name": "もみじ饅頭",
+          "category": "菓子",
+          "areas": [
+            "廿日市(宮島)"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "もみじ饅頭"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "34-08",
+          "name": "呉冷麺",
+          "category": "麺",
+          "areas": [
+            "呉"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "呉冷麺"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "34-09",
+          "name": "がんす",
+          "category": "揚げ物",
+          "areas": [
+            "呉"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "がんす"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "34-10",
+          "name": "府中焼き",
+          "category": "粉もの",
+          "areas": [
+            "府中"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "府中焼き"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "34-11",
+          "name": "呉海自カレー",
+          "category": "カレー",
+          "areas": [
+            "呉"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "呉 カレー"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "code": "35",
+      "name": "山口県",
+      "dishes": [
+        {
+          "id": "35-01",
+          "name": "ふぐ料理",
+          "category": "海鮮",
+          "areas": [
+            "下関"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "ふぐ"
+          ],
+          "seasonMonths": [
+            1,
+            2,
+            3,
+            10,
+            11,
+            12
+          ],
+          "needsReview": false
+        },
+        {
+          "id": "35-02",
+          "name": "瓦そば",
+          "category": "麺",
+          "areas": [
+            "下関(川棚)"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "瓦そば"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "35-03",
+          "name": "岩国寿司",
+          "category": "寿司",
+          "areas": [
+            "岩国"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "岩国寿司"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "35-04",
+          "name": "宇部ラーメン",
+          "category": "麺",
+          "areas": [
+            "宇部"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "宇部ラーメン"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "35-05",
+          "name": "下関の鯨料理",
+          "category": "海鮮",
+          "areas": [
+            "下関"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "鯨"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "35-06",
+          "name": "外郎",
+          "category": "菓子",
+          "areas": [
+            "山口市"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "外郎"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "35-07",
+          "name": "けんちょう",
+          "category": "郷土料理",
+          "areas": [
+            "全域"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "けんちょう"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "code": "36",
+      "name": "徳島県",
+      "dishes": [
+        {
+          "id": "36-01",
+          "name": "徳島ラーメン",
+          "category": "麺",
+          "areas": [
+            "徳島市"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "徳島ラーメン"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "36-02",
+          "name": "祖谷そば",
+          "category": "麺",
+          "areas": [
+            "三好(祖谷)"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "祖谷そば"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "36-03",
+          "name": "たらいうどん",
+          "category": "麺",
+          "areas": [
+            "阿波(土成)"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "たらいうどん"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "36-04",
+          "name": "半田そうめん",
+          "category": "麺",
+          "areas": [
+            "つるぎ(半田)"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "半田そうめん"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "36-05",
+          "name": "フィッシュカツ",
+          "category": "揚げ物",
+          "areas": [
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "フィッシュカツ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "36-06",
+          "name": "阿波尾鶏",
+          "category": "肉料理",
+          "areas": [
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "阿波尾鶏"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "36-07",
+          "name": "鳴門金時のスイーツ",
+          "category": "菓子",
+          "areas": [
+            "鳴門"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "鳴門金時"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "36-08",
+          "name": "そば米雑炊",
+          "category": "汁物",
+          "areas": [
+            "県西"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "そば米雑炊"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "code": "37",
+      "name": "香川県",
+      "dishes": [
+        {
+          "id": "37-01",
+          "name": "讃岐うどん",
+          "category": "麺",
+          "areas": [
+            "全域"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "讃岐うどん",
+            "うどん"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "37-02",
+          "name": "骨付鳥",
+          "category": "肉料理",
+          "areas": [
+            "丸亀",
+            "全域"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "骨付鳥"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "37-03",
+          "name": "しっぽくうどん",
+          "category": "麺",
+          "areas": [
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "しっぽくうどん"
+          ],
+          "seasonMonths": [
+            1,
+            2,
+            11,
+            12
+          ],
+          "needsReview": false
+        },
+        {
+          "id": "37-04",
+          "name": "小豆島そうめん",
+          "category": "麺",
+          "areas": [
+            "小豆島"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "小豆島 そうめん"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "37-05",
+          "name": "しょうゆ豆",
+          "category": "郷土料理",
+          "areas": [
+            "全域"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "しょうゆ豆"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "37-06",
+          "name": "あん餅雑煮",
+          "category": "汁物",
+          "areas": [
+            "全域"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "あん餅雑煮"
+          ],
+          "seasonMonths": [
+            1
+          ],
+          "needsReview": false
+        },
+        {
+          "id": "37-07",
+          "name": "打ち込み汁",
+          "category": "汁物",
+          "areas": [
+            "全域"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "打ち込み汁"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "code": "38",
+      "name": "愛媛県",
+      "dishes": [
+        {
+          "id": "38-01",
+          "name": "鯛めし",
+          "category": "ご飯",
+          "areas": [
+            "宇和島",
+            "松山",
+            "全域"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "鯛めし"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "38-02",
+          "name": "じゃこ天",
+          "category": "揚げ物",
+          "areas": [
+            "宇和島",
+            "八幡浜"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "じゃこ天"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "38-03",
+          "name": "八幡浜ちゃんぽん",
+          "category": "麺",
+          "areas": [
+            "八幡浜"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "八幡浜ちゃんぽん"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "38-04",
+          "name": "焼豚玉子飯",
+          "category": "丼",
+          "areas": [
+            "今治"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "焼豚玉子飯"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "38-05",
+          "name": "今治の焼き鳥",
+          "category": "焼き鳥",
+          "areas": [
+            "今治"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "今治 焼き鳥"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "38-06",
+          "name": "松山鍋焼きうどん",
+          "category": "麺",
+          "areas": [
+            "松山"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "鍋焼きうどん"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "38-07",
+          "name": "坊っちゃん団子",
+          "category": "菓子",
+          "areas": [
+            "松山"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "坊っちゃん団子"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "38-08",
+          "name": "宇和島のさつま",
+          "category": "郷土料理",
+          "areas": [
+            "宇和島"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "さつま",
+            "さつま汁"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "38-09",
+          "name": "ふくめん",
+          "category": "郷土料理",
+          "areas": [
+            "宇和島"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "ふくめん"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "code": "39",
+      "name": "高知県",
+      "dishes": [
+        {
+          "id": "39-01",
+          "name": "かつおのたたき",
+          "category": "海鮮",
+          "areas": [
+            "全域",
+            "高知市"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "かつおのたたき",
+            "藁焼き"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "39-02",
+          "name": "須崎鍋焼きラーメン",
+          "category": "麺",
+          "areas": [
+            "須崎"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "鍋焼きラーメン"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "39-03",
+          "name": "皿鉢料理",
+          "category": "郷土料理",
+          "areas": [
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "皿鉢料理"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "39-04",
+          "name": "田舎寿司",
+          "category": "寿司",
+          "areas": [
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "田舎寿司"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "39-05",
+          "name": "うつぼのたたき",
+          "category": "海鮮",
+          "areas": [
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "うつぼ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "39-06",
+          "name": "屋台餃子",
+          "category": "餃子",
+          "areas": [
+            "高知市"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "屋台餃子"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "39-07",
+          "name": "土佐あかうし",
+          "category": "肉料理",
+          "areas": [
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "土佐あかうし"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "39-08",
+          "name": "四万十の川魚料理",
+          "category": "海鮮",
+          "areas": [
+            "四万十"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "川えび",
+            "天然鮎"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "39-09",
+          "name": "アイスクリン",
+          "category": "甘味",
+          "areas": [
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "アイスクリン"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "39-10",
+          "name": "帽子パン",
+          "category": "パン",
+          "areas": [
+            "高知市"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "帽子パン"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "code": "40",
+      "name": "福岡県",
+      "dishes": [
+        {
+          "id": "40-01",
+          "name": "博多ラーメン",
+          "category": "麺",
+          "areas": [
+            "福岡市"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "博多ラーメン",
+            "豚骨ラーメン"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "40-02",
+          "name": "久留米ラーメン",
+          "category": "麺",
+          "areas": [
+            "久留米"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "久留米ラーメン"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "40-03",
+          "name": "もつ鍋",
+          "category": "鍋",
+          "areas": [
+            "福岡市"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "もつ鍋"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "40-04",
+          "name": "水炊き",
+          "category": "鍋",
+          "areas": [
+            "福岡市"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "水炊き"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "40-05",
+          "name": "明太子料理",
+          "category": "その他",
+          "areas": [
+            "福岡市"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "明太子"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "40-06",
+          "name": "ごまさば",
+          "category": "海鮮",
+          "areas": [
+            "福岡市"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "ごまさば"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "40-07",
+          "name": "博多の屋台",
+          "category": "その他",
+          "areas": [
+            "福岡市(中洲・天神・長浜)"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "屋台"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "40-08",
+          "name": "久留米の焼き鳥",
+          "category": "焼き鳥",
+          "areas": [
+            "久留米"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "焼き鳥"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "40-09",
+          "name": "ごぼう天うどん",
+          "category": "麺",
+          "areas": [
+            "福岡市",
+            "全域"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "ごぼう天うどん",
+            "博多うどん"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "40-10",
+          "name": "鉄鍋餃子",
+          "category": "餃子",
+          "areas": [
+            "福岡市"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "鉄鍋餃子"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "40-11",
+          "name": "門司港焼きカレー",
+          "category": "カレー",
+          "areas": [
+            "北九州(門司港)"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "焼きカレー"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "40-12",
+          "name": "小倉焼うどん",
+          "category": "麺",
+          "areas": [
+            "北九州(小倉)"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "焼うどん"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "40-13",
+          "name": "柳川のうなぎのせいろ蒸し",
+          "category": "海鮮",
+          "areas": [
+            "柳川"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "せいろ蒸し",
+            "うなぎ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "40-14",
+          "name": "がめ煮",
+          "category": "郷土料理",
+          "areas": [
+            "全域"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "がめ煮"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "40-15",
+          "name": "ぬか炊き",
+          "category": "郷土料理",
+          "areas": [
+            "北九州"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "ぬか炊き"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "code": "41",
+      "name": "佐賀県",
+      "dishes": [
+        {
+          "id": "41-01",
+          "name": "呼子のイカの活き造り",
+          "category": "海鮮",
+          "areas": [
+            "唐津(呼子)"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "イカの活き造り",
+            "呼子 イカ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "41-02",
+          "name": "佐賀牛",
+          "category": "肉料理",
+          "areas": [
+            "全域"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "佐賀牛"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "41-03",
+          "name": "嬉野温泉湯どうふ",
+          "category": "郷土料理",
+          "areas": [
+            "嬉野"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "湯どうふ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "41-04",
+          "name": "シシリアンライス",
+          "category": "洋食",
+          "areas": [
+            "佐賀市"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "シシリアンライス"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "41-05",
+          "name": "竹崎カニ",
+          "category": "海鮮",
+          "areas": [
+            "太良"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "竹崎カニ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "41-06",
+          "name": "佐賀ラーメン",
+          "category": "麺",
+          "areas": [
+            "佐賀市",
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "佐賀ラーメン"
+          ],
+          "seasonMonths": null,
+          "needsReview": true
+        },
+        {
+          "id": "41-07",
+          "name": "小城羊羹",
+          "category": "菓子",
+          "areas": [
+            "小城"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "小城羊羹"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "41-08",
+          "name": "須古寿し",
+          "category": "寿司",
+          "areas": [
+            "白石"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "須古寿し"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "code": "42",
+      "name": "長崎県",
+      "dishes": [
+        {
+          "id": "42-01",
+          "name": "長崎ちゃんぽん",
+          "category": "麺",
+          "areas": [
+            "長崎市",
+            "全域"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "ちゃんぽん"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "42-02",
+          "name": "皿うどん",
+          "category": "麺",
+          "areas": [
+            "長崎市",
+            "全域"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "皿うどん"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "42-03",
+          "name": "トルコライス",
+          "category": "洋食",
+          "areas": [
+            "長崎市"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "トルコライス"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "42-04",
+          "name": "佐世保バーガー",
+          "category": "洋食",
+          "areas": [
+            "佐世保"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "佐世保バーガー"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "42-05",
+          "name": "カステラ",
+          "category": "菓子",
+          "areas": [
+            "長崎市"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "カステラ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "42-06",
+          "name": "卓袱料理",
+          "category": "郷土料理",
+          "areas": [
+            "長崎市"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "卓袱料理"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "42-07",
+          "name": "角煮まんじゅう",
+          "category": "中華",
+          "areas": [
+            "長崎市"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "角煮まんじゅう"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "42-08",
+          "name": "レモンステーキ",
+          "category": "肉料理",
+          "areas": [
+            "佐世保"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "レモンステーキ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "42-09",
+          "name": "具雑煮",
+          "category": "汁物",
+          "areas": [
+            "島原"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "具雑煮"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "42-10",
+          "name": "島原のかんざらし",
+          "category": "甘味",
+          "areas": [
+            "島原"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "かんざらし"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "42-11",
+          "name": "五島うどん",
+          "category": "麺",
+          "areas": [
+            "五島"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "五島うどん"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "42-12",
+          "name": "長崎のミルクセーキ",
+          "category": "甘味",
+          "areas": [
+            "長崎市"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "ミルクセーキ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "42-13",
+          "name": "大村寿司",
+          "category": "寿司",
+          "areas": [
+            "大村"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "大村寿司"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "code": "43",
+      "name": "熊本県",
+      "dishes": [
+        {
+          "id": "43-01",
+          "name": "馬刺し",
+          "category": "肉料理",
+          "areas": [
+            "全域"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "馬刺し"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "43-02",
+          "name": "熊本ラーメン",
+          "category": "麺",
+          "areas": [
+            "熊本市"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "熊本ラーメン"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "43-03",
+          "name": "太平燕",
+          "category": "麺",
+          "areas": [
+            "熊本市"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "太平燕"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "43-04",
+          "name": "あか牛丼",
+          "category": "丼",
+          "areas": [
+            "阿蘇"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "あか牛丼"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "43-05",
+          "name": "玉名ラーメン",
+          "category": "麺",
+          "areas": [
+            "玉名"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "玉名ラーメン"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "43-06",
+          "name": "辛子れんこん",
+          "category": "郷土料理",
+          "areas": [
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "辛子れんこん"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "43-07",
+          "name": "だご汁",
+          "category": "汁物",
+          "areas": [
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "だご汁"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "43-08",
+          "name": "高菜めし",
+          "category": "ご飯",
+          "areas": [
+            "阿蘇"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "高菜めし"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "43-09",
+          "name": "いきなり団子",
+          "category": "菓子",
+          "areas": [
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "いきなり団子"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "43-10",
+          "name": "一文字のぐるぐる",
+          "category": "郷土料理",
+          "areas": [
+            "全域"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "ひともじぐるぐる"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "code": "44",
+      "name": "大分県",
+      "dishes": [
+        {
+          "id": "44-01",
+          "name": "とり天",
+          "category": "揚げ物",
+          "areas": [
+            "全域",
+            "大分市",
+            "別府"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "とり天"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "44-02",
+          "name": "中津からあげ",
+          "category": "揚げ物",
+          "areas": [
+            "中津",
+            "宇佐"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "中津からあげ",
+            "からあげ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "44-03",
+          "name": "関あじ・関さば",
+          "category": "海鮮",
+          "areas": [
+            "大分市(佐賀関)"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "関あじ",
+            "関さば"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "44-04",
+          "name": "だんご汁",
+          "category": "汁物",
+          "areas": [
+            "全域"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "だんご汁"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "44-05",
+          "name": "別府冷麺",
+          "category": "麺",
+          "areas": [
+            "別府"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "別府冷麺"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "44-06",
+          "name": "地獄蒸し",
+          "category": "郷土料理",
+          "areas": [
+            "別府(鉄輪)"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "地獄蒸し"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "44-07",
+          "name": "日田焼きそば",
+          "category": "麺",
+          "areas": [
+            "日田"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "日田焼きそば"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "44-08",
+          "name": "りゅうきゅう",
+          "category": "海鮮",
+          "areas": [
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "りゅうきゅう"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "44-09",
+          "name": "佐伯ラーメン",
+          "category": "麺",
+          "areas": [
+            "佐伯"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "佐伯ラーメン"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "44-10",
+          "name": "ごまだしうどん",
+          "category": "麺",
+          "areas": [
+            "佐伯"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "ごまだしうどん"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "44-11",
+          "name": "臼杵ふぐ",
+          "category": "海鮮",
+          "areas": [
+            "臼杵"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "臼杵 ふぐ"
+          ],
+          "seasonMonths": [
+            1,
+            2,
+            3,
+            10,
+            11,
+            12
+          ],
+          "needsReview": false
+        },
+        {
+          "id": "44-12",
+          "name": "やせうま",
+          "category": "菓子",
+          "areas": [
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "やせうま"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "code": "45",
+      "name": "宮崎県",
+      "dishes": [
+        {
+          "id": "45-01",
+          "name": "チキン南蛮",
+          "category": "揚げ物",
+          "areas": [
+            "延岡",
+            "全域"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "チキン南蛮"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "45-02",
+          "name": "地鶏の炭火焼き",
+          "category": "焼き鳥",
+          "areas": [
+            "全域"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "地鶏炭火焼",
+            "もも焼き"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "45-03",
+          "name": "宮崎牛",
+          "category": "肉料理",
+          "areas": [
+            "全域"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "宮崎牛"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "45-04",
+          "name": "辛麺",
+          "category": "麺",
+          "areas": [
+            "延岡",
+            "全域"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "辛麺"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "45-05",
+          "name": "冷や汁",
+          "category": "汁物",
+          "areas": [
+            "全域"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "冷や汁"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "45-06",
+          "name": "釜揚げうどん",
+          "category": "麺",
+          "areas": [
+            "宮崎市"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "釜揚げうどん"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "45-07",
+          "name": "肉巻きおにぎり",
+          "category": "ご飯",
+          "areas": [
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "肉巻きおにぎり"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "45-08",
+          "name": "レタス巻き",
+          "category": "寿司",
+          "areas": [
+            "宮崎市"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "レタス巻き"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "45-09",
+          "name": "飫肥天",
+          "category": "揚げ物",
+          "areas": [
+            "日南(飫肥)"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "飫肥天"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "45-10",
+          "name": "マンゴースイーツ",
+          "category": "甘味",
+          "areas": [
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "マンゴー"
+          ],
+          "seasonMonths": [
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "code": "46",
+      "name": "鹿児島県",
+      "dishes": [
+        {
+          "id": "46-01",
+          "name": "黒豚料理",
+          "category": "肉料理",
+          "areas": [
+            "全域",
+            "鹿児島市"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "黒豚",
+            "黒豚しゃぶしゃぶ",
+            "黒豚とんかつ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "46-02",
+          "name": "鹿児島ラーメン",
+          "category": "麺",
+          "areas": [
+            "鹿児島市"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "鹿児島ラーメン"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "46-03",
+          "name": "白熊",
+          "category": "甘味",
+          "areas": [
+            "鹿児島市"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "白熊",
+            "しろくま"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "46-04",
+          "name": "鶏刺し",
+          "category": "肉料理",
+          "areas": [
+            "全域"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "鶏刺し"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "46-05",
+          "name": "さつま揚げ",
+          "category": "揚げ物",
+          "areas": [
+            "全域"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "さつま揚げ",
+            "つけあげ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "46-06",
+          "name": "鶏飯",
+          "category": "ご飯",
+          "areas": [
+            "奄美",
+            "鹿児島市"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "鶏飯"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "46-07",
+          "name": "きびなご",
+          "category": "海鮮",
+          "areas": [
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "きびなご"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "46-08",
+          "name": "枕崎のかつお料理",
+          "category": "海鮮",
+          "areas": [
+            "枕崎"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "かつお"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "46-09",
+          "name": "両棒餅",
+          "category": "菓子",
+          "areas": [
+            "鹿児島市(磯)"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "両棒餅",
+            "ぢゃんぼ餅"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "46-10",
+          "name": "かるかん",
+          "category": "菓子",
+          "areas": [
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "かるかん"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "46-11",
+          "name": "豚骨（とんこつ料理）",
+          "category": "郷土料理",
+          "areas": [
+            "全域"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "とんこつ 郷土料理"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "46-12",
+          "name": "酒寿司",
+          "category": "寿司",
+          "areas": [
+            "全域"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "酒寿司"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "code": "47",
+      "name": "沖縄県",
+      "dishes": [
+        {
+          "id": "47-01",
+          "name": "沖縄そば",
+          "category": "麺",
+          "areas": [
+            "全域"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "沖縄そば"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "47-02",
+          "name": "ソーキそば",
+          "category": "麺",
+          "areas": [
+            "全域"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "ソーキそば"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "47-03",
+          "name": "八重山そば",
+          "category": "麺",
+          "areas": [
+            "石垣"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "八重山そば"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "47-04",
+          "name": "宮古そば",
+          "category": "麺",
+          "areas": [
+            "宮古島"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "宮古そば"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "47-05",
+          "name": "ゴーヤーチャンプルー",
+          "category": "郷土料理",
+          "areas": [
+            "全域"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "ゴーヤーチャンプルー",
+            "チャンプルー"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "47-06",
+          "name": "タコライス",
+          "category": "ご飯",
+          "areas": [
+            "金武",
+            "全域"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "タコライス"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "47-07",
+          "name": "ポーク玉子おにぎり",
+          "category": "ご飯",
+          "areas": [
+            "全域"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "ポーク玉子"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "47-08",
+          "name": "沖縄のステーキ",
+          "category": "肉料理",
+          "areas": [
+            "那覇",
+            "全域"
+          ],
+          "availability": "high",
+          "searchKeywords": [
+            "ステーキ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "47-09",
+          "name": "ラフテー",
+          "category": "肉料理",
+          "areas": [
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "ラフテー"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "47-10",
+          "name": "アグー豚料理",
+          "category": "肉料理",
+          "areas": [
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "アグー"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "47-11",
+          "name": "海ぶどう",
+          "category": "海鮮",
+          "areas": [
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "海ぶどう"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "47-12",
+          "name": "グルクンの唐揚げ",
+          "category": "揚げ物",
+          "areas": [
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "グルクン"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "47-13",
+          "name": "ジューシー",
+          "category": "ご飯",
+          "areas": [
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "ジューシー"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "47-14",
+          "name": "テビチ",
+          "category": "肉料理",
+          "areas": [
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "テビチ"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "47-15",
+          "name": "沖縄ぜんざい",
+          "category": "甘味",
+          "areas": [
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "沖縄ぜんざい"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "47-16",
+          "name": "サーターアンダギー",
+          "category": "菓子",
+          "areas": [
+            "全域"
+          ],
+          "availability": "medium",
+          "searchKeywords": [
+            "サーターアンダギー"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        },
+        {
+          "id": "47-17",
+          "name": "イカ墨汁",
+          "category": "汁物",
+          "areas": [
+            "全域"
+          ],
+          "availability": "low",
+          "searchKeywords": [
+            "イカ墨汁"
+          ],
+          "seasonMonths": null,
+          "needsReview": false
+        }
+      ]
+    }
+  ]
+}

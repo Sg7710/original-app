@@ -391,12 +391,12 @@ export const StoreCard = forwardRef<StoreCardHandle, StoreCardProps>(function St
       <div className="flex h-10 shrink-0 items-center gap-2 px-2" style={{ color: frame.fg }}>
         <span className="truncate text-[15px] font-bold">{store.genre}</span>
         {store.highlight && (
-          <span className="shrink-0 rounded-full bg-white/90 px-2 py-0.5 text-[11px] font-bold text-text-primary">
+          <span className="shrink-0 rounded-full bg-white/90 px-2 py-0.5 text-xs font-bold text-text-primary">
             {store.highlight}
           </span>
         )}
         {isRelapse && (
-          <span className="shrink-0 rounded-full bg-white/90 px-2 py-0.5 text-[11px] font-bold text-text-primary">
+          <span className="shrink-0 rounded-full bg-white/90 px-2 py-0.5 text-xs font-bold text-text-primary">
             再登場
           </span>
         )}
@@ -478,7 +478,7 @@ export const StoreCard = forwardRef<StoreCardHandle, StoreCardProps>(function St
               ) : (
                 <span />
               )}
-              <span className="truncate text-[10px] text-white/80 [text-shadow:0_1px_2px_rgba(0,0,0,0.6)]">
+              <span className="truncate text-xs text-white/80 [text-shadow:0_1px_2px_rgba(0,0,0,0.6)]">
                 写真: {shown.attribution}
               </span>
             </div>
@@ -520,6 +520,18 @@ export const StoreCard = forwardRef<StoreCardHandle, StoreCardProps>(function St
             {showTravelTime ? <TravelTime store={store} /> : OPEN_STATUS_TEXT[status]}
             {store.price ? ` / ${store.price}` : ""}
           </p>
+          {store.tags && store.tags.length > 0 && (
+            <ul className="mt-1 flex flex-wrap gap-1.5" aria-label="お店の特徴">
+              {store.tags.map((tag) => (
+                <li
+                  key={tag}
+                  className="rounded-full bg-tab-active px-2.5 py-0.5 text-xs font-bold text-text-secondary"
+                >
+                  {tag}
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </div>
     </div>

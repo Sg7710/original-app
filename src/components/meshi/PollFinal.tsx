@@ -168,7 +168,7 @@ export function TieChooser({
             </button>
           )}
           {error && (
-            <p role="alert" className="text-center text-xs font-bold text-[#D8452F]">
+            <p role="alert" className="text-center text-xs font-bold text-[#BF3A25]">
               うまくいきませんでした。もう一度押してください。
             </p>
           )}

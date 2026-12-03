@@ -140,7 +140,7 @@ export function FavListMineView({
                               <button
                                 type="button"
                                 onClick={() => onRemove(store.placeId)}
-                                className="h-11 min-w-[64px] rounded-[22px] border border-[rgba(26,24,19,0.12)] px-3 text-[11px] font-bold text-[#8A8474]"
+                                className="h-11 min-w-[64px] rounded-[22px] border border-[rgba(26,24,19,0.12)] px-3 text-xs font-bold text-text-secondary"
                               >
                                 はずす
                               </button>

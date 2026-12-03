@@ -113,7 +113,7 @@ export function SignupForm() {
               >
                 {status === "sending" ? "登録中…" : "登録する"}
               </button>
-              <p role="alert" aria-live="assertive" className="text-xs text-[#D8452F]">
+              <p role="alert" aria-live="assertive" className="text-xs text-[#BF3A25]">
                 {errorMessage}
               </p>
             </form>

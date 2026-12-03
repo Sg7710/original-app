@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { saveSettings, useAccount, type MaxPriceTier, type TravelMode } from "@/hooks/useAccount";
 import { PRICE_TIER_COLORS } from "@/lib/meshi/derived";
+import { QuickPickToggles } from "./QuickPickToggles";
 import type { DeckKind } from "@/lib/meshi/open-status";
 import {
   closestMinutes,
@@ -50,7 +51,7 @@ function DeckKindChecks({
               className={`flex h-11 items-center gap-3 rounded-[18px] px-3 text-xs font-bold ${
                 checked
                   ? "bg-white text-text-primary shadow-[0_2px_8px_rgba(26,24,19,0.08)]"
-                  : "text-[#8A8474]"
+                  : "text-text-secondary"
               }`}
             >
               <input
@@ -64,7 +65,7 @@ function DeckKindChecks({
               />
               <span>{o.label}</span>
               {o.note && (
-                <span className="text-[11px] font-normal text-text-tertiary">（{o.note}）</span>
+                <span className="text-xs font-normal text-text-tertiary">（{o.note}）</span>
               )}
             </label>
           );
@@ -109,7 +110,7 @@ function Segmented<T>({
               className={`flex h-11 flex-1 items-center justify-center gap-1 rounded-[18px] text-xs font-bold ${
                 active
                   ? "bg-white text-text-primary shadow-[0_2px_8px_rgba(26,24,19,0.08)]"
-                  : "text-[#8A8474]"
+                  : "text-text-secondary"
               }`}
             >
               {o.label}
@@ -190,7 +191,7 @@ export function SearchConditionsFields({
             label: `${o.minutes}分`,
           }))}
         />
-        <p className="text-[11px] text-text-tertiary">
+        <p className="text-xs text-text-tertiary">
           半径
           {radiusText(
             REACH_OPTIONS[draftMode].find((o) => o.minutes === draftMinutes)?.radiusM ?? 0,
@@ -218,12 +219,12 @@ export function SearchConditionsFields({
                   />
                 ))}
               </span>
-              <span className="text-[11px]">{o.label}</span>
+              <span className="text-xs">{o.label}</span>
             </span>
           ),
         }))}
       />
-      <p className="text-[11px] leading-relaxed text-text-tertiary">
+      <p className="text-xs leading-relaxed text-text-tertiary">
         価格が分からないお店（グレー）は、予算に関係なく表示します。
       </p>
       <DeckKindChecks value={draftKinds} onChange={setDraftKinds} />
@@ -236,7 +237,7 @@ export function SearchConditionsFields({
         {saving ? "保存しています…" : "この条件でお店を探す"}
       </button>
       {error && (
-        <p role="alert" className="text-[11px] text-[#D8452F]">
+        <p role="alert" className="text-xs text-[#BF3A25]">
           設定を保存できませんでした。もう一度お試しください。
         </p>
       )}
@@ -283,7 +284,7 @@ export function ConditionsSheet({
         role="dialog"
         aria-modal="true"
         aria-label="探す条件"
-        className="flex min-h-[64%] flex-col gap-6 rounded-t-[26px] bg-white px-5 pb-8 pt-3"
+        className="flex max-h-[92%] min-h-[64%] flex-col gap-6 overflow-y-auto rounded-t-[26px] bg-white px-5 pb-8 pt-3"
         style={{ boxShadow: "0 -12px 32px rgba(26,24,19,0.12)" }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -299,6 +300,11 @@ export function ConditionsSheet({
           </button>
         </div>
         <SearchConditionsFields minutesValue={minutesValue} onApplied={onClose} />
+        {/* 上のボタンのオン／オフはすぐ保存される(「この条件でお店を探す」は要らない) */}
+        <section className="flex flex-col gap-3 border-t border-card-border pt-5">
+          <h3 className="text-sm font-bold text-text-primary">スワイプ画面の上のボタン</h3>
+          <QuickPickToggles />
+        </section>
       </div>
     </div>
   );

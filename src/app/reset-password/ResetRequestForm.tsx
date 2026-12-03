@@ -73,7 +73,7 @@ export function ResetRequestForm() {
               >
                 {status === "sending" ? "送信中…" : "再設定メールを送る"}
               </button>
-              <p role="alert" aria-live="assertive" className="text-xs text-[#D8452F]">
+              <p role="alert" aria-live="assertive" className="text-xs text-[#BF3A25]">
                 {errorMessage}
               </p>
             </form>

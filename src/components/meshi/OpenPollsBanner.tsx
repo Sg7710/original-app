@@ -38,7 +38,7 @@ export function OpenPollsBanner({ version }: { version: number }) {
             🗳
           </span>
           <span className="flex min-w-0 flex-1 flex-col">
-            <span className="text-[10px] font-bold text-[#8F5E10]">投票中</span>
+            <span className="text-xs font-bold text-[#8F5E10]">投票中</span>
             <span className="truncate text-sm font-bold text-text-primary">{p.title}</span>
           </span>
           <span className="shrink-0 text-xs font-bold text-[#8F5E10]">開く ›</span>

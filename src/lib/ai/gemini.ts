@@ -3,12 +3,18 @@
  * サーバー側だけで使う(鍵をブラウザに出さないため)。
  *
  * 混み合っている(503・429)ときや返事が遅いときは、次のモデルで試す。
- * モデルは GRILL_MODEL で切り替えられる。
+ * モデルは GRILL_MODEL で切り替えられる(最初に聞くモデルになる)。
+ *
+ * 聞く順番は、速くて空いているものから(2026-12-03 に、デートと同じ量の依頼で測った結果):
+ *   gemini-3.5-flash-lite … 約3秒で安定して返る
+ *   gemini-3.1-flash-lite … 考える量「最小」なら約3秒(「少なめ」だと約5秒)
+ *   gemini-3.5-flash      … 「混雑中(503)」がとても多く、断られるまでに約5秒かかる
+ * 以前は 3.5-flash を最初に聞いていて、断られるのを待つ間に毎回5〜6秒を無駄にしていた。
  */
 const MODELS = [
-  process.env.GRILL_MODEL || "gemini-3.5-flash",
+  process.env.GRILL_MODEL || "gemini-3.5-flash-lite",
   "gemini-3.1-flash-lite",
-  "gemini-3.5-flash-lite",
+  "gemini-3.5-flash",
 ];
 
 const GEMINI_URL = (model: string) =>
@@ -61,8 +67,8 @@ export async function generateJson(options: {
       responseMimeType: "application/json",
       responseSchema: schema,
       maxOutputTokens,
-      // 軽い作業なので、考える量は少なめにして速く返す
-      thinkingConfig: { thinkingLevel: "low" },
+      // 気分を条件に置き換える・点数をつけるといった軽い作業なので、考える量は最小にして速く返す
+      thinkingConfig: { thinkingLevel: "minimal" },
     },
   });
 

@@ -231,7 +231,7 @@ export function PollPage({ id }: { id: string }) {
           >
             {account.email ? "‹ アプリに戻る" : "直観メシを開く ›"}
           </a>
-          <p className="text-[11px] font-bold text-[#8F5E10]">
+          <p className="text-xs font-bold text-[#8F5E10]">
             🗳 {load.poll.isOpen ? "投票受付中" : "投票は終わりました"}
           </p>
           <h1 className="text-2xl font-black text-text-primary">{load.poll.title}</h1>
@@ -298,7 +298,7 @@ export function PollPage({ id }: { id: string }) {
           <p className="shrink-0 px-5 text-xs text-text-secondary">
             {name}さん、行きたい店は右、パスは左へスワイプ
             {sendError && (
-              <span role="alert" className="mt-1 block font-bold text-[#D8452F]">
+              <span role="alert" className="mt-1 block font-bold text-[#BF3A25]">
                 送れませんでした。もう一度スワイプしてください。
               </span>
             )}
@@ -335,7 +335,7 @@ export function PollPage({ id }: { id: string }) {
               </button>
               {load.poll.isOwner && <EndPollButton busy={busy} onEnd={endPoll} />}
               {actionError && (
-                <p role="alert" className="text-center text-xs font-bold text-[#D8452F]">
+                <p role="alert" className="text-center text-xs font-bold text-[#BF3A25]">
                   うまくいきませんでした。もう一度押してください。
                 </p>
               )}
@@ -422,7 +422,7 @@ function ResultsView({
                   <p className="text-[15px] font-bold leading-snug text-text-primary">
                     {store.name}
                   </p>
-                  <p className="truncate text-[11px] text-text-secondary">{store.genre}</p>
+                  <p className="truncate text-xs text-text-secondary">{store.genre}</p>
                 </div>
                 <p className="shrink-0 font-mono text-lg font-black text-text-primary">
                   {names.length}
@@ -436,7 +436,7 @@ function ResultsView({
                 />
               </div>
               {names.length > 0 && (
-                <p className="text-[11px] text-text-secondary">{names.join("・")}</p>
+                <p className="text-xs text-text-secondary">{names.join("・")}</p>
               )}
             </li>
           ))}
@@ -503,7 +503,7 @@ function EndPollButton({ busy, onEnd }: { busy: boolean; onEnd: () => void }) {
         type="button"
         disabled={busy}
         onClick={onEnd}
-        className="h-12 flex-[2] rounded-full bg-[#D8452F] text-sm font-black text-white disabled:opacity-40"
+        className="h-12 flex-[2] rounded-full bg-[#BF3A25] text-sm font-black text-white disabled:opacity-40"
       >
         {busy ? "決めています…" : "本当に終わる"}
       </button>

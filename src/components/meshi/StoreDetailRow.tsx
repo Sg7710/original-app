@@ -43,7 +43,7 @@ export function DirectionsLink({ store }: { store: Store }) {
       <span className="absolute inset-0 flex items-center justify-center text-[#AECBFA]">
         <PinIcon />
       </span>
-      <span className="relative text-[11px] font-bold text-[#1A73E8]">経路</span>
+      <span className="relative text-xs font-bold text-[#1A73E8]">経路</span>
     </a>
   );
 }
@@ -116,7 +116,7 @@ export function StoreDetailRow({
           {store.name}
           {badge && <span className="ml-1.5 inline-block align-middle">{badge}</span>}
         </p>
-        <span className="mt-0.5 shrink-0 rounded-full bg-tab-active px-2 py-0.5 text-[10px] font-bold text-text-secondary">
+        <span className="mt-0.5 shrink-0 rounded-full bg-tab-active px-2 py-0.5 text-xs font-bold text-text-secondary">
           {store.genre}
         </span>
       </div>
@@ -130,17 +130,17 @@ export function StoreDetailRow({
           {meta}
           {OPEN_STATUS_LOOK[status].badge && (
             <p
-              className={`w-fit whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] font-bold ${OPEN_STATUS_LOOK[status].badge!.className}`}
+              className={`w-fit whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-bold ${OPEN_STATUS_LOOK[status].badge!.className}`}
             >
               {OPEN_STATUS_LOOK[status].badge!.label}
               {status === "closing" && store.closesAt && ` ${clockText(store.closesAt)}`}
               {status === "soon" && store.opensAt && ` ${clockText(store.opensAt)}`}
             </p>
           )}
-          <p className="font-mono text-[11px] text-text-secondary">
+          <p className="font-mono text-xs text-text-secondary">
             <TravelTime store={store} />
           </p>
-          <p className="font-mono text-[11px] text-text-secondary">
+          <p className="font-mono text-xs text-text-secondary">
             <PriceLabel store={store} />
           </p>
           {store.websiteUrl && (
@@ -150,7 +150,7 @@ export function StoreDetailRow({
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
               aria-label={`${store.name}の公式ホームページを開く`}
-              className="flex h-8 w-fit items-center gap-1 rounded-full border border-[rgba(26,24,19,0.12)] px-3 text-[11px] font-bold text-text-secondary"
+              className="flex h-8 w-fit items-center gap-1 rounded-full border border-[rgba(26,24,19,0.12)] px-3 text-xs font-bold text-text-secondary"
             >
               公式HP
               <span aria-hidden>↗</span>

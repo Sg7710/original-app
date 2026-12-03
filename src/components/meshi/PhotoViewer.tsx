@@ -128,7 +128,7 @@ export function PhotoViewer({ store, onClose }: PhotoViewerProps) {
 
         <div className="shrink-0 px-4 pb-[max(2rem,env(safe-area-inset-bottom))] pt-3">
           <p className="text-base font-bold leading-snug text-white">{store.name}</p>
-          <p className="mt-1 text-[11px] text-white/60">写真: {photos[shown].attribution}</p>
+          <p className="mt-1 text-xs text-white/60">写真: {photos[shown].attribution}</p>
         </div>
       </div>
     </div>

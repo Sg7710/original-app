@@ -76,7 +76,7 @@ export function PracticeTutorial({ onDone }: { onDone: () => void }) {
       {/* 上: 何ステップ目か と スキップ */}
       <div className="flex shrink-0 items-center justify-between px-5 pb-2 pt-4">
         <div className="flex items-center gap-2">
-          <span className="rounded-full bg-accent px-2.5 py-1 text-[11px] font-black text-text-primary">
+          <span className="rounded-full bg-accent px-2.5 py-1 text-xs font-black text-text-primary">
             練習
           </span>
           <div className="flex gap-1" aria-label={`${STEPS}ステップ中${step}ステップ目`}>
@@ -108,7 +108,7 @@ export function PracticeTutorial({ onDone }: { onDone: () => void }) {
         <p className="rounded-[18px] bg-text-primary px-4 py-3 text-sm font-bold leading-relaxed text-white">
           {guide}
         </p>
-        {hint && <p className="mt-1.5 text-center text-xs font-bold text-[#D8452F]">{hint}</p>}
+        {hint && <p className="mt-1.5 text-center text-xs font-bold text-[#BF3A25]">{hint}</p>}
       </div>
 
       {step <= 3 && (
@@ -140,7 +140,7 @@ function PracticeList({
   const inList = step === 5;
   const look = OPEN_STATUS_LOOK.open;
   const fakeRoute = (
-    <span className="flex h-11 min-w-[64px] items-center justify-center rounded-[22px] bg-[#E6F0FC] px-3 text-[11px] font-bold text-[#1A73E8]">
+    <span className="flex h-11 min-w-[64px] items-center justify-center rounded-[22px] bg-[#E6F0FC] px-3 text-xs font-bold text-[#1A73E8]">
       経路
     </span>
   );
@@ -159,11 +159,11 @@ function PracticeList({
               className={`flex h-10 flex-1 items-center justify-center gap-1.5 rounded-[18px] text-[13px] font-bold ${
                 seg.active
                   ? "bg-white text-text-primary shadow-[0_2px_8px_rgba(26,24,19,0.08)]"
-                  : "text-[#8A8474]"
+                  : "text-text-secondary"
               }`}
             >
               {seg.label}
-              <span className="font-mono text-[11px] opacity-70">{seg.count}</span>
+              <span className="font-mono text-xs opacity-70">{seg.count}</span>
             </span>
           ))}
         </div>
@@ -182,14 +182,14 @@ function PracticeList({
               <>
                 {fakeRoute}
                 {inList ? (
-                  <span className="flex h-11 min-w-[64px] items-center justify-center rounded-[22px] border border-[rgba(26,24,19,0.12)] px-3 text-[11px] font-bold text-[#8A8474]">
+                  <span className="flex h-11 min-w-[64px] items-center justify-center rounded-[22px] border border-[rgba(26,24,19,0.12)] px-3 text-xs font-bold text-text-secondary">
                     はずす
                   </span>
                 ) : (
                   <button
                     type="button"
                     onClick={onAddToList}
-                    className="h-11 min-w-[72px] animate-pulse rounded-[22px] border-2 border-accent bg-white px-3 text-[11px] font-black text-[#8F5E10] ring-4 ring-accent/40 motion-reduce:animate-none"
+                    className="h-11 min-w-[72px] animate-pulse rounded-[22px] border-2 border-accent bg-white px-3 text-xs font-black text-[#8F5E10] ring-4 ring-accent/40 motion-reduce:animate-none"
                   >
                     ＋ リスト
                   </button>

@@ -115,7 +115,7 @@ export function FavListHistoryView({
     <div className="flex flex-1 flex-col overflow-hidden">
       <div className="flex shrink-0 flex-col gap-2 px-5 pb-3">
         <div className="flex items-center justify-between gap-2">
-          <p className="text-[11px] text-text-secondary">見比べて、気になる店をリストへ</p>
+          <p className="text-xs text-text-secondary">見比べて、気になる店をリストへ</p>
           <button
             type="button"
             onClick={toggleSelecting}
@@ -179,7 +179,7 @@ export function FavListHistoryView({
                             dimmed={selecting && alreadyMine}
                             badge={
                               entry.count > 1 && (
-                                <span className="rounded-full bg-accent px-1.5 py-0.5 text-[10px] font-bold text-text-primary">
+                                <span className="rounded-full bg-accent px-1.5 py-0.5 text-xs font-bold text-text-primary">
                                   {entry.count}回
                                 </span>
                               )
@@ -200,9 +200,7 @@ export function FavListHistoryView({
                                   }
                                 >
                                   {alreadyMine ? (
-                                    <span className="text-[9px] font-bold text-text-tertiary">
-                                      済
-                                    </span>
+                                    <span className="text-xs font-bold text-text-tertiary">済</span>
                                   ) : isPicked ? (
                                     "✓"
                                   ) : null}
@@ -217,9 +215,9 @@ export function FavListHistoryView({
                                     type="button"
                                     onClick={() => onToggleMine(store.placeId)}
                                     aria-pressed={alreadyMine}
-                                    className={`h-11 min-w-[72px] rounded-[22px] px-3 text-[11px] font-bold ${
+                                    className={`h-11 min-w-[72px] rounded-[22px] px-3 text-xs font-bold ${
                                       alreadyMine
-                                        ? "bg-tab-active text-[#8A8474]"
+                                        ? "bg-tab-active text-text-secondary"
                                         : "border bg-white text-[#8F5E10]"
                                     }`}
                                     style={

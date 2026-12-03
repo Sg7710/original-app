@@ -37,11 +37,11 @@ export function DayHeader({
       <span className="text-[13px] font-bold text-text-primary">{label}</span>
       {/* 「今日」「昨日」のときだけ日付を横に添える(それ以外は見出しがもう日付) */}
       {(label === TODAY || label === YESTERDAY) && (
-        <span className="font-mono text-[10px] text-text-tertiary">
+        <span className="font-mono text-xs text-text-tertiary">
           {date.getMonth() + 1}/{date.getDate()}
         </span>
       )}
-      <span className="text-[11px] text-text-secondary">・{count}件</span>
+      <span className="text-xs text-text-secondary">・{count}件</span>
       <span aria-hidden className="ml-auto text-xs text-text-tertiary">
         {open ? "▲ 閉じる" : "▼ 見る"}
       </span>

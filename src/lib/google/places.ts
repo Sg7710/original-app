@@ -90,6 +90,20 @@ export interface RawPlace {
   /** 朝食・ランチを出しているか(Google に情報がなければ入らない) */
   servesBreakfast?: boolean;
   servesLunch?: boolean;
+  /** デートの判定用(Google に情報がなければ入らない) */
+  editorialSummary?: { text?: string };
+  reservable?: boolean;
+  outdoorSeating?: boolean;
+  servesWine?: boolean;
+  servesCoffee?: boolean;
+  /** 主な種類以外も含めた、すべての種類(例: 牛丼チェーンは主な種類が和食店で、ここに fast_food_restaurant) */
+  types?: string[];
+  /** 飲みの判定用 */
+  servesBeer?: boolean;
+  servesCocktails?: boolean;
+  goodForGroups?: boolean;
+  /** 口コミの件数 */
+  userRatingCount?: number;
   /** いつもの営業時間。day は 0 = 日曜。close がなければ24時間営業 */
   regularOpeningHours?: {
     periods?: Array<{
@@ -104,7 +118,20 @@ export interface RawPlace {
  * どれも Enterprise + Atmosphere 区分なので、料金は1,000回あたり $35 → $40 に上がる。
  */
 export type ExtraPlaceField =
-  "reviews" | "servesBreakfast" | "servesLunch" | "regularOpeningHours.periods";
+  | "reviews"
+  | "servesBreakfast"
+  | "servesLunch"
+  | "regularOpeningHours.periods"
+  | "editorialSummary"
+  | "reservable"
+  | "outdoorSeating"
+  | "servesWine"
+  | "servesCoffee"
+  | "servesBeer"
+  | "servesCocktails"
+  | "goodForGroups"
+  | "userRatingCount"
+  | "types";
 
 function extraMask(extraFields: ExtraPlaceField[]): string {
   return extraFields.map((f) => `,places.${f}`).join("");
@@ -231,6 +258,11 @@ export async function searchNearbyRestaurants(
    * (夜など、人気店が閉まっていても近くの開いている店がこぼれにくい)。
    */
   rankPreference: "POPULARITY" | "DISTANCE" = "POPULARITY",
+  /**
+   * 返さないでほしい「主な種類」。「和食店」で探すと寿司屋・ラーメン屋など「和食店の仲間」も
+   * 返ってきて20件の枠が埋まるので、Google の側で外してもらう
+   */
+  excludedPrimaryTypes?: string[],
 ): Promise<{ places: RawPlace[]; saturated: boolean }> {
   const apiKey = getApiKey();
 
@@ -245,6 +277,7 @@ export async function searchNearbyRestaurants(
       ...(primaryTypes
         ? { includedPrimaryTypes: primaryTypes }
         : { includedTypes: ["restaurant"] }),
+      ...(excludedPrimaryTypes?.length ? { excludedPrimaryTypes } : {}),
       maxResultCount: MAX_RESULTS,
       rankPreference,
       languageCode: "ja",
@@ -270,6 +303,40 @@ export async function searchNearbyRestaurants(
     places: places.filter((place) => isUsable(place) && opensAtFor(place, now) !== undefined),
     saturated: places.length >= MAX_RESULTS,
   };
+}
+
+/**
+ * 種類(主な種類)で近くの場所を探し、場所の ID と位置だけを返す(営業中かどうかは見ない)。
+ * デートの「近くに2軒目のバーがあるか」を数えるため。取る項目が少ないので、ふつうの検索より
+ * 安い料金区分(Nearby Search Pro)で済む。人気順に最大20件。
+ */
+export async function searchNearbyLocations(
+  lat: number,
+  lng: number,
+  radiusMeters: number,
+  primaryTypes: string[],
+): Promise<{ id: string; lat: number; lng: number }[]> {
+  const res = await fetch("https://places.googleapis.com/v1/places:searchNearby", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "X-Goog-Api-Key": getApiKey(),
+      "X-Goog-FieldMask": "places.id,places.location",
+    },
+    body: JSON.stringify({
+      includedPrimaryTypes: primaryTypes,
+      maxResultCount: MAX_RESULTS,
+      locationRestriction: {
+        circle: { center: { latitude: lat, longitude: lng }, radius: radiusMeters },
+      },
+    }),
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error(`Places API (locations) error: ${res.status}`);
+  const data = (await res.json()) as { places?: { id: string; location?: RawPlace["location"] }[] };
+  return (data.places ?? [])
+    .filter((p) => p.location)
+    .map((p) => ({ id: p.id, lat: p.location!.latitude, lng: p.location!.longitude }));
 }
 
 /** Rough meters per degree, for the search rectangle around the circle. */

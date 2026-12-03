@@ -9,52 +9,43 @@ import {
   GRILL_PLACE_TYPES,
   type GrillConditions,
   type GrillMessage,
-  type GrillReply,
 } from "@/lib/meshi/grill";
+import { askGrill, GrillNotReadyError } from "@/lib/meshi/grill-client";
 import { fetchGrillStores } from "@/lib/meshi/deck-fetch";
 import { priceLimitLabel } from "./SearchConditions";
+import { GrillMeHeader } from "@/components/grill-me/GrillMeHeader";
+import { AiNameRow, ChatMessage, ThinkingMessage } from "@/components/grill-me/ChatMessage";
+import {
+  ReplyHeading,
+  ReplyModeButtons,
+  type ReplyMode,
+} from "@/components/grill-me/ReplyModeButtons";
+import { ChoiceReplies } from "@/components/grill-me/ChoiceReplies";
+import { FreeReply } from "@/components/grill-me/FreeReply";
 
-/** 最初の気分の質問で出す候補。 */
-const OPENING_CHOICES = [
-  "さっぱり",
-  "がっつり",
-  "甘いもの",
-  "お酒も飲みたい",
-  "おしゃれなところ",
-  "安く早く",
-  "おまかせ",
-];
-
-/** 答え方。choices = 候補ボタンから選ぶ(合わなければ自分で入力)、free = 自由に入力。 */
-export type GrillMode = "choices" | "free";
-
-/** 会話の最初の決まり文句(AI には送らない)。 */
-function openingMessage(mode: GrillMode): GrillMessage {
-  return mode === "choices"
-    ? {
-        role: "assistant",
-        text: "今どんな気分？　近いものを選んでください。",
-        choices: OPENING_CHOICES,
-      }
-    : {
-        role: "assistant",
-        text: "今どんな気分？　自由に教えてください。\n（例：さっぱりしたい、食べ放題、お酒も飲みたい）",
-      };
-}
+/** 会話の最初の AI の発言(アプリの決まり文句で、AI には送らない)と、最初の選択肢。 */
+const OPENING: GrillMessage = {
+  role: "assistant",
+  text: "今日はどんな気分？",
+  choices: [
+    "がっつり食べたい",
+    "さっぱりしたい",
+    "疲れを癒やしたい",
+    "お酒も楽しみたい",
+    "新しい味に出会いたい",
+    "手早く済ませたい",
+  ],
+};
 
 export interface GrillChat {
-  /** まだ答え方を選んでいなければ null */
-  mode: GrillMode | null;
+  /** 答え方。まだ選んでいなければ null(「返し方を選んでください」を出す) */
+  mode: ReplyMode | null;
   messages: GrillMessage[];
   /** AI が決めた条件(まだなら null) */
   conditions: GrillConditions | null;
 }
 
-export const EMPTY_GRILL_CHAT: GrillChat = {
-  mode: null,
-  messages: [],
-  conditions: null,
-};
+export const EMPTY_GRILL_CHAT: GrillChat = { mode: null, messages: [OPENING], conditions: null };
 
 interface GrillTabProps {
   chat: GrillChat;
@@ -69,44 +60,33 @@ interface GrillTabProps {
 /**
  * Grill me: AI に気分を聞かれて答えていくと、気分に合うお店だけのスワイプが作られる。
  * AI は条件(気分・お店の種類・検索語・予算)を決めるだけで、お店は Google から取る。
+ * 答え方(選択肢／自分の言葉)は一度選ぶとそのまま続き、「返し方を変える」で切り替えられる。
  */
 export function GrillTab({ chat, onChatChange, coords, reach, onDeck }: GrillTabProps) {
   const [draft, setDraft] = useState("");
-  // 候補ボタンのモードで「その他（自分で入力）」を押したら入力欄を出す
-  const [typing, setTyping] = useState(false);
   const [thinking, setThinking] = useState(false);
   const [searching, setSearching] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
 
+  // 発言が増えたら最下部へ
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ block: "end" });
-  }, [chat.messages.length, chat.conditions, thinking]);
+  }, [chat.messages.length, chat.conditions, thinking, error]);
 
-  /** 入力欄の文字か、押した候補(choice)を返事として送る。 */
-  async function send(choice?: string) {
+  const setMode = (mode: ReplyMode | null) => onChatChange({ ...chat, mode });
+
+  /** 押した選択肢か、入力欄の文字を返事として送る。 */
+  async function answer(choice?: string) {
     const text = (choice ?? draft).trim();
     if (!text || thinking || searching) return;
     const messages: GrillMessage[] = [...chat.messages, { role: "user", text }];
     onChatChange({ ...chat, messages, conditions: null });
-    setDraft("");
-    setTyping(false);
+    if (!choice) setDraft("");
     setError(null);
     setThinking(true);
     try {
-      const res = await fetch("/api/grill", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages }),
-      });
-      if (res.status === 503) {
-        onChatChange(chat);
-        if (!choice) setDraft(text);
-        setError("AI の準備がまだできていません（AI の鍵が設定されていません）。");
-        return;
-      }
-      if (!res.ok) throw new Error(String(res.status));
-      const reply = (await res.json()) as GrillReply;
+      const reply = await askGrill(messages);
       onChatChange({
         ...chat,
         messages: [
@@ -115,11 +95,15 @@ export function GrillTab({ chat, onChatChange, coords, reach, onDeck }: GrillTab
         ],
         conditions: reply.done ? reply.conditions : null,
       });
-    } catch {
+    } catch (err) {
       // 送れなかった発言は入力欄に戻す(会話は送る前の状態に戻す)
       onChatChange(chat);
       if (!choice) setDraft(text);
-      setError("AI とうまくつながりませんでした。もう一度送ってください。");
+      setError(
+        err instanceof GrillNotReadyError
+          ? "AIの準備がまだできていません（AIの鍵が設定されていません）。"
+          : "AIとうまくつながりませんでした。もう一度送ってください。",
+      );
     } finally {
       setThinking(false);
     }
@@ -142,196 +126,175 @@ export function GrillTab({ chat, onChatChange, coords, reach, onDeck }: GrillTab
     }
   }
 
-  const asking = !chat.conditions;
-  // 候補ボタンは、候補から選ぶモードで、最後の発言が AI の質問で、返事を待っていないときだけ出す
-  const last = chat.messages[chat.messages.length - 1];
-  const choices =
-    chat.mode === "choices" && asking && !thinking && last?.role === "assistant"
-      ? (last.choices ?? [])
-      : [];
-  // 入力欄: 自由入力モード、条件が出たあと(直すため)、「その他」を押したとき、候補がないとき
-  const showInput =
-    chat.mode === "free" || !asking || typing || (!thinking && choices.length === 0);
+  function restart() {
+    onChatChange(EMPTY_GRILL_CHAT);
+    setDraft("");
+    setError(null);
+  }
 
-  if (chat.mode === null) {
-    return (
-      <div className="flex min-h-0 flex-1 flex-col">
-        <h2 className="shrink-0 px-5 pb-2 pt-4 text-2xl font-black text-text-primary">Grill me</h2>
-        <div className="flex flex-1 flex-col justify-center gap-3 px-8 pb-10">
-          <p className="mb-2 text-center text-base font-bold text-text-primary">
-            今の気分、どう伝える？
-          </p>
-          {(
-            [
-              ["choices", "👆 選択肢から選ぶ", "ボタンを押すだけ。合うものがなければ自分で入力も"],
-              ["free", "✏️ 自由に入力する", "思っていることをそのまま書いて伝える"],
-            ] as const
-          ).map(([mode, label, note]) => (
-            <button
-              key={mode}
-              type="button"
-              onClick={() => {
-                onChatChange({
-                  mode,
-                  messages: [openingMessage(mode)],
-                  conditions: null,
-                });
-                setError(null);
-              }}
-              className="flex flex-col items-start gap-1 rounded-[20px] border border-card-border bg-white px-5 py-4 text-left active:bg-accent"
-            >
-              <span className="text-base font-black text-text-primary">{label}</span>
-              <span className="text-xs text-text-secondary">{note}</span>
-            </button>
-          ))}
-        </div>
-      </div>
+  // 選択肢は、最後の発言が AI の質問のときだけ、その質問のものを出す。
+  // 答えたら(最後の発言が自分になったら)消え、次の質問が来たらその選択肢が出る
+  const last = chat.messages[chat.messages.length - 1];
+  const choices = last?.role === "assistant" ? (last.choices ?? []) : [];
+  const started = chat.messages.length > 1;
+
+  let panel: React.ReactNode;
+  if (thinking) {
+    // AI が考えている間は、選択肢も入力欄も出さない(「考えています…」の吹き出しだけ)
+    panel = null;
+  } else if (chat.conditions) {
+    panel = (
+      <FreeReply
+        heading="違っていたら、書いて伝えてください"
+        value={draft}
+        maxLength={GRILL_MESSAGE_MAX}
+        disabled={thinking || searching}
+        onChange={setDraft}
+        onSend={() => answer()}
+      />
     );
+  } else if (chat.mode === "choice" && choices.length > 0) {
+    panel = (
+      <ChoiceReplies
+        choices={choices}
+        disabled={thinking}
+        onChoose={(c) => answer(c)}
+        onTypeInstead={() => setMode("free")}
+        onChangeMode={() => setMode(null)}
+      />
+    );
+  } else if (chat.mode === "choice" || chat.mode === "free") {
+    // 選択肢がない質問では、選択肢で答えるモードでも入力欄を出す
+    panel = (
+      <FreeReply
+        value={draft}
+        maxLength={GRILL_MESSAGE_MAX}
+        disabled={thinking}
+        autoFocus
+        onChange={setDraft}
+        onSend={() => answer()}
+        onChangeMode={() => setMode(null)}
+      />
+    );
+  } else {
+    panel = <ReplyModeButtons onSelect={setMode} />;
   }
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
-      <div className="flex shrink-0 items-center justify-between px-5 pb-2 pt-4">
-        <h2 className="text-2xl font-black text-text-primary">Grill me</h2>
-        {
-          <button
-            type="button"
-            onClick={() => {
-              onChatChange(EMPTY_GRILL_CHAT);
-              setDraft("");
-              setTyping(false);
-              setError(null);
-            }}
-            className="h-9 rounded-full px-3 text-xs font-bold text-text-secondary"
-          >
-            最初からやり直す
-          </button>
-        }
-      </div>
+    <div className="flex min-h-0 flex-1 flex-col bg-paper font-sans text-ink">
+      <GrillMeHeader />
 
-      <div className="flex-1 overflow-y-auto px-5 pb-3" aria-live="polite">
-        <div className="flex flex-col gap-2.5">
+      {/* 会話と下の操作エリアを1つのスクロールにまとめる。会話はロゴのすぐ下から始まり、
+          操作エリア(選択肢・入力欄)は親指の届く画面の下に置く。会話が長くなったら、
+          操作エリアは sticky で下に貼りついたまま、会話だけがスクロールする */}
+      <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+        <div role="log" aria-live="polite" className="flex flex-col gap-4 px-7 pb-2 pt-7">
+          <AiNameRow />
           {chat.messages.map((m, i) => (
-            <p
-              key={i}
-              className={`max-w-[85%] whitespace-pre-wrap rounded-[18px] px-4 py-2.5 text-sm leading-relaxed ${
-                m.role === "user"
-                  ? "self-end bg-accent font-bold text-text-primary"
-                  : "self-start bg-white text-text-primary shadow-[0_2px_8px_rgba(26,24,19,0.06)]"
-              }`}
-            >
+            <ChatMessage key={i} role={m.role}>
               {m.text}
-            </p>
+            </ChatMessage>
           ))}
-          {choices.length > 0 && (
-            <div className="flex flex-wrap gap-2" role="group" aria-label="答えの候補">
-              {choices.map((c) => (
-                <button
-                  key={c}
-                  type="button"
-                  onClick={() => send(c)}
-                  className="h-10 rounded-full border border-card-border bg-white px-4 text-sm font-bold text-text-primary active:bg-accent"
-                >
-                  {c}
-                </button>
-              ))}
-              {!typing && (
-                <button
-                  type="button"
-                  onClick={() => setTyping(true)}
-                  className="h-10 rounded-full border border-dashed border-card-border bg-white px-4 text-sm font-bold text-text-secondary"
-                >
-                  ✏️ その他（自分で入力）
-                </button>
-              )}
-            </div>
-          )}
-          {thinking && (
-            <p className="self-start rounded-[18px] bg-white px-4 py-2.5 text-sm text-text-tertiary">
-              考えています…
-            </p>
-          )}
+          {thinking && <ThinkingMessage />}
 
           {chat.conditions && (
-            <div className="mt-1 flex flex-col gap-2 rounded-[20px] border border-card-border bg-white p-4">
-              <ConditionRow label="気分" value={chat.conditions.moods.join("・") || "おまかせ"} />
-              <ConditionRow
-                label="お店の種類"
-                value={chat.conditions.types.map((t) => GRILL_PLACE_TYPES[t]).join(" / ")}
-              />
-              <ConditionRow label="検索語" value={chat.conditions.keyword} />
-              {chat.conditions.mustHave && (
-                <ConditionRow
-                  label="外せない条件"
-                  value={`${chat.conditions.mustHave}（口コミで確かめます）`}
-                />
-              )}
-              <ConditionRow
-                label="予算"
-                value={
-                  chat.conditions.maxPriceTier === null
-                    ? "設定のまま"
-                    : priceLimitLabel(chat.conditions.maxPriceTier)
-                }
-              />
-              <button
-                type="button"
-                onClick={() => startSwipe(chat.conditions!)}
-                disabled={searching}
-                className="mt-2 h-12 rounded-full bg-accent text-sm font-black text-text-primary disabled:opacity-60"
-              >
-                {searching ? "お店を探しています…" : "これでスワイプ"}
-              </button>
-              <p className="text-center text-[11px] text-text-tertiary">
-                違っていたら、下に入力して伝えてください
-              </p>
-            </div>
+            <ConditionsCard
+              conditions={chat.conditions}
+              searching={searching}
+              onSwipe={() => startSwipe(chat.conditions!)}
+              onRestart={restart}
+            />
           )}
 
           {error && (
-            <p role="alert" className="text-center text-xs font-bold text-[#D8452F]">
+            <p role="alert" className="text-base font-bold text-danger">
               {error}
             </p>
           )}
-          <div ref={bottomRef} />
         </div>
-      </div>
 
-      {showInput && (
-        <form
-          className="flex shrink-0 gap-2 border-t border-card-border bg-app px-5 py-3"
-          onSubmit={(e) => {
-            e.preventDefault();
-            send();
-          }}
-        >
-          <input
-            autoFocus={typing}
-            value={draft}
-            onChange={(e) => setDraft(e.target.value)}
-            maxLength={GRILL_MESSAGE_MAX}
-            placeholder={asking ? "気分を入力" : "条件を直すなら入力"}
-            aria-label="Grill me への返事"
-            className="h-12 min-w-0 flex-1 rounded-full border border-card-border bg-white px-4 text-base text-text-primary"
-          />
-          <button
-            type="submit"
-            disabled={!draft.trim() || thinking}
-            className="h-12 shrink-0 rounded-full bg-text-primary px-5 text-sm font-bold text-white disabled:opacity-40"
-          >
-            送信
-          </button>
-        </form>
-      )}
+        <div className="sticky bottom-0 mt-auto flex flex-col gap-2.5 bg-paper px-6 pb-4 pt-4">
+          {panel}
+          {started && !chat.conditions && !thinking && (
+            <button
+              type="button"
+              onClick={restart}
+              className="min-h-11 self-center px-2 text-base text-ink underline underline-offset-4"
+            >
+              最初からやり直す
+            </button>
+          )}
+        </div>
+        <div ref={bottomRef} />
+      </div>
     </div>
+  );
+}
+
+/** AI が決めた条件のまとめと、「これでスワイプ」。 */
+function ConditionsCard({
+  conditions,
+  searching,
+  onSwipe,
+  onRestart,
+}: {
+  conditions: GrillConditions;
+  searching: boolean;
+  onSwipe: () => void;
+  onRestart: () => void;
+}) {
+  return (
+    <section
+      aria-label="AIが決めた条件"
+      className="flex flex-col gap-3 rounded-[20px] border border-ink bg-white p-5"
+    >
+      <ReplyHeading>この条件で探します</ReplyHeading>
+      <dl className="flex flex-col gap-2 text-base">
+        <ConditionRow label="気分" value={conditions.moods.join("・") || "おまかせ"} />
+        <ConditionRow
+          label="お店の種類"
+          value={conditions.types.map((t) => GRILL_PLACE_TYPES[t]).join(" / ")}
+        />
+        <ConditionRow label="検索語" value={conditions.keyword} />
+        {conditions.mustHave && (
+          <ConditionRow
+            label="外せない条件"
+            value={`${conditions.mustHave}（口コミで確かめます）`}
+          />
+        )}
+        <ConditionRow
+          label="予算"
+          value={
+            conditions.maxPriceTier === null
+              ? "設定のまま"
+              : priceLimitLabel(conditions.maxPriceTier)
+          }
+        />
+      </dl>
+      <button
+        type="button"
+        onClick={onSwipe}
+        disabled={searching}
+        className="mt-1 min-h-[52px] rounded-full bg-ink text-base font-bold text-paper disabled:cursor-wait"
+      >
+        {searching ? "お店を探しています…" : "これでスワイプ"}
+      </button>
+      <button
+        type="button"
+        onClick={onRestart}
+        className="min-h-11 self-center px-2 text-base text-ink underline underline-offset-4"
+      >
+        最初からやり直す
+      </button>
+    </section>
   );
 }
 
 function ConditionRow({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex gap-3 text-sm">
-      <span className="w-20 shrink-0 text-xs font-bold text-text-tertiary">{label}</span>
-      <span className="min-w-0 flex-1 font-bold text-text-primary">{value}</span>
+    <div className="flex gap-3">
+      <dt className="w-24 shrink-0 text-muted">{label}</dt>
+      <dd className="min-w-0 flex-1 font-bold text-ink">{value}</dd>
     </div>
   );
 }

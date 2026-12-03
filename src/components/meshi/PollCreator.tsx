@@ -249,7 +249,7 @@ export function PollCreator({ days, onNeedDay, loading, onCreated, onClose }: Po
                             <span className="truncate text-sm font-bold text-text-primary">
                               {store.name}
                             </span>
-                            <span className="truncate text-[11px] text-text-secondary">
+                            <span className="truncate text-xs text-text-secondary">
                               {store.genre}
                             </span>
                           </span>
@@ -263,7 +263,7 @@ export function PollCreator({ days, onNeedDay, loading, onCreated, onClose }: Po
 
           <div className="flex shrink-0 flex-col gap-2 border-t border-card-border bg-app px-5 py-3">
             {error && (
-              <p role="alert" className="text-center text-xs font-bold text-[#D8452F]">
+              <p role="alert" className="text-center text-xs font-bold text-[#BF3A25]">
                 {error}
               </p>
             )}

@@ -9,7 +9,7 @@ import {
 } from "@/lib/meshi/quick-picks";
 
 interface QuickPickBarProps {
-  /** 設定でオンにしたボタン(この順に並べる) */
+  /** 設定でオンにしたボタン(この順に並べる。モーニング・ランチは時間内なら左端、時間外なら右端) */
   ids: QuickPickId[];
   /** 今このボタンの条件でスワイプしている */
   activeId: QuickPickId | null;
@@ -53,6 +53,16 @@ export function QuickPickBar({
 
   if (ids.length === 0) return null;
 
+  // 時間で使えるかが変わるボタン(モーニング・ランチ)は、使える時間なら左端、時間外なら右端に並べる。
+  // ほかのボタンは設定の順のまま、そのあいだに並べる
+  const isTimed = (id: QuickPickId) => QUICK_PICKS[id].kind === "meal";
+  const usableNow = (id: QuickPickId) => isQuickPickUsable(QUICK_PICKS[id], now);
+  const ordered = [
+    ...ids.filter((id) => isTimed(id) && usableNow(id)),
+    ...ids.filter((id) => !isTimed(id)),
+    ...ids.filter((id) => isTimed(id) && !usableNow(id)),
+  ];
+
   return (
     <div className="shrink-0">
       <div
@@ -60,7 +70,7 @@ export function QuickPickBar({
         role="group"
         aria-label="条件のボタン"
       >
-        {ids.map((id) => {
+        {ordered.map((id) => {
           const pick = QUICK_PICKS[id];
           const active = activeId === id;
           const loading = loadingId === id;
@@ -102,7 +112,7 @@ export function QuickPickBar({
       {(notice || error) && (
         <p
           role={error && !notice ? "alert" : "status"}
-          className={`px-5 pt-1 text-[11px] font-bold ${notice ? "text-text-secondary" : "text-[#D8452F]"}`}
+          className={`px-5 pt-1 text-xs font-bold ${notice ? "text-text-secondary" : "text-[#BF3A25]"}`}
         >
           {notice ?? error}
         </p>

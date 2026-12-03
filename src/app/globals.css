@@ -5,7 +5,8 @@
   --outer-bg: #f6f4ef;
   --text-primary: #1a1813;
   --text-secondary: #6b6558;
-  --text-tertiary: #a39c8c;
+  /* 注釈用。どの背景(#fbfaf7・白・#f1eee7)の上でもコントラスト比 4.5:1 以上(WCAG 2.2 AA) */
+  --text-tertiary: #726b5c;
   --accent: #f2a93b;
   --card-border: rgba(26, 24, 19, 0.07);
   --tab-active-bg: #f1eee7;
@@ -22,6 +23,23 @@
   --color-tab-active: var(--tab-active-bg);
   --font-sans: var(--font-zen-kaku);
   --font-mono: var(--font-jetbrains-mono);
+  /* Grill me 用(ロゴ / AI の吹き出し) */
+  --font-display: var(--font-instrument-serif);
+  --font-mincho: var(--font-zen-old-mincho);
+
+  /* Grill me の色。文字はすべて背景とのコントラスト比 4.5:1 以上(WCAG 2.2 AA)。
+     muted より薄い文字色は使わない。terracotta はロゴの「me」と AI の吹き出しだけに使う */
+  --color-paper: #f6f3ee; /* 背景 */
+  --color-ink: #2a2522; /* 本文・ボタン 13.7:1 */
+  --color-ink-sub: #3f3833; /* コピー 10.4:1 */
+  --color-muted: #5e5650; /* 補足文 6.5:1 */
+  --color-line: #d6cfc5; /* ユーザーの吹き出しの枠(飾り) */
+  --color-terracotta: #a4502e; /* アクセント */
+  --color-on-accent: #fffcf8; /* terracotta の上の文字 5.5:1 */
+  --color-on-ink-note: #d9d2c9; /* ink の上の補足文 10.1:1 */
+  --color-ink-note: #4f4842; /* paper の上のボタンの補足文 8.1:1 */
+  --color-placeholder: #6b625b; /* 入力欄の例文(白の上 6.0:1) */
+  --color-danger: #bf3a25; /* エラー(paper の上 4.9:1) */
   --shadow-card: 0 18px 44px rgba(26, 24, 19, 0.1);
   --animate-popup-in: popup-in 0.18s ease-out;
 
@@ -66,8 +84,16 @@ label,
 /* 8.2 フォーカス表示: キーボード操作中どこにフォーカスがあるか、
    ブラウザ標準よりはっきり見えるようアクセントカラーのリングで統一する。 */
 :focus-visible {
-  outline: 2px solid var(--accent);
+  /* 背景とのコントラスト比 3:1 以上(WCAG 2.2 AA の文字以外のコントラスト)。
+     アクセントのオレンジ(1.9:1)では薄くて見えにくかったので、文字と同じ濃い色にする */
+  outline: 2px solid var(--text-primary);
   outline-offset: 2px;
+}
+
+/* 枠を外側の入れ物に出す部品(Grill me の入力欄など)では、部品そのものには枠を出さない。
+   入れ物の focus-within の枠で、選んでいることが分かるようにしておくこと */
+.focus-ring-outside:focus-visible {
+  outline: none;
 }
 
 /* 8.2 prefers-reduced-motion: 動きを減らす設定の端末では、

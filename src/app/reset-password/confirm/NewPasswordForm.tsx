@@ -70,7 +70,7 @@ export function NewPasswordForm() {
           >
             {sending ? "変更中…" : "パスワードを変更する"}
           </button>
-          <p role="alert" aria-live="assertive" className="text-xs text-[#D8452F]">
+          <p role="alert" aria-live="assertive" className="text-xs text-[#BF3A25]">
             {errorMessage}
           </p>
         </form>

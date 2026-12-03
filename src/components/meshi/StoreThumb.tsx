@@ -39,7 +39,7 @@ export function StoreThumb({
       ) : (
         img
       )}
-      <p className="truncate text-[9px] leading-tight text-text-tertiary">
+      <p className="truncate text-xs leading-tight text-text-tertiary">
         写真: {store.photoAttribution}
       </p>
     </div>

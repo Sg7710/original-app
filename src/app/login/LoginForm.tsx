@@ -73,7 +73,7 @@ export function LoginForm({ initialError, notice }: LoginFormProps) {
           >
             {sending ? "ログイン中…" : "ログイン"}
           </button>
-          <p role="alert" aria-live="assertive" className="text-xs text-[#D8452F]">
+          <p role="alert" aria-live="assertive" className="text-xs text-[#BF3A25]">
             {errorMessage}
           </p>
           <Link href="/reset-password" className="text-xs font-bold text-text-tertiary">

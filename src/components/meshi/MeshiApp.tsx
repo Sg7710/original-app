@@ -25,7 +25,8 @@ import { SettingsPanel } from "./SettingsPanel";
 import { ConditionsSheet } from "./SearchConditions";
 import { EMPTY_GRILL_CHAT, GrillTab, type GrillChat } from "./GrillTab";
 import type { GrillConditions } from "@/lib/meshi/grill";
-import { QUICK_PICKS, type QuickPickId } from "@/lib/meshi/quick-picks";
+import { QUICK_PICKS, quickPickStoresNoun, type QuickPickId } from "@/lib/meshi/quick-picks";
+import { closedHoursReason } from "@/lib/meshi/empty-reason";
 import { fetchGrillStores, fetchQuickPickStores } from "@/lib/meshi/deck-fetch";
 import { QuickPickBar } from "./QuickPickBar";
 
@@ -52,6 +53,10 @@ interface GrillDeck {
   stores: Store[];
   /** この山を探した「移動手段＋何分」 */
   reach: Reach;
+  /** 0件のときに見出しに出す理由(地元で場所が分からなかったときなど。なければいつもの文) */
+  emptyMessage?: string;
+  /** 範囲を広げて探し直したか(上のボタンの山は、広げるのを1回だけにする) */
+  widened?: boolean;
 }
 
 function CenteredMessage({
@@ -164,7 +169,10 @@ export function MeshiApp() {
   // 「もっとお店を見てみよう」で延ばす次の時間(徒歩10分 → 15分)
   const nextReachMinutes = nextMinutes(reach);
   // Grill me・上のボタンの山も、ボタンで1段階ずつ延ばす
-  const grillNextMinutes = grill ? nextMinutes(grill.reach) : null;
+  // AI 判定ボタン(デート・飲み)は範囲が決まっているので広げない
+  // 上のボタン(モーニング・デート・地元など)の山は、範囲を広げるのを1回だけにする
+  const grillNextMinutes =
+    grill && !(grill.quickPick && grill.widened) ? nextMinutes(grill.reach) : null;
   const grillNextReach: Reach | null =
     grill && grillNextMinutes ? { ...grill.reach, minutes: grillNextMinutes } : null;
   const {
@@ -222,23 +230,32 @@ export function MeshiApp() {
   // 1周目の並び: 営業中を先に(シャッフル。Grill me は気分に近い順のまま)、まもなく開店の店をあとに。
   // 価格が分からない店(priceTier なし)は予算に関係なく残す。
   // 「スワイプに出すお店」(営業中・まもなく開店・まもなく閉店)で選ばれた種類だけ出す。
+  // いつものスワイプでは、もうスワイプした店・食べたいに入れた店は出さない。
+  // 上のボタン(デート・飲みなど)や Grill me の山は、目的を決めて探しているので、見たことのある店も
+  // はじかずに後ろに並べる(はじくと、いつものスワイプで見た店ばかりのときに「以上です」になってしまう)。
+  // いつものスワイプでも、距離などを変えて探し直したら、もうスワイプした店しかなかったときは、
+  // その店をもう一度出す(何も出ずに「以上です」にならないように。食べたいに入れた店は出さない)。
+  const isSpecialDeck = grill !== null;
   const lap1List = useMemo(() => {
-    return orderForDeck(
-      deckStores.filter((s) => {
-        const kind = deckKind(s, deckBuiltAt);
-        return (
-          kind !== null &&
-          deckKinds[kind] &&
-          !excluded.has(s.placeId) &&
-          !hiddenFavorites.has(s.placeId) &&
-          (maxPriceTier === null || s.priceTier === null || s.priceTier <= maxPriceTier)
-        );
-      }),
-      !grill,
-    );
+    const seen = (s: Store) => excluded.has(s.placeId) || hiddenFavorites.has(s.placeId);
+    const fits = deckStores.filter((s) => {
+      const kind = deckKind(s, deckBuiltAt);
+      return (
+        kind !== null &&
+        deckKinds[kind] &&
+        (maxPriceTier === null || s.priceTier === null || s.priceTier <= maxPriceTier)
+      );
+    });
+    const unseen = fits.filter((s) => !seen(s));
+    const ordered = isSpecialDeck
+      ? [...unseen, ...fits.filter((s) => seen(s))]
+      : unseen.length > 0
+        ? unseen
+        : fits.filter((s) => !hiddenFavorites.has(s.placeId));
+    return orderForDeck(ordered, !isSpecialDeck);
     // deckKinds は kindsKey で見る(中身が同じなら作り直さない)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [deckStores, excluded, hiddenFavorites, maxPriceTier, kindsKey, deckBuiltAt]);
+  }, [deckStores, excluded, hiddenFavorites, maxPriceTier, kindsKey, deckBuiltAt, isSpecialDeck]);
   const currentList = phase === "lap2" ? lap2List : lap1List;
 
   // Freeze "is this a returning visitor" the first time we know it, so later
@@ -365,18 +382,20 @@ export function MeshiApp() {
   const quickPick = grill?.quickPick ? QUICK_PICKS[grill.quickPick] : null;
 
   // 上のボタン(モーニングなど)を押した: その条件で、いつもと同じ半径で探す。
-  async function startQuickPick(id: QuickPickId) {
+  /** fresh: 覚えている結果を使わずに探し直す(「もう一度探す」) */
+  async function startQuickPick(id: QuickPickId, fresh = false) {
     if (!searchCoords || quickLoading) return;
     setQuickLoading(id);
     setQuickError(null);
     try {
-      const data = await fetchQuickPickStores(searchCoords, id, reach);
+      const data = await fetchQuickPickStores(searchCoords, id, reach, fresh);
       setGrill({
         id: newDeckId(),
         conditions: null,
         quickPick: id,
         stores: data.stores,
         reach: data.reach,
+        emptyMessage: data.emptyMessage,
       });
     } catch {
       setQuickError("お店を探せませんでした。もう一度お試しください。");
@@ -394,7 +413,15 @@ export function MeshiApp() {
       const data = grill.quickPick
         ? await fetchQuickPickStores(searchCoords, grill.quickPick, grillNextReach)
         : await fetchGrillStores(searchCoords, grill.conditions!, grillNextReach);
-      setGrill({ ...grill, id: newDeckId(), stores: data.stores, reach: data.reach });
+      setGrill({
+        ...grill,
+        id: newDeckId(),
+        widened: true,
+        stores: data.stores,
+        reach: data.reach,
+        emptyMessage:
+          "emptyMessage" in data ? (data.emptyMessage as string | undefined) : undefined,
+      });
     } catch {
       setGrillWidenError(true);
     } finally {
@@ -412,13 +439,36 @@ export function MeshiApp() {
     return <LocationPermission status={locationStatus} onRequest={request} footer={tabBar} />;
   }
 
+  // 地元で地域が分からなかった(通信が不安定・国土地理院が答えない、海の上など)。
+  // お店がないわけではないので、範囲を広げる案内ではなく、もう一度探すボタンを出す
+  if (grill && grill.stores.length === 0 && grill.emptyMessage && grill.quickPick) {
+    const pickId = grill.quickPick;
+    return (
+      <CenteredMessage
+        footer={tabBar}
+        title={grill.emptyMessage}
+        body={quickError ?? "通信が不安定かもしれません。少し待ってから、もう一度押してください。"}
+        actionLabel={quickLoading ? "探しています…" : "もう一度探す"}
+        onAction={() => void startQuickPick(pickId, true)}
+        secondaryLabel="いつものスワイプに戻る"
+        onSecondary={leaveGrill}
+      />
+    );
+  }
+
   if (grill && grill.stores.length === 0) {
     return (
       <CenteredMessage
         footer={tabBar}
         title={
           quickPick
-            ? `${quickPick.label}をやっている営業中のお店が見つかりませんでした`
+            ? grill.emptyMessage
+              ? grill.emptyMessage
+              : quickPick.kind === "local"
+                ? "この地域の名物の店が見つかりませんでした"
+                : quickPick.kind === "chain"
+                  ? "近くにチェーン店が見つかりませんでした"
+                : `営業中の${quickPickStoresNoun(quickPick)}が見つかりませんでした`
             : "気分に合う営業中のお店が見つかりませんでした"
         }
         body={
@@ -427,7 +477,7 @@ export function MeshiApp() {
             : grillNextReach
               ? `${reachLabel(grill.reach)}で行ける範囲にはありませんでした。範囲を広げて探してみてください。`
               : quickPick
-                ? "いちばん広い範囲まで探しました。いつものスワイプで探してみてください。"
+                ? `${closedHoursReason(deckBuiltAt) ?? ""}${reachLabel(grill.reach)}以内で探しました。時間をおくか、いつものスワイプで探してみてください。`
                 : "いちばん広い範囲まで探しました。気分を変えるか、いつものスワイプで探してみてください。"
         }
         actionLabel={
@@ -478,15 +528,18 @@ export function MeshiApp() {
   }
 
   // 選んだ時間で行ける範囲に、営業中の店が1件もなかった(自動では広げない)。
+  // お昼休み・夜遅くなど、開いている店が少ない時間ならその理由も出す
   if (!grill && search.stores.length === 0) {
+    const reason = closedHoursReason(deckBuiltAt);
     return (
       <CenteredMessage
         footer={tabBar}
-        title={`${reachLabel(reach)}で行ける営業中のお店が見つかりませんでした`}
+        title={`${reachLabel(reach)}で行ける範囲に、今開いているお店が見つかりませんでした`}
         body={
-          nextReachMinutes
-            ? `${nextReachMinutes}分に延ばすか、時間をおいてもう一度お試しください。`
-            : "いちばん広い範囲まで探しました。移動手段を変えるか、時間をおいてもう一度お試しください。"
+          (reason ? `${reason}` : "") +
+          (nextReachMinutes
+            ? `${nextReachMinutes}分に延ばすと、見つかるかもしれません。`
+            : "移動手段を変えると、見つかるかもしれません。")
         }
         actionLabel={seeMoreLabel}
         onAction={seeMore}
@@ -546,6 +599,16 @@ export function MeshiApp() {
           onClear={leaveGrill}
           error={quickError}
         />
+        {/* 飲みを車の範囲で探しているときだけ、飲酒運転にならないよう一言出す */}
+        {grill?.quickPick === "drinking" && grill.reach.mode === "car" && (
+          <p
+            role="note"
+            className="mx-5 mt-1 shrink-0 rounded-[14px] bg-tab-active px-4 py-2 text-xs font-bold leading-relaxed text-text-primary"
+          >
+            🚗
+            車で行ける範囲で探しています。運転する人はお酒を飲まないでください（帰りは運転代行・タクシーなどを）。
+          </p>
+        )}
         {grill?.conditions && (
           <div className="mx-5 mt-1 flex shrink-0 items-center gap-2 rounded-full bg-text-primary py-1 pl-4 pr-1 text-xs font-bold text-white">
             <span aria-hidden>💬</span>
@@ -590,7 +653,7 @@ export function MeshiApp() {
           <div className="flex flex-1 flex-col items-center justify-center gap-2 px-8 text-center">
             <h2 className="text-lg font-bold text-text-primary">
               {quickPick
-                ? `${quickPick.label}をやっている近くの店は以上です`
+                ? `近くの${quickPickStoresNoun(quickPick)}は以上です`
                 : grill
                   ? "気分に合う近くの店は以上です"
                   : "条件に合う近くの店は以上です"}

@@ -4,7 +4,7 @@ import type { TravelMode } from "@/hooks/useAccount";
  * 「どこまで行くか」= 移動手段 + 何分で行けるか。お店は、その時間に合わせた半径の円で探し、
  * Google の本当の移動時間(Routes API)で、時間を超える店を外す。
  */
-export type TravelMinutes = 5 | 10 | 15 | 20 | 30;
+export type TravelMinutes = 5 | 10 | 15 | 20 | 25 | 30;
 
 export interface Reach {
   mode: TravelMode;
@@ -63,7 +63,10 @@ export function isValidReach(mode: unknown, minutes: unknown): boolean {
 
 export function radiusFor(reach: Reach): number {
   const option = REACH_OPTIONS[reach.mode].find((o) => o.minutes === reach.minutes);
-  return option?.radiusM ?? REACH_OPTIONS[reach.mode][0].radiusM;
+  if (option) return option.radiusM;
+  // 選択肢にない時間(デートの車25分など)は、同じ移動手段の速さから比例で出す
+  const base = REACH_OPTIONS[reach.mode][0];
+  return Math.round((base.radiusM / base.minutes) * reach.minutes);
 }
 
 /** 「もっとお店を見てみよう」で広げる次の時間(いちばん長ければ null)。 */
