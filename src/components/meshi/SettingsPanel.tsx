@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { saveDisplayName, useAccount } from "@/hooks/useAccount";
 import { QuickPickToggles } from "./QuickPickToggles";
+import { DisplaySettings } from "./DisplaySettings";
 import { SearchConditionsFields } from "./SearchConditions";
 import { signOutToLogin } from "@/lib/supabase/sign-out";
 
@@ -15,7 +16,7 @@ interface SettingsPanelProps {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="flex flex-col gap-3">
-      <h2 className="text-[13px] font-bold text-text-secondary">{title}</h2>
+      <h2 className="text-[0.8125rem] font-bold text-text-secondary">{title}</h2>
       <div className="flex flex-col gap-4 rounded-[20px] border border-card-border bg-white p-4">
         {children}
       </div>
@@ -94,6 +95,10 @@ export function SettingsPanel({ onShowTutorial, onSearch }: SettingsPanelProps) 
 
         <Section title="スワイプ画面の上のボタン">
           <QuickPickToggles />
+        </Section>
+
+        <Section title="見やすさ・使いやすさ">
+          <DisplaySettings />
         </Section>
 
         <Section title="その他">

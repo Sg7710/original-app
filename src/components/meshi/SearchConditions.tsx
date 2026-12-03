@@ -250,8 +250,7 @@ export function SlidersIcon() {
   return (
     <svg
       aria-hidden
-      width="16"
-      height="16"
+      className="size-4"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"

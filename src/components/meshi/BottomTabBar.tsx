@@ -1,5 +1,7 @@
 "use client";
 
+import { Fragment } from "react";
+
 export type Tab = "swipe" | "fav" | "grill" | "profile";
 
 interface BottomTabBarProps {
@@ -16,8 +18,8 @@ function TabIcon({ tab }: { tab: Tab }) {
   return (
     <svg
       aria-hidden
-      width={24}
-      height={24}
+      // 文字・ボタンの大きさの設定に合わせて伸びる(1.5rem = 標準で24px)
+      className="size-6"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -58,9 +60,10 @@ function TabIcon({ tab }: { tab: Tab }) {
   );
 }
 
+/** 「|」のところでだけ折り返してよい(狭い画面・大きい文字で「食べたい／リスト」の2行にする) */
 const TABS: { key: Tab; label: string }[] = [
   { key: "swipe", label: "スワイプ" },
-  { key: "fav", label: "食べたいリスト" },
+  { key: "fav", label: "食べたい|リスト" },
   { key: "grill", label: "Grill me" },
   { key: "profile", label: "プロフィール" },
 ];
@@ -76,12 +79,21 @@ export function BottomTabBar({ tab, favCount, onChange }: BottomTabBarProps) {
             type="button"
             aria-current={active ? "page" : undefined}
             onClick={() => onChange(t.key)}
-            className={`relative flex h-[52px] flex-1 flex-col items-center justify-center gap-0.5 rounded-[18px] text-xs font-bold ${
+            className={`relative flex min-h-[3.25rem] flex-1 flex-col items-center justify-center gap-0.5 rounded-[18px] text-xs font-bold ${
               active ? "bg-tab-active text-text-primary" : "text-text-tertiary"
             }`}
           >
             <TabIcon tab={t.key} />
-            {t.label}
+            {/* 言葉の途中では折り返さない(「プロフィ／ール」にしない)。文字を大きくする設定でも、
+                4つ並べて入るように13pxまで(アイコンとボタンは大きくなる) */}
+            <span className="text-[min(0.75rem,13px)] leading-tight [word-break:keep-all]">
+              {t.label.split("|").map((part, i) => (
+                <Fragment key={part}>
+                  {i > 0 && <wbr />}
+                  {part}
+                </Fragment>
+              ))}
+            </span>
             {t.key === "fav" && favCount > 0 && (
               <span className="absolute right-2 top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1 font-mono text-xs font-bold text-text-primary">
                 {favCount}

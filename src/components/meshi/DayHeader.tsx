@@ -34,7 +34,7 @@ export function DayHeader({
       onClick={onToggle}
       className="flex h-9 items-center gap-2 text-left"
     >
-      <span className="text-[13px] font-bold text-text-primary">{label}</span>
+      <span className="text-[0.8125rem] font-bold text-text-primary">{label}</span>
       {/* 「今日」「昨日」のときだけ日付を横に添える(それ以外は見出しがもう日付) */}
       {(label === TODAY || label === YESTERDAY) && (
         <span className="font-mono text-xs text-text-tertiary">

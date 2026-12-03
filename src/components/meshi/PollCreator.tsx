@@ -124,7 +124,7 @@ export function PollCreator({ days, onNeedDay, loading, onCreated, onClose }: Po
         <button
           type="button"
           onClick={onClose}
-          className="h-10 rounded-full bg-tab-active px-4 text-sm font-bold text-text-secondary"
+          className="min-h-10 shrink-0 whitespace-nowrap rounded-full bg-tab-active px-4 text-sm font-bold text-text-secondary"
         >
           ✕ 閉じる
         </button>
@@ -155,7 +155,7 @@ export function PollCreator({ days, onNeedDay, loading, onCreated, onClose }: Po
               <button
                 type="button"
                 onClick={share}
-                className="h-[52px] rounded-[26px] bg-accent text-sm font-black text-text-primary"
+                className="min-h-[3.25rem] rounded-[26px] bg-accent text-sm font-black text-text-primary"
               >
                 LINEなどで送る
               </button>
@@ -163,13 +163,13 @@ export function PollCreator({ days, onNeedDay, loading, onCreated, onClose }: Po
             <button
               type="button"
               onClick={copy}
-              className="h-[52px] rounded-[26px] border border-card-border bg-white text-sm font-bold text-text-primary"
+              className="min-h-[3.25rem] rounded-[26px] border border-card-border bg-white text-sm font-bold text-text-primary"
             >
               {copied ? "コピーしました" : "URLをコピー"}
             </button>
             <a
               href={createdUrl}
-              className="flex h-[52px] items-center justify-center rounded-[26px] text-sm font-bold text-text-secondary"
+              className="flex min-h-[3.25rem] items-center justify-center rounded-[26px] text-sm font-bold text-text-secondary"
             >
               投票ページを開く
             </a>
@@ -231,7 +231,7 @@ export function PollCreator({ days, onNeedDay, loading, onCreated, onClose }: Po
                         >
                           <span
                             aria-hidden
-                            className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[13px] font-bold ${
+                            className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[0.8125rem] font-bold ${
                               on
                                 ? "bg-accent text-white"
                                 : "border-[1.5px] border-[rgba(26,24,19,0.2)] bg-white"
@@ -271,7 +271,7 @@ export function PollCreator({ days, onNeedDay, loading, onCreated, onClose }: Po
               type="button"
               onClick={create}
               disabled={!canCreate}
-              className="h-[52px] rounded-[26px] bg-text-primary text-sm font-black text-white disabled:opacity-40"
+              className="min-h-[3.25rem] rounded-[26px] bg-text-primary text-sm font-black text-white disabled:opacity-40"
             >
               {saving
                 ? "作っています…"

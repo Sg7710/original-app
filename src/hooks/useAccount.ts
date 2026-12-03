@@ -6,6 +6,12 @@ import { isAuthBypassed } from "@/lib/meshi/dev-mode";
 import type { DeckKind } from "@/lib/meshi/open-status";
 import { DEFAULT_QUICK_PICKS, QUICK_PICK_IDS, type QuickPickId } from "@/lib/meshi/quick-picks";
 import { closestMinutes, DEFAULT_REACH, type TravelMinutes } from "@/lib/meshi/reach";
+import {
+  DISPLAY_MODE_IDS,
+  TEXT_SIZE_IDS,
+  type DisplayMode,
+  type TextSize,
+} from "@/lib/meshi/display";
 
 export type MaxPriceTier = 1 | 2 | 3 | null;
 /** お店まで何で行くか。探す範囲(travelMinutes と合わせて)と、カードの「◯分」に使う。 */
@@ -21,6 +27,10 @@ export interface SearchSettings {
   deckKinds: Record<DeckKind, boolean>;
   /** スワイプ画面の上に出す「あるある」ボタン(モーニング・ランチなど)。並び順もこの順 */
   quickPicks: QuickPickId[];
+  /** 見やすさのモード(シニア・見えにくい方など。@/lib/meshi/display) */
+  displayMode: DisplayMode;
+  /** 文字・ボタンの大きさ(アプリ全体) */
+  textSize: TextSize;
 }
 
 export interface Account {
@@ -44,6 +54,8 @@ export const DEFAULT_SETTINGS: SearchSettings = {
   travelMode: DEFAULT_REACH.mode,
   deckKinds: DEFAULT_DECK_KINDS,
   quickPicks: DEFAULT_QUICK_PICKS,
+  displayMode: "standard",
+  textSize: "standard",
 };
 const TRAVEL_MODES: TravelMode[] = ["walk", "bike", "car"];
 const LOCAL_KEY = "meshi:account";
@@ -88,6 +100,12 @@ function parseSettings(raw: unknown): SearchSettings {
     quickPicks: Array.isArray(s.quickPicks)
       ? QUICK_PICK_IDS.filter((id) => (s.quickPicks as unknown[]).includes(id))
       : DEFAULT_QUICK_PICKS,
+    displayMode: DISPLAY_MODE_IDS.includes(s.displayMode as DisplayMode)
+      ? (s.displayMode as DisplayMode)
+      : "standard",
+    textSize: TEXT_SIZE_IDS.includes(s.textSize as TextSize)
+      ? (s.textSize as TextSize)
+      : "standard",
   };
 }
 
@@ -180,6 +198,14 @@ export async function saveSettings(settings: SearchSettings) {
 /** スワイプ画面の上に出すボタンをすぐ保存する(探し直しは要らない)。 */
 export async function saveQuickPicks(quickPicks: QuickPickId[]) {
   await saveSettings({ ...cache.settings, quickPicks });
+}
+
+/** 見やすさの設定(モードと文字・ボタンの大きさ)を保存する。 */
+export async function saveDisplaySettings(display: {
+  displayMode: DisplayMode;
+  textSize: TextSize;
+}) {
+  await saveSettings({ ...cache.settings, ...display });
 }
 
 export async function saveDisplayName(displayName: string) {

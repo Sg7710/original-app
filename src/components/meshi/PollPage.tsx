@@ -419,7 +419,7 @@ function ResultsView({
                   className="h-14 w-14 shrink-0 rounded-[14px] object-cover"
                 />
                 <div className="flex min-w-0 flex-1 flex-col">
-                  <p className="text-[15px] font-bold leading-snug text-text-primary">
+                  <p className="text-[0.9375rem] font-bold leading-snug text-text-primary">
                     {store.name}
                   </p>
                   <p className="truncate text-xs text-text-secondary">{store.genre}</p>

@@ -28,7 +28,7 @@ export function ChatMessage({
 }) {
   if (role === "assistant") {
     return (
-      <p className="max-w-[88%] self-start whitespace-pre-wrap rounded-[4px_24px_24px_24px] bg-terracotta px-[22px] py-[18px] font-mincho text-[22px] leading-[1.6] text-on-accent">
+      <p className="max-w-[88%] self-start whitespace-pre-wrap rounded-[4px_24px_24px_24px] bg-terracotta px-[22px] py-[18px] font-mincho text-[1.375rem] leading-[1.6] text-on-accent">
         <span className="sr-only">Grill me AI: </span>
         {children}
       </p>

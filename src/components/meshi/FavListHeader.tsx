@@ -33,7 +33,7 @@ export function FavListHeader({ view, onChangeView, mineCount, historyCount }: F
               key={segment.key}
               type="button"
               onClick={() => onChangeView(segment.key)}
-              className={`flex h-10 flex-1 items-center justify-center gap-1.5 rounded-[18px] text-[13px] font-bold transition-colors ${
+              className={`flex h-10 flex-1 items-center justify-center gap-1.5 rounded-[18px] text-[0.8125rem] font-bold transition-colors ${
                 active
                   ? "bg-white text-text-primary shadow-[0_2px_8px_rgba(26,24,19,0.08)]"
                   : "text-text-secondary"

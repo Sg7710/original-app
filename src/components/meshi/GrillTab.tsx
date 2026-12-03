@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Coords } from "@/hooks/useLocation";
+import { useAccount } from "@/hooks/useAccount";
 import type { Reach } from "@/lib/meshi/reach";
 import type { Store } from "@/types/store";
 import {
@@ -68,6 +69,8 @@ export function GrillTab({ chat, onChatChange, coords, reach, onDeck }: GrillTab
   const [searching, setSearching] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
+  // 文字・ボタンを大きくする設定(大・特大)か
+  const largeText = useAccount().settings.textSize !== "standard";
 
   // 発言が増えたら最下部へ
   useEffect(() => {
@@ -182,12 +185,15 @@ export function GrillTab({ chat, onChatChange, coords, reach, onDeck }: GrillTab
 
   return (
     <div className="flex min-h-0 flex-1 flex-col bg-paper font-sans text-ink">
-      <GrillMeHeader />
+      {/* 文字を大きくする設定では、ロゴの部分も会話と一緒にスクロールする(固定すると、会話と選択肢の
+          ための場所がほとんど残らないため) */}
+      {!largeText && <GrillMeHeader />}
 
       {/* 会話と下の操作エリアを1つのスクロールにまとめる。会話はロゴのすぐ下から始まり、
           操作エリア(選択肢・入力欄)は親指の届く画面の下に置く。会話が長くなったら、
           操作エリアは sticky で下に貼りついたまま、会話だけがスクロールする */}
       <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+        {largeText && <GrillMeHeader />}
         <div role="log" aria-live="polite" className="flex flex-col gap-4 px-7 pb-2 pt-7">
           <AiNameRow />
           {chat.messages.map((m, i) => (
@@ -213,7 +219,9 @@ export function GrillTab({ chat, onChatChange, coords, reach, onDeck }: GrillTab
           )}
         </div>
 
-        <div className="sticky bottom-0 mt-auto flex flex-col gap-2.5 bg-paper px-6 pb-4 pt-4">
+        {/* 返し方の欄は下に固定する。ただし文字を大きくする設定では、欄が高くなって会話を隠すので、
+            固定せずに会話と一緒にスクロールする(globals.css の .grill-reply) */}
+        <div className="grill-reply sticky bottom-0 mt-auto flex flex-col gap-2.5 bg-paper px-6 pb-4 pt-4">
           {panel}
           {started && !chat.conditions && !thinking && (
             <button
@@ -275,7 +283,7 @@ function ConditionsCard({
         type="button"
         onClick={onSwipe}
         disabled={searching}
-        className="mt-1 min-h-[52px] rounded-full bg-ink text-base font-bold text-paper disabled:cursor-wait"
+        className="mt-1 min-h-[3.25rem] rounded-full bg-ink text-base font-bold text-paper disabled:cursor-wait"
       >
         {searching ? "お店を探しています…" : "これでスワイプ"}
       </button>

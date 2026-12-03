@@ -87,7 +87,7 @@ export function SwipeTab({
           type="button"
           aria-label="パスする"
           onClick={() => topRef.current?.commit("pass")}
-          className="flex h-[62px] flex-1 items-center justify-center gap-2 rounded-full border border-card-border bg-white text-base font-bold text-text-secondary shadow-card"
+          className="flex min-h-[min(3.875rem,64px)] flex-1 items-center justify-center gap-2 rounded-full border border-card-border bg-white text-base font-bold text-text-secondary shadow-card"
         >
           ❌ パス
         </button>
@@ -95,7 +95,7 @@ export function SwipeTab({
           type="button"
           aria-label="食べたいリストに追加"
           onClick={() => topRef.current?.commit("like")}
-          className="flex h-[62px] flex-1 items-center justify-center gap-2 rounded-full bg-accent text-base font-bold text-text-primary shadow-card"
+          className="flex min-h-[min(3.875rem,64px)] flex-1 items-center justify-center gap-2 rounded-full bg-accent text-base font-bold text-text-primary shadow-card"
         >
           👍 食べたい
         </button>

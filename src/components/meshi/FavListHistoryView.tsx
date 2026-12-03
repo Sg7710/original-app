@@ -187,7 +187,7 @@ export function FavListHistoryView({
                             leading={
                               selecting && (
                                 <span
-                                  className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[13px] font-bold"
+                                  className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[0.8125rem] font-bold"
                                   style={
                                     alreadyMine
                                       ? { backgroundColor: "#F1EEE7" }
@@ -247,7 +247,7 @@ export function FavListHistoryView({
             type="button"
             onClick={handleConfirm}
             disabled={picked.size === 0}
-            className={`h-[52px] w-full rounded-[26px] text-sm font-bold ${
+            className={`min-h-[3.25rem] w-full rounded-[26px] text-sm font-bold ${
               picked.size > 0 ? "bg-accent text-white" : "bg-tab-active text-text-tertiary"
             }`}
           >

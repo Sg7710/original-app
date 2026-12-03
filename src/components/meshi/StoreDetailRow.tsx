@@ -13,8 +13,7 @@ function PinIcon() {
   return (
     <svg
       aria-hidden
-      width="34"
-      height="34"
+      className="size-[2.125rem]"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -112,7 +111,7 @@ export function StoreDetailRow({
   return (
     <>
       <div className="flex items-start gap-2 px-0.5">
-        <p className="min-w-0 flex-1 text-[15px] font-bold leading-snug text-text-primary">
+        <p className="min-w-0 flex-1 text-[0.9375rem] font-bold leading-snug text-text-primary">
           {store.name}
           {badge && <span className="ml-1.5 inline-block align-middle">{badge}</span>}
         </p>

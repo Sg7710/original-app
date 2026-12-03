@@ -54,7 +54,7 @@ export function PhotoViewer({ store, onClose }: PhotoViewerProps) {
               ref={closeRef}
               type="button"
               onClick={onClose}
-              className="h-11 rounded-full bg-white/15 px-4 text-sm font-bold text-white"
+              className="min-h-11 shrink-0 whitespace-nowrap rounded-full bg-white/15 px-4 text-sm font-bold text-white"
             >
               ✕ 閉じる
             </button>

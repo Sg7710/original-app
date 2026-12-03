@@ -11,8 +11,8 @@ function Svg({ size = 24, className, children }: IconProps & { children: React.R
   return (
     <svg
       aria-hidden
-      width={size}
-      height={size}
+      // 文字・ボタンの大きさの設定に合わせて伸びるように rem で指定する(16px = 1rem)
+      style={{ width: `${size / 16}rem`, height: `${size / 16}rem` }}
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"

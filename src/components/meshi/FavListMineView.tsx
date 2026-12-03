@@ -161,7 +161,7 @@ export function FavListMineView({
         <button
           type="button"
           onClick={() => setRouletteOpen(true)}
-          className="flex h-[52px] flex-1 items-center justify-center gap-2 rounded-[26px] bg-text-primary text-sm font-black text-white shadow-card"
+          className="flex min-h-[3.25rem] flex-1 items-center justify-center gap-2 rounded-[26px] bg-text-primary text-sm font-black text-white shadow-card"
         >
           <span aria-hidden>🎰</span>
           ルーレット
@@ -169,7 +169,7 @@ export function FavListMineView({
         <button
           type="button"
           onClick={() => setPollOpen(true)}
-          className="flex h-[52px] flex-1 items-center justify-center gap-2 rounded-[26px] bg-accent text-sm font-black text-text-primary shadow-card"
+          className="flex min-h-[3.25rem] flex-1 items-center justify-center gap-2 rounded-[26px] bg-accent text-sm font-black text-text-primary shadow-card"
         >
           <DoubleThumbsIcon gapColor="var(--accent)" />
           みんなでスワイプ

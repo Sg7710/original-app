@@ -388,8 +388,12 @@ export const StoreCard = forwardRef<StoreCardHandle, StoreCardProps>(function St
       onKeyDown={handleKeyDown}
     >
       {/* ヘッダー帯: ジャンル(+再登場)。色は外枠と同じ(価格帯の色) */}
-      <div className="flex h-10 shrink-0 items-center gap-2 px-2" style={{ color: frame.fg }}>
-        <span className="truncate text-[15px] font-bold">{store.genre}</span>
+      {/* 文字を大きくする設定でも、小さい画面で写真が消えないように高さは44pxまで */}
+      <div
+        className="flex h-[min(2.5rem,44px)] shrink-0 items-center gap-2 px-2"
+        style={{ color: frame.fg }}
+      >
+        <span className="truncate text-[0.9375rem] font-bold">{store.genre}</span>
         {store.highlight && (
           <span className="shrink-0 rounded-full bg-white/90 px-2 py-0.5 text-xs font-bold text-text-primary">
             {store.highlight}
@@ -403,7 +407,11 @@ export const StoreCard = forwardRef<StoreCardHandle, StoreCardProps>(function St
       </div>
 
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[18px] bg-white">
-        <div ref={photoAreaRef} className="relative flex-1 overflow-hidden bg-tab-active">
+        {/* 文字を大きくしても写真が消えないように、最低でもカードの3割は写真にする */}
+        <div
+          ref={photoAreaRef}
+          className="relative min-h-[30%] flex-1 overflow-hidden bg-tab-active"
+        >
           {hasGap && (
             // すき間を埋めるぼかし。強めにぼかして暗くし、モザイクっぽさを消す。
             // 同じURLなので写真をもう一度取ることはない(追加料金なし)。
@@ -514,9 +522,13 @@ export const StoreCard = forwardRef<StoreCardHandle, StoreCardProps>(function St
             </>
           )}
         </div>
-        <div className="flex flex-col gap-1 px-5 py-4">
-          <h2 className="text-[26px] font-black leading-tight text-text-primary">{store.name}</h2>
-          <p className="font-mono text-sm text-text-secondary">
+        <div className="flex flex-col gap-1 px-5 py-[min(1rem,14px)]">
+          {/* 店名は2行まで(長い店名・大きい文字で写真を押し出さないように)。文字を大きくする設定でも
+              28px までにする(もともと大きい文字なので、それ以上は写真が小さくなりすぎる) */}
+          <h2 className="line-clamp-2 text-[min(1.625rem,28px)] font-black leading-tight text-text-primary">
+            {store.name}
+          </h2>
+          <p className="truncate font-mono text-sm text-text-secondary">
             {showTravelTime ? <TravelTime store={store} /> : OPEN_STATUS_TEXT[status]}
             {store.price ? ` / ${store.price}` : ""}
           </p>

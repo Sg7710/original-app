@@ -156,7 +156,7 @@ function PracticeList({
           ].map((seg) => (
             <span
               key={seg.label}
-              className={`flex h-10 flex-1 items-center justify-center gap-1.5 rounded-[18px] text-[13px] font-bold ${
+              className={`flex h-10 flex-1 items-center justify-center gap-1.5 rounded-[18px] text-[0.8125rem] font-bold ${
                 seg.active
                   ? "bg-white text-text-primary shadow-[0_2px_8px_rgba(26,24,19,0.08)]"
                   : "text-text-secondary"
@@ -203,11 +203,11 @@ function PracticeList({
       {inList && (
         <div className="flex shrink-0 flex-col gap-3 border-t border-card-border bg-app px-5 py-3">
           <div className="flex gap-2.5" aria-hidden>
-            <span className="flex h-[52px] flex-1 items-center justify-center gap-2 rounded-[26px] bg-text-primary text-sm font-black text-white ring-4 ring-accent/50">
+            <span className="flex min-h-[3.25rem] flex-1 items-center justify-center gap-2 rounded-[26px] bg-text-primary text-sm font-black text-white ring-4 ring-accent/50">
               <span>🎰</span>
               ルーレット
             </span>
-            <span className="flex h-[52px] flex-1 items-center justify-center gap-2 rounded-[26px] bg-accent text-sm font-black text-text-primary ring-4 ring-accent/50">
+            <span className="flex min-h-[3.25rem] flex-1 items-center justify-center gap-2 rounded-[26px] bg-accent text-sm font-black text-text-primary ring-4 ring-accent/50">
               <DoubleThumbsIcon gapColor="var(--accent)" />
               みんなでスワイプ
             </span>
@@ -215,7 +215,7 @@ function PracticeList({
           <button
             type="button"
             onClick={onDone}
-            className="h-[52px] rounded-[26px] border border-card-border bg-white text-sm font-black text-text-primary"
+            className="min-h-[3.25rem] rounded-[26px] border border-card-border bg-white text-sm font-black text-text-primary"
           >
             はじめる
           </button>

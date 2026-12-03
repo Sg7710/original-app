@@ -56,6 +56,20 @@
   }
 }
 
+/* 見やすさの設定: 文字・ボタンの大きさ(DisplayPrefs が <html data-text-size> を付ける)。
+   基本の文字の大きさを変えると、rem で作った文字・ボタン・余白がまとめて大きくなる。
+   スマホやブラウザで、もともと文字を大きくしている人は掛け算で大きくなりすぎるので、上限を付ける */
+html[data-text-size="large"] {
+  font-size: min(120%, 20px);
+}
+html[data-text-size="xlarge"] {
+  font-size: min(140%, 22px);
+}
+/* Grill me の返し方の欄: 文字が大きいと欄が高くなり、下に固定すると会話を隠すので固定しない */
+html[data-text-size] .grill-reply {
+  position: static;
+}
+
 body {
   background: var(--outer-bg);
   color: var(--text-primary);

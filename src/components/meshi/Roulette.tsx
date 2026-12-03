@@ -94,14 +94,15 @@ export function Roulette({ days, statusOf, onNeedDay, loading, onClose }: Roulet
       role="dialog"
       aria-modal="true"
       aria-label="ルーレットで決める"
-      className="absolute inset-0 z-[90] flex flex-col bg-[#1A1813] text-white"
+      // 文字を大きくする設定・小さい画面で「回す」ボタンが下にはみ出さないように、全体をスクロールできる
+      className="absolute inset-0 z-[90] flex flex-col overflow-y-auto bg-[#1A1813] text-white"
     >
       <div className="flex shrink-0 items-center justify-between px-5 pb-2 pt-5">
         <h2 className="text-lg font-black">ルーレットで決める</h2>
         <button
           type="button"
           onClick={onClose}
-          className="h-10 rounded-full bg-white/12 px-4 text-sm font-bold"
+          className="min-h-10 shrink-0 whitespace-nowrap rounded-full bg-white/12 px-4 text-sm font-bold"
         >
           ✕ 閉じる
         </button>

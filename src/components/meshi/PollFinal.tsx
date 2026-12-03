@@ -153,7 +153,7 @@ export function TieChooser({
             type="button"
             disabled={busy}
             onClick={() => onChoose("roulette")}
-            className="h-[52px] rounded-full bg-text-primary text-sm font-black text-white disabled:opacity-40"
+            className="min-h-[3.25rem] rounded-full bg-text-primary text-sm font-black text-white disabled:opacity-40"
           >
             🎰 ルーレットで決める
           </button>
@@ -162,7 +162,7 @@ export function TieChooser({
               type="button"
               disabled={busy}
               onClick={() => onChoose("runoff")}
-              className="h-[52px] rounded-full bg-accent text-sm font-black text-text-primary disabled:opacity-40"
+              className="min-h-[3.25rem] rounded-full bg-accent text-sm font-black text-text-primary disabled:opacity-40"
             >
               🗳 この{tied.length}軒で決選投票する
             </button>
@@ -187,7 +187,7 @@ export function RunoffLink({ runoffPollId }: { runoffPollId: string }) {
     <div className="px-5 pb-4">
       <Link
         href={`/poll/${runoffPollId}`}
-        className="flex h-[56px] items-center justify-center gap-2 rounded-full bg-accent text-base font-black text-text-primary"
+        className="flex min-h-[3.5rem] items-center justify-center gap-2 rounded-full bg-accent text-base font-black text-text-primary"
       >
         🗳 決選投票へ →
       </Link>
