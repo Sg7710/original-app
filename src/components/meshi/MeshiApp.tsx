@@ -27,6 +27,8 @@ import { EMPTY_GRILL_CHAT, GrillTab, type GrillChat } from "./GrillTab";
 import type { GrillConditions } from "@/lib/meshi/grill";
 import { QUICK_PICKS, quickPickStoresNoun, type QuickPickId } from "@/lib/meshi/quick-picks";
 import { closedHoursReason } from "@/lib/meshi/empty-reason";
+import { SENIOR_QUICK_PICKS } from "@/lib/meshi/display";
+import { useSeniorWords } from "@/hooks/useDisplayMode";
 import { fetchGrillStores, fetchQuickPickStores } from "@/lib/meshi/deck-fetch";
 import { QuickPickBar } from "./QuickPickBar";
 
@@ -128,6 +130,8 @@ export function MeshiApp() {
   const [excluded, setExcluded] = useState<ReadonlySet<string>>(new Set());
 
   const account = useAccount();
+  // シニアモードの言葉の置きかえ(「いつものスワイプ」→「いつもの探し方」など)
+  const w = useSeniorWords();
   const { maxPriceTier: settingsPriceTier, deckKinds } = account.settings;
   // Grill me の会話はタブを切り替えても残す。
   const [grillChat, setGrillChat] = useState<GrillChat>(EMPTY_GRILL_CHAT);
@@ -450,7 +454,7 @@ export function MeshiApp() {
         body={quickError ?? "通信が不安定かもしれません。少し待ってから、もう一度押してください。"}
         actionLabel={quickLoading ? "探しています…" : "もう一度探す"}
         onAction={() => void startQuickPick(pickId, true)}
-        secondaryLabel="いつものスワイプに戻る"
+        secondaryLabel={w("いつものスワイプに戻る")}
         onSecondary={leaveGrill}
       />
     );
@@ -477,25 +481,25 @@ export function MeshiApp() {
             : grillNextReach
               ? `${reachLabel(grill.reach)}で行ける範囲にはありませんでした。範囲を広げて探してみてください。`
               : quickPick
-                ? `${closedHoursReason(deckBuiltAt) ?? ""}${reachLabel(grill.reach)}以内で探しました。時間をおくか、いつものスワイプで探してみてください。`
-                : "いちばん広い範囲まで探しました。気分を変えるか、いつものスワイプで探してみてください。"
+                ? w(`${closedHoursReason(deckBuiltAt) ?? ""}${reachLabel(grill.reach)}以内で探しました。時間をおくか、いつものスワイプで探してみてください。`)
+                : w("いちばん広い範囲まで探しました。気分を変えるか、いつものスワイプで探してみてください。")
         }
         actionLabel={
           grillNextReach
             ? widenGrillLabel
             : quickPick
-              ? "いつものスワイプに戻る"
-              : "Grill me で探し直す"
+              ? w("いつものスワイプに戻る")
+              : w("Grill me で探し直す")
         }
         onAction={grillNextReach ? widenGrill : quickPick ? leaveGrill : () => setTab("grill")}
         secondaryLabel={
           grillNextReach
             ? quickPick
-              ? "いつものスワイプに戻る"
-              : "Grill me で探し直す"
+              ? w("いつものスワイプに戻る")
+              : w("Grill me で探し直す")
             : quickPick
               ? undefined
-              : "いつものスワイプに戻る"
+              : w("いつものスワイプに戻る")
         }
         onSecondary={
           grillNextReach
@@ -592,7 +596,12 @@ export function MeshiApp() {
           onOpenConditions={() => setConditionsOpen(true)}
         />
         <QuickPickBar
-          ids={account.settings.quickPicks}
+          // シニアモードは、モーニング・ランチ・カフェ・地元だけにする(選ぶボタンを減らす)
+          ids={
+            account.settings.displayMode === "senior"
+              ? account.settings.quickPicks.filter((id) => SENIOR_QUICK_PICKS.includes(id))
+              : account.settings.quickPicks
+          }
           activeId={grill?.quickPick ?? null}
           loadingId={quickLoading}
           onPick={startQuickPick}
@@ -613,12 +622,13 @@ export function MeshiApp() {
           <div className="mx-5 mt-1 flex shrink-0 items-center gap-2 rounded-full bg-text-primary py-1 pl-4 pr-1 text-xs font-bold text-white">
             <span aria-hidden>💬</span>
             <span className="min-w-0 flex-1 truncate">
-              Grill me: {grill.conditions.moods.join("・") || "おまかせ"}
+              {w("Grill me: ")}
+              {grill.conditions.moods.join("・") || "おまかせ"}
             </span>
             <button
               type="button"
               onClick={leaveGrill}
-              aria-label="Grill me をやめて、いつものスワイプに戻る"
+              aria-label={w("Grill me をやめて、いつものスワイプに戻る")}
               className="flex h-8 items-center rounded-full bg-white/15 px-3"
             >
               ✕ やめる
@@ -630,7 +640,7 @@ export function MeshiApp() {
           <div className="flex flex-1 flex-col items-center justify-center gap-2 px-8 text-center">
             <h2 className="text-lg font-bold text-text-primary">もう一度見ますか？</h2>
             <p className="text-sm text-text-secondary">
-              さっきパスした{lap2List.length}件を、もう一度だけ出します。
+              {w(`さっきパスした${lap2List.length}件を、もう一度だけ出します。`)}
             </p>
             <div className="mt-4 flex w-full max-w-[260px] flex-col gap-3">
               <button
@@ -667,8 +677,8 @@ export function MeshiApp() {
                       ? `${reachLabel(grillNextReach)}まで広げて、ほかのお店も見てみよう`
                       : `${reachLabel(grillNextReach)}まで広げるか、別の気分で探してみよう`
                     : quickPick
-                      ? "いつものスワイプでほかのお店も見てみよう"
-                      : "別の気分で探すか、いつものスワイプでほかのお店も見てみよう"
+                      ? w("いつものスワイプでほかのお店も見てみよう")
+                      : w("別の気分で探すか、いつものスワイプでほかのお店も見てみよう")
                 : nextReachMinutes
                   ? `${reachLabel({ ...reach, minutes: nextReachMinutes })}まで広げて、ほかのお店も見てみよう`
                   : "いちばん広い範囲まで探しました。移動手段や予算を変えると、ほかのお店も見つかるかもしれません"}
@@ -690,7 +700,7 @@ export function MeshiApp() {
                   onClick={grill ? () => setTab("grill") : seeMore}
                   className="h-12 rounded-full bg-accent text-sm font-bold text-text-primary"
                 >
-                  {grill ? "Grill me で別の気分を探す" : seeMoreLabel}
+                  {grill ? w("Grill me で別の気分を探す") : seeMoreLabel}
                 </button>
               )}
               {grill && (
@@ -699,7 +709,7 @@ export function MeshiApp() {
                   onClick={leaveGrill}
                   className="h-12 rounded-full border border-card-border text-sm font-bold text-text-primary"
                 >
-                  いつものスワイプに戻る
+                  {w("いつものスワイプに戻る")}
                 </button>
               )}
               <button

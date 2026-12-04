@@ -23,6 +23,7 @@ import {
 } from "@/components/grill-me/ReplyModeButtons";
 import { ChoiceReplies } from "@/components/grill-me/ChoiceReplies";
 import { FreeReply } from "@/components/grill-me/FreeReply";
+import { useSeniorWords } from "@/hooks/useDisplayMode";
 
 /** 会話の最初の AI の発言(アプリの決まり文句で、AI には送らない)と、最初の選択肢。 */
 const OPENING: GrillMessage = {
@@ -251,6 +252,7 @@ function ConditionsCard({
   onSwipe: () => void;
   onRestart: () => void;
 }) {
+  const w = useSeniorWords();
   return (
     <section
       aria-label="AIが決めた条件"
@@ -285,7 +287,7 @@ function ConditionsCard({
         disabled={searching}
         className="mt-1 min-h-[3.25rem] rounded-full bg-ink text-base font-bold text-paper disabled:cursor-wait"
       >
-        {searching ? "お店を探しています…" : "これでスワイプ"}
+        {searching ? "お店を探しています…" : w("これでスワイプ")}
       </button>
       <button
         type="button"

@@ -4,6 +4,8 @@ import type { Store } from "@/types/store";
 import { useAccount } from "@/hooks/useAccount";
 import { useTravelMinutes } from "@/hooks/useTravelTime";
 import { travelLabel, travelText } from "@/lib/meshi/derived";
+import { useSeniorMode } from "@/hooks/useDisplayMode";
+import { plainTravel } from "@/lib/meshi/display";
 
 /**
  * "徒歩約12分" / "車約1時間5分" for a store, in the travel mode from settings.
@@ -13,11 +15,11 @@ import { travelLabel, travelText } from "@/lib/meshi/derived";
 export function TravelTime({ store }: { store: Pick<Store, "placeId" | "walkMinutes"> }) {
   const { travelMode } = useAccount().settings;
   const routed = useTravelMinutes(store.placeId, travelMode);
-  return (
-    <>
-      {typeof routed === "number"
-        ? travelLabel(routed, travelMode)
-        : travelText(store.walkMinutes, travelMode)}
-    </>
-  );
+  const senior = useSeniorMode();
+  const label =
+    typeof routed === "number"
+      ? travelLabel(routed, travelMode)
+      : travelText(store.walkMinutes, travelMode);
+  // シニアモードは「歩いて約5分」のように文章で読める書き方にする
+  return <>{senior ? plainTravel(label) : label}</>;
 }

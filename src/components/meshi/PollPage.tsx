@@ -20,6 +20,7 @@ import {
 import { RunoffLink, TieChooser, WinnerReveal } from "./PollFinal";
 import { FRAME_CLASS } from "./frame";
 import { SwipeTab } from "./SwipeTab";
+import { useSeniorMode } from "@/hooks/useDisplayMode";
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 /** 結果の画面を開いている間、この間隔で票を読み直す(Supabase だけなので Google の料金はかからない)。 */
@@ -55,6 +56,7 @@ async function fetchPollStores(id: string): Promise<Store[]> {
  * (終わった投票は誰でも)。締め切りまでは何度でもやり直せる。
  */
 export function PollPage({ id }: { id: string }) {
+  const senior = useSeniorMode();
   const account = useAccount();
   const [load, setLoad] = useState<Load>(() =>
     UUID_PATTERN.test(id) ? { kind: "loading" } : { kind: "missing" },
@@ -268,7 +270,9 @@ export function PollPage({ id }: { id: string }) {
       {load.kind === "ok" && step === "name" && (
         <Center>
           <p className="text-sm text-text-secondary">
-            候補{stores.length}軒をスワイプして、行きたいお店を選んでください。
+            {senior
+              ? `候補${stores.length}軒を見て、行きたいお店を選んでください。`
+              : `候補${stores.length}軒をスワイプして、行きたいお店を選んでください。`}
           </p>
           <label className="flex w-full max-w-[300px] flex-col gap-1.5 text-left">
             <span className="text-xs font-bold text-text-secondary">あなたの名前</span>
@@ -296,10 +300,14 @@ export function PollPage({ id }: { id: string }) {
       {load.kind === "ok" && step === "swipe" && (
         <>
           <p className="shrink-0 px-5 text-xs text-text-secondary">
-            {name}さん、行きたい店は右、パスは左へスワイプ
+            {senior
+              ? `${name}さん、行きたい店は「食べたい」、行かない店は「見送る」を押してください`
+              : `${name}さん、行きたい店は右、パスは左へスワイプ`}
             {sendError && (
               <span role="alert" className="mt-1 block font-bold text-[#BF3A25]">
-                送れませんでした。もう一度スワイプしてください。
+                {senior
+                  ? "送れませんでした。もう一度押してください。"
+                  : "送れませんでした。もう一度スワイプしてください。"}
               </span>
             )}
           </p>

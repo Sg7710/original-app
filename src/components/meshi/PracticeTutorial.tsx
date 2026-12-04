@@ -5,6 +5,7 @@ import { PRACTICE_LIKE, PRACTICE_PASS, PRACTICE_PHOTOS } from "@/lib/meshi/pract
 import { SwipeTab } from "./SwipeTab";
 import { OPEN_STATUS_LOOK, StoreDetailRow } from "./StoreDetailRow";
 import { DoubleThumbsIcon } from "./DoubleThumbsIcon";
+import { useSeniorMode } from "@/hooks/useDisplayMode";
 
 /**
  * 使い方の練習(チュートリアル)。本物のお店は使わず、練習用のカードと練習用の
@@ -25,7 +26,17 @@ const GUIDE: Record<number, string> = {
   5: "リストから1軒に決めるなら「ルーレット」、友達と決めるなら「みんなでスワイプ」",
 };
 
+/** シニアモード: 指で払う操作は使わず、下のボタンで選ぶ説明にする */
+const SENIOR_GUIDE: Record<number, string> = {
+  1: "行きたいお店は、下の「食べたい」ボタンを押します👍",
+  2: "気分じゃなければ、「見送る」ボタンを押します",
+  3: "写真の右側をタップすると、次の写真が見られます",
+  4: "「食べたい」を押した店は「食べたい」に集まります。見比べて、行くと決めたら「＋ リスト」",
+  5: "リストから1軒に決めるなら「ルーレット」、友達と決めるなら「みんなで決める」",
+};
+
 export function PracticeTutorial({ onDone }: { onDone: () => void }) {
+  const senior = useSeniorMode();
   const [step, setStep] = useState(1);
   /** 違う向きにスワイプしたとき、カードを戻すために作り直す回数 */
   const [attempt, setAttempt] = useState(0);
@@ -47,11 +58,17 @@ export function PracticeTutorial({ onDone }: { onDone: () => void }) {
       setStep(3);
     } else {
       setHint(
-        step === 1
-          ? "おしい！今度は右にスワイプしてみよう"
-          : step === 2
-            ? "おしい！今度は左にスワイプしてみよう"
-            : "スワイプではなく、写真の右側をタップしてみよう",
+        senior
+          ? step === 1
+            ? "おしい！今度は「食べたい」を押してみよう"
+            : step === 2
+              ? "おしい！今度は「見送る」を押してみよう"
+              : "写真の右側をタップしてみよう"
+          : step === 1
+            ? "おしい！今度は右にスワイプしてみよう"
+            : step === 2
+              ? "おしい！今度は左にスワイプしてみよう"
+              : "スワイプではなく、写真の右側をタップしてみよう",
       );
       setAttempt((a) => a + 1);
     }
@@ -64,7 +81,10 @@ export function PracticeTutorial({ onDone }: { onDone: () => void }) {
     window.setTimeout(() => setStep(4), 1200);
   }
 
-  const guide = step === 3 && flipped ? "いいね！写真は最大5枚までめくれます" : GUIDE[step];
+  const guide =
+    step === 3 && flipped
+      ? "いいね！写真は最大5枚までめくれます"
+      : (senior ? SENIOR_GUIDE : GUIDE)[step];
 
   return (
     <div
@@ -137,6 +157,7 @@ function PracticeList({
   onAddToList: () => void;
   onDone: () => void;
 }) {
+  const senior = useSeniorMode();
   const inList = step === 5;
   const look = OPEN_STATUS_LOOK.open;
   const fakeRoute = (
@@ -209,7 +230,7 @@ function PracticeList({
             </span>
             <span className="flex min-h-[3.25rem] flex-1 items-center justify-center gap-2 rounded-[26px] bg-accent text-sm font-black text-text-primary ring-4 ring-accent/50">
               <DoubleThumbsIcon gapColor="var(--accent)" />
-              みんなでスワイプ
+              {senior ? "みんなで決める" : "みんなでスワイプ"}
             </span>
           </div>
           <button

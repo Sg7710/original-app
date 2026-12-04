@@ -11,6 +11,7 @@ import { Roulette } from "./Roulette";
 import { PollCreator } from "./PollCreator";
 import { OpenPollsBanner } from "./OpenPollsBanner";
 import { DoubleThumbsIcon } from "./DoubleThumbsIcon";
+import { useSeniorWords } from "@/hooks/useDisplayMode";
 
 interface FavListMineViewProps {
   favorites: FavoriteEntry[];
@@ -50,6 +51,7 @@ export function FavListMineView({
   onOpenDay,
   onRemove,
 }: FavListMineViewProps) {
+  const w = useSeniorWords();
   const [rouletteOpen, setRouletteOpen] = useState(false);
   const [pollOpen, setPollOpen] = useState(false);
   /** 投票を作ったら「投票中」の帯を読み直す */
@@ -172,7 +174,7 @@ export function FavListMineView({
           className="flex min-h-[3.25rem] flex-1 items-center justify-center gap-2 rounded-[26px] bg-accent text-sm font-black text-text-primary shadow-card"
         >
           <DoubleThumbsIcon gapColor="var(--accent)" />
-          みんなでスワイプ
+          {w("みんなでスワイプ")}
         </button>
       </div>
       {pollOpen && (

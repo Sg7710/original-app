@@ -1,6 +1,7 @@
 "use client";
 
 import { Fragment } from "react";
+import { useSeniorMode } from "@/hooks/useDisplayMode";
 
 export type Tab = "swipe" | "fav" | "grill" | "profile";
 
@@ -68,7 +69,11 @@ const TABS: { key: Tab; label: string }[] = [
   { key: "profile", label: "プロフィール" },
 ];
 
+/** シニアモードでの呼び方(英語・カタカナを減らす) */
+const SENIOR_LABELS: Partial<Record<Tab, string>> = { swipe: "さがす", grill: "AIに相談" };
+
 export function BottomTabBar({ tab, favCount, onChange }: BottomTabBarProps) {
+  const senior = useSeniorMode();
   return (
     <div className="flex shrink-0 gap-1.5 border-t border-card-border bg-white px-3 pb-3 pt-2.5 sm:pb-[30px]">
       {TABS.map((t) => {
@@ -87,7 +92,7 @@ export function BottomTabBar({ tab, favCount, onChange }: BottomTabBarProps) {
             {/* 言葉の途中では折り返さない(「プロフィ／ール」にしない)。文字を大きくする設定でも、
                 4つ並べて入るように13pxまで(アイコンとボタンは大きくなる) */}
             <span className="text-[min(0.75rem,13px)] leading-tight [word-break:keep-all]">
-              {t.label.split("|").map((part, i) => (
+              {((senior && SENIOR_LABELS[t.key]) || t.label).split("|").map((part, i) => (
                 <Fragment key={part}>
                   {i > 0 && <wbr />}
                   {part}

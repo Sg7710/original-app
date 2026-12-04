@@ -16,6 +16,7 @@ import { TEXT_SIZE_STORAGE_KEY } from "@/lib/meshi/display";
 export function DisplayPrefs() {
   const { loaded, settings } = useAccount();
   const textSize = settings.textSize;
+  const displayMode = settings.displayMode;
 
   useEffect(() => {
     if (!loaded) return;
@@ -29,8 +30,22 @@ export function DisplayPrefs() {
     }
   }, [loaded, textSize]);
 
+  // シニアモードでは、薄い文字を濃くする(globals.css の html[data-display-mode="senior"])
+  useEffect(() => {
+    if (!loaded) return;
+    const root = document.documentElement;
+    if (displayMode === "senior") root.dataset.displayMode = displayMode;
+    else delete root.dataset.displayMode;
+  }, [loaded, displayMode]);
+
   // 画面から離れたら(ログアウトしてログイン画面へ、など)標準に戻す
-  useEffect(() => () => void delete document.documentElement.dataset.textSize, []);
+  useEffect(
+    () => () => {
+      delete document.documentElement.dataset.textSize;
+      delete document.documentElement.dataset.displayMode;
+    },
+    [],
+  );
 
   return null;
 }

@@ -3,6 +3,8 @@
 import { useMemo, useRef, useState } from "react";
 import type { Store } from "@/types/store";
 import { StoreCard, type StoreCardHandle } from "./StoreCard";
+import { useSeniorMode } from "@/hooks/useDisplayMode";
+import { useSeniorWords } from "@/hooks/useDisplayMode";
 
 interface SwipeTabProps {
   stores: Store[];
@@ -27,6 +29,9 @@ export function SwipeTab({
   showTravelTime = true,
   onPhotoFlip,
 }: SwipeTabProps) {
+  const w = useSeniorWords();
+  // シニアモードでは「パス」を「見送る」と呼ぶ
+  const senior = useSeniorMode();
   const topRef = useRef<StoreCardHandle>(null);
   const [announcement, setAnnouncement] = useState("");
   const stack = useMemo(() => stores.slice(idx, idx + 3), [stores, idx]);
@@ -44,7 +49,7 @@ export function SwipeTab({
     setAnnouncement(
       direction === "like"
         ? `${topStore.name}を食べたいに追加しました`
-        : `${topStore.name}をパスしました`,
+        : w(`${topStore.name}をパスしました`),
     );
   }
 
@@ -85,11 +90,11 @@ export function SwipeTab({
       <div className="flex items-center justify-center gap-4 py-5">
         <button
           type="button"
-          aria-label="パスする"
+          aria-label={senior ? "見送る" : "パスする"}
           onClick={() => topRef.current?.commit("pass")}
           className="flex min-h-[min(3.875rem,64px)] flex-1 items-center justify-center gap-2 rounded-full border border-card-border bg-white text-base font-bold text-text-secondary shadow-card"
         >
-          ❌ パス
+          {senior ? "❌ 見送る" : "❌ パス"}
         </button>
         <button
           type="button"

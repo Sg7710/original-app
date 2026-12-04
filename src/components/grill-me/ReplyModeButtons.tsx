@@ -39,7 +39,7 @@ export function ReplyModeButtons({ onSelect }: { onSelect: (mode: ReplyMode) => 
       <button
         type="button"
         onClick={() => onSelect("choice")}
-        className="flex min-h-[76px] items-center gap-3.5 rounded-2xl bg-ink px-5 py-3 text-left text-paper"
+        className="flex min-h-[76px] items-center gap-2.5 rounded-2xl bg-ink px-4 py-3 text-left text-paper"
       >
         <TapIcon className="shrink-0" />
         <span className="flex min-w-0 flex-1 flex-col">
@@ -53,7 +53,7 @@ export function ReplyModeButtons({ onSelect }: { onSelect: (mode: ReplyMode) => 
       <button
         type="button"
         onClick={() => onSelect("free")}
-        className="flex min-h-[76px] items-center gap-3.5 rounded-2xl border border-ink bg-transparent px-5 py-3 text-left text-ink"
+        className="flex min-h-[76px] items-center gap-2.5 rounded-2xl border border-ink bg-transparent px-4 py-3 text-left text-ink"
       >
         <PenIcon className="shrink-0" />
         <span className="flex min-w-0 flex-1 flex-col">

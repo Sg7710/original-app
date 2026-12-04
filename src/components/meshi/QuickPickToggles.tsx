@@ -2,20 +2,29 @@
 
 import { saveQuickPicks, useAccount } from "@/hooks/useAccount";
 import { QUICK_PICK_IDS, QUICK_PICKS, usableLabel } from "@/lib/meshi/quick-picks";
+import { SENIOR_QUICK_PICKS } from "@/lib/meshi/display";
+import { useSeniorWords } from "@/hooks/useDisplayMode";
 
 /**
  * スワイプ画面の上の「あるある」ボタン(モーニング・ランチ・デート・飲み・カフェなど)のオン／オフ。
  * プロフィール画面と、スワイプ画面の左上から開く「探す条件」の両方で使う。押したらすぐ保存する。
+ * シニアモードでは、スワイプ画面に出さないボタン(デート・飲み・チェーン店)は一覧にも出さない
+ * (オン・オフの状態はそのまま覚えておき、シニアモードをやめたら元どおりに出る)。
  */
 export function QuickPickToggles() {
+  const w = useSeniorWords();
   const account = useAccount();
+  const ids =
+    account.settings.displayMode === "senior"
+      ? QUICK_PICK_IDS.filter((id) => SENIOR_QUICK_PICKS.includes(id))
+      : QUICK_PICK_IDS;
   return (
     <>
       <p className="text-xs text-text-tertiary">
-        オンにしたボタンがスワイプ画面の上に出ます。押すと、その条件のお店だけを探します。
+        {w("オンにしたボタンがスワイプ画面の上に出ます。押すと、その条件のお店だけを探します。")}
       </p>
       <ul className="flex flex-col gap-2">
-        {QUICK_PICK_IDS.map((id) => {
+        {ids.map((id) => {
           const pick = QUICK_PICKS[id];
           const on = account.settings.quickPicks.includes(id);
           return (

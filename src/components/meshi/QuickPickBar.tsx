@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useSeniorMode } from "@/hooks/useDisplayMode";
 import {
   isQuickPickUsable,
   QUICK_PICKS,
@@ -45,11 +46,14 @@ export function QuickPickBar({
     return () => clearInterval(timer);
   }, []);
 
+  // お知らせ(「ランチは 10:30〜14:00 に使えます」)は3秒で消す。シニアモードは読む前に消えないように
+  // 消さない(ほかのボタンを押すと消える)
+  const senior = useSeniorMode();
   useEffect(() => {
-    if (!notice) return;
+    if (!notice || senior) return;
     const timer = setTimeout(() => setNotice(null), 3000);
     return () => clearTimeout(timer);
-  }, [notice]);
+  }, [notice, senior]);
 
   if (ids.length === 0) return null;
 

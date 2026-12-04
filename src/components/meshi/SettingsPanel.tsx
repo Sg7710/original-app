@@ -6,6 +6,7 @@ import { QuickPickToggles } from "./QuickPickToggles";
 import { DisplaySettings } from "./DisplaySettings";
 import { SearchConditionsFields } from "./SearchConditions";
 import { signOutToLogin } from "@/lib/supabase/sign-out";
+import { useSeniorWords } from "@/hooks/useDisplayMode";
 
 interface SettingsPanelProps {
   onShowTutorial: () => void;
@@ -26,6 +27,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 /** The プロフィール tab: profile + swipe conditions. */
 export function SettingsPanel({ onShowTutorial, onSearch }: SettingsPanelProps) {
+  const w = useSeniorWords();
   const account = useAccount();
   const [nameDraft, setNameDraft] = useState(account.displayName ?? account.name);
   const [nameStatus, setNameStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
@@ -49,6 +51,11 @@ export function SettingsPanel({ onShowTutorial, onSearch }: SettingsPanelProps) 
       </div>
 
       <div className="flex flex-1 flex-col gap-6 overflow-y-auto px-5 pb-8">
+        {/* 見やすさは、本当に必要な人(シニア・見えにくい方)がすぐ見つけられるように、いちばん上に置く */}
+        <Section title="見やすさ・使いやすさ">
+          <DisplaySettings />
+        </Section>
+
         <Section title="プロフィール">
           <form onSubmit={handleSaveName} className="flex flex-col gap-2">
             <label htmlFor="display-name" className="text-xs font-bold text-text-primary">
@@ -93,12 +100,8 @@ export function SettingsPanel({ onShowTutorial, onSearch }: SettingsPanelProps) 
           <SearchConditionsFields onApplied={onSearch} />
         </Section>
 
-        <Section title="スワイプ画面の上のボタン">
+        <Section title={w("スワイプ画面の上のボタン")}>
           <QuickPickToggles />
-        </Section>
-
-        <Section title="見やすさ・使いやすさ">
-          <DisplaySettings />
         </Section>
 
         <Section title="その他">

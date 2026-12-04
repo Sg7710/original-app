@@ -1,6 +1,7 @@
 import { useId } from "react";
 import { ArrowUpIcon } from "./icons";
 import { ReplyHeading } from "./ReplyModeButtons";
+import { useSeniorWords } from "@/hooks/useDisplayMode";
 
 /** 自分の言葉で答える(free): 入力欄と丸い送信ボタン。 */
 export function FreeReply({
@@ -24,6 +25,7 @@ export function FreeReply({
   /** 渡したときだけ「返し方を変える」を出す */
   onChangeMode?: () => void;
 }) {
+  const w = useSeniorWords();
   const id = useId();
   const canSend = value.trim().length > 0 && !disabled;
   return (
@@ -37,7 +39,7 @@ export function FreeReply({
         }}
       >
         <label htmlFor={id} className="sr-only">
-          Grill me への返事
+          {w("Grill me への返事")}
         </label>
         {/* 日本語入力の確定で送ってしまわないよう、Enter では送らない(送信ボタンで送る)。
             選んでいることを示す枠は、入力エリア全体(form)の外側に出す */}

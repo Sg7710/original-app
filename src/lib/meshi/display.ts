@@ -18,22 +18,49 @@ export interface DisplayModeOption {
   note: string;
   /** このモードを選んだときの文字・ボタンの大きさ */
   textSize: TextSize;
+  /**
+   * 大きさ以外の変更も含むモード(シニアなど)。大きさだけ変えても、モードは選ばれたままにする
+   * (外すと、言葉の置きかえなども全部オフになるため)
+   */
+  hasFeatures: boolean;
   /** まだ作っていないモードは押せない */
   available: boolean;
 }
 
 /** 設定画面に並べるモードのボタン(custom はボタンにしない) */
 export const DISPLAY_MODES: DisplayModeOption[] = [
-  { id: "standard", label: "ふつう", note: "いまの見た目", textSize: "standard", available: true },
-  { id: "senior", label: "シニア", note: "文字・ボタン 大", textSize: "large", available: true },
+  {
+    id: "standard",
+    label: "ふつう",
+    note: "いまの見た目",
+    textSize: "standard",
+    hasFeatures: false,
+    available: true,
+  },
+  {
+    id: "senior",
+    label: "シニア",
+    note: "かんたん表示・文字 大",
+    textSize: "large",
+    hasFeatures: true,
+    available: true,
+  },
   {
     id: "lowVision",
     label: "見えにくい方",
     note: "文字・ボタン 特大",
     textSize: "xlarge",
+    hasFeatures: false,
     available: true,
   },
-  { id: "kids", label: "こども", note: "あとで追加", textSize: "standard", available: false },
+  {
+    id: "kids",
+    label: "こども",
+    note: "あとで追加",
+    textSize: "standard",
+    hasFeatures: false,
+    available: false,
+  },
 ];
 
 export const TEXT_SIZES: { id: TextSize; label: string }[] = [
@@ -47,11 +74,72 @@ export const TEXT_SIZE_IDS = TEXT_SIZES.map((s) => s.id);
 
 /**
  * 大きさを自分で変えたときのモード。今のモードの大きさと同じなら今のモードのまま、
- * 違えば custom(どのモードとも合わない)にする。
+ * 違えば custom(どのモードとも合わない)にする。ただし大きさ以外の変更も含むモード(シニア)は
+ * 選ばれたままにする。
  */
 export function modeAfterTextSizeChange(mode: DisplayMode, textSize: TextSize): DisplayMode {
   const current = DISPLAY_MODES.find((m) => m.id === mode);
-  return current && current.textSize === textSize ? mode : "custom";
+  if (!current) return "custom";
+  return current.hasFeatures || current.textSize === textSize ? mode : "custom";
+}
+
+/** モードのボタンの説明。選ばれているシニアは、いまの大きさを出す(大きさだけ変えたとき用)。 */
+export function displayModeNote(option: DisplayModeOption, selected: TextSize | null): string {
+  if (!option.hasFeatures || selected === null) return option.note;
+  const size = TEXT_SIZES.find((s) => s.id === selected)?.label ?? "";
+  return `かんたん表示・文字 ${size}`;
+}
+
+/** シニアモードで、スワイプ画面の上に残すボタン(ほかは隠す)。 */
+export const SENIOR_QUICK_PICKS = ["morning", "lunch", "cafe", "local"];
+
+/**
+ * 値段を、記号を使わない書き方にする(シニアモード)。
+ * 「¥1,000〜2,000」→「1,000〜2,000円」、「¥1〜1,000」→「1,000円まで」、「¥10,000〜」→「10,000円から」
+ */
+export function plainPrice(price: string): string {
+  // 金額がなく「¥」「¥¥」だけ(Google の価格帯の目安)のときは、言葉で言う
+  const level = price.trim().match(/^[¥￥]+$/)?.[0].length;
+  if (level) return level === 1 ? "値段は安め" : level === 2 ? "値段はふつう" : "値段は高め";
+  const s = price.replace(/[¥￥]/g, "").trim();
+  const m = s.match(/^([\d,]+)?\s*[〜~]\s*([\d,]+)?$/);
+  if (!m) return s.endsWith("円") ? s : `${s}円`;
+  const [, low, high] = m;
+  if (high && (!low || low === "1")) return `${high}円まで`;
+  if (low && !high) return `${low}円から`;
+  return `${low}〜${high}円`;
+}
+
+/**
+ * シニアモードでの言葉の置きかえ(英語・カタカナ・操作の言葉を減らす)。長いものから順に置きかえる。
+ */
+const SENIOR_WORDS: [string, string][] = [
+  ["あなた専用のスワイプ", "あなたに合うお店の一覧"],
+  ["スワイプで右にした店", "「食べたい」を押した店"],
+  ["いつものスワイプ", "いつもの探し方"],
+  ["みんなでスワイプ", "みんなで決める"],
+  ["これでスワイプ", "これで探す"],
+  ["スワイプ画面", "さがす画面"],
+  ["Grill me への返事", "AIへの返事"],
+  ["Grill me をやめて", "AIへの相談をやめて"],
+  ["Grill me で", "AIに相談して"],
+  ["Grill me: ", "AIに相談: "],
+  ["Grill me", "AIに相談"],
+  ["パスしました", "見送りました"],
+  ["パスした", "見送った"],
+];
+
+/** シニアモードの言葉に置きかえる。 */
+export function seniorWords(text: string): string {
+  return SENIOR_WORDS.reduce((t, [from, to]) => t.split(from).join(to), text);
+}
+
+/** 移動時間を、文章で読める書き方にする(シニアモード)。「徒歩約5分」→「歩いて約5分」 */
+export function plainTravel(label: string): string {
+  return label
+    .replace(/^徒歩/, "歩いて")
+    .replace(/^自転車/, "自転車で")
+    .replace(/^車/, "車で");
 }
 
 /**

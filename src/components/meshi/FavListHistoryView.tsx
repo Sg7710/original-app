@@ -7,6 +7,7 @@ import { PhotoViewer } from "./PhotoViewer";
 import { DirectionsLink, OPEN_STATUS_LOOK, StoreDetailRow } from "./StoreDetailRow";
 import { NoMatchingStores, StoreFilterBar, useStoreFilters } from "./StoreFilters";
 import { DayHeader, dayLabel, TODAY } from "./DayHeader";
+import { useSeniorWords } from "@/hooks/useDisplayMode";
 
 /** 店ごとにまとめた履歴の1行: 一番新しいいいねと、いいねした回数。 */
 export interface HistoryEntry extends LikeEntry {
@@ -48,6 +49,7 @@ export function FavListHistoryView({
   onToggleMine,
   onBulkAdd,
 }: FavListHistoryViewProps) {
+  const w = useSeniorWords();
   const [selecting, setSelecting] = useState(false);
   const [picked, setPicked] = useState<Set<string>>(new Set());
   const [viewing, setViewing] = useState<Store | null>(null);
@@ -106,7 +108,7 @@ export function FavListHistoryView({
   if (total === 0) {
     return (
       <p className="flex-1 pt-10 text-center text-sm text-text-secondary">
-        {loading ? "読み込んでいます…" : "まだありません。スワイプで右にした店がここに並びます"}
+        {loading ? "読み込んでいます…" : w("まだありません。スワイプで右にした店がここに並びます")}
       </p>
     );
   }

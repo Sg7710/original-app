@@ -3,6 +3,8 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
 import type { Store } from "@/types/store";
 import { clockText, PRICE_TIER_COLORS, PRICE_UNKNOWN_COLOR } from "@/lib/meshi/derived";
+import { useSeniorMode } from "@/hooks/useDisplayMode";
+import { plainPrice } from "@/lib/meshi/display";
 import { TravelTime } from "./TravelTime";
 import { openStatus, type OpenStatus } from "@/lib/meshi/open-status";
 
@@ -114,6 +116,7 @@ export const StoreCard = forwardRef<StoreCardHandle, StoreCardProps>(function St
   { store, position, isRelapse = false, onCommit, onAdvance, showTravelTime = true, onPhotoFlip },
   ref,
 ) {
+  const senior = useSeniorMode();
   const [flying, setFlying] = useState<"like" | "pass" | null>(null);
   // ドラッグ中の位置は React の状態に入れず、カードの見た目を直接動かす(指に遅れず付いてくるように)。
   // grab = つかんだのがカードの上半分なら 1、下半分なら -1(回る向きが変わる)。
@@ -277,6 +280,8 @@ export const StoreCard = forwardRef<StoreCardHandle, StoreCardProps>(function St
 
   function handlePointerMove(e: React.PointerEvent<HTMLDivElement>) {
     if (!isTop || !startRef.current || flying) return;
+    // シニアモードは指で払っても動かさない(うっかり選ばないように。下のボタンで選ぶ)
+    if (senior) return;
     // 縦も横も指と同じだけ動かす(1対1)
     posRef.current = { dx: e.clientX - startRef.current.x, dy: e.clientY - startRef.current.y };
     const history = historyRef.current;
@@ -325,6 +330,12 @@ export const StoreCard = forwardRef<StoreCardHandle, StoreCardProps>(function St
       startRef.current = null;
       snapBack();
       if (e.type === "pointerup") handleTap(e.clientX, e.clientY);
+      return;
+    }
+    // シニアモードは指で払っても選ばない(タップで写真を切り替えるだけ)
+    if (senior) {
+      startRef.current = null;
+      snapBack();
       return;
     }
     const { dx } = posRef.current;
@@ -380,7 +391,7 @@ export const StoreCard = forwardRef<StoreCardHandle, StoreCardProps>(function St
         zIndex: 10 - position,
       }}
       tabIndex={isTop ? 0 : -1}
-      aria-label={`${store.name}。${badge ? `${badge.text}。` : ""}右矢印キーで食べたいに追加、左矢印キーでパス${photos.length > 1 ? `、上下の矢印キーで写真を切り替え(${shownPhoto + 1}/${photos.length}枚目)` : ""}`}
+      aria-label={`${store.name}。${badge ? `${badge.text}。` : ""}右矢印キーで食べたいに追加、左矢印キーで${senior ? "見送る" : "パス"}${photos.length > 1 ? `、上下の矢印キーで写真を切り替え(${shownPhoto + 1}/${photos.length}枚目)` : ""}`}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
@@ -517,7 +528,7 @@ export const StoreCard = forwardRef<StoreCardHandle, StoreCardProps>(function St
                 className="pointer-events-none absolute left-6 top-6 rounded-lg border-4 border-text-secondary px-3 py-1 text-lg font-black text-text-secondary opacity-0"
                 style={{ transform: "rotate(12deg)" }}
               >
-                ❌ パス
+                {senior ? "❌ 見送る" : "❌ パス"}
               </div>
             </>
           )}
@@ -528,10 +539,26 @@ export const StoreCard = forwardRef<StoreCardHandle, StoreCardProps>(function St
           <h2 className="line-clamp-2 text-[min(1.625rem,28px)] font-black leading-tight text-text-primary">
             {store.name}
           </h2>
-          <p className="truncate font-mono text-sm text-text-secondary">
-            {showTravelTime ? <TravelTime store={store} /> : OPEN_STATUS_TEXT[status]}
-            {store.price ? ` / ${store.price}` : ""}
-          </p>
+          {senior ? (
+            // シニアモード: 記号を使わず、文章で読める書き方にする(「歩いて約5分・1,000〜2,000円」)
+            // 「1,000〜2,000」と「円」が別の行に分かれないように、区切りごとに折り返さないかたまりにする
+            <p className="text-sm text-text-secondary">
+              <span className="whitespace-nowrap">
+                {showTravelTime ? <TravelTime store={store} /> : OPEN_STATUS_TEXT[status]}
+              </span>
+              {store.price && (
+                <span className="whitespace-nowrap">・{plainPrice(store.price)}</span>
+              )}
+              {store.closesAt && (
+                <span className="whitespace-nowrap">・{clockText(store.closesAt)}まで営業</span>
+              )}
+            </p>
+          ) : (
+            <p className="truncate font-mono text-sm text-text-secondary">
+              {showTravelTime ? <TravelTime store={store} /> : OPEN_STATUS_TEXT[status]}
+              {store.price ? ` / ${store.price}` : ""}
+            </p>
+          )}
           {store.tags && store.tags.length > 0 && (
             <ul className="mt-1 flex flex-wrap gap-1.5" aria-label="お店の特徴">
               {store.tags.map((tag) => (

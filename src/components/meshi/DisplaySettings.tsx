@@ -4,6 +4,7 @@ import { useState } from "react";
 import { saveDisplaySettings, useAccount } from "@/hooks/useAccount";
 import {
   DISPLAY_MODES,
+  displayModeNote,
   modeAfterTextSizeChange,
   TEXT_SIZES,
   type DisplayMode,
@@ -64,7 +65,7 @@ export function DisplaySettings() {
               >
                 <span className="text-sm font-bold">{mode.label}</span>
                 <span className={`text-xs ${selected ? "text-[#d9d2c9]" : "text-text-secondary"}`}>
-                  {mode.note}
+                  {displayModeNote(mode, selected ? settings.textSize : null)}
                 </span>
               </button>
             );
