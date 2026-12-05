@@ -11,6 +11,7 @@ import {
   type TextSize,
 } from "@/lib/meshi/display";
 import { Furi } from "@/components/Furi";
+import { PhotoCorrectionSettings } from "./PhotoCorrectionSettings";
 
 /**
  * 設定画面の「見やすさ・使いやすさ」。モード(ふつう・シニア・見えにくい方・こども)を選ぶと
@@ -113,6 +114,8 @@ export function DisplaySettings() {
             <span className="font-bold text-text-primary">見本：</span>徒歩10分・営業中・〜¥1,000
           </p>
         </div>
+        {/* 見えにくい方モードのときだけ: 料理写真の色補正 */}
+        {settings.displayMode === "lowVision" && <PhotoCorrectionSettings />}
         {error && (
           <p role="alert" className="text-xs font-bold text-[#BF3A25]">
             保存できませんでした。もう一度お試しください。

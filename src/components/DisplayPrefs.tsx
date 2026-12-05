@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { useAccount } from "@/hooks/useAccount";
 import { TEXT_SIZE_STORAGE_KEY } from "@/lib/meshi/display";
+import { PhotoColorFilterDefs } from "@/components/PhotoColorFilter";
 
 /**
  * 見やすさの設定(文字・ボタンの大きさ)を、アプリ全体に当てる。
@@ -48,5 +49,6 @@ export function DisplayPrefs() {
     [],
   );
 
-  return null;
+  // 見えにくい方モードの写真の色補正のフィルター(オンのときだけ置く)
+  return <PhotoColorFilterDefs />;
 }

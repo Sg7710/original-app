@@ -5,6 +5,7 @@ import type { Store } from "@/types/store";
 import { MAX_PHOTOS } from "./StoreCard";
 import { Furi, NoFuri } from "@/components/Furi";
 import { useLowVisionMode } from "@/hooks/useDisplayMode";
+import { usePhotoFilter } from "@/components/PhotoColorFilter";
 
 interface PhotoViewerProps {
   store: Pick<Store, "name" | "photos" | "photoUrl" | "photoAttribution">;
@@ -17,6 +18,8 @@ interface PhotoViewerProps {
  */
 export function PhotoViewer({ store, onClose }: PhotoViewerProps) {
   const lowVision = useLowVisionMode();
+  // 見えにくい方モードの写真の色補正(写真だけにかけ、出典の文字にはかけない)
+  const photoFilter = usePhotoFilter();
   const photos = store.photos.length
     ? store.photos.slice(0, MAX_PHOTOS)
     : [{ url: store.photoUrl, attribution: store.photoAttribution }];
@@ -86,6 +89,7 @@ export function PhotoViewer({ store, onClose }: PhotoViewerProps) {
               src={photos[shown].url}
               alt={store.name}
               className="absolute inset-0 h-full w-full object-contain"
+              style={{ filter: photoFilter }}
               draggable={false}
             />
             {loading && (

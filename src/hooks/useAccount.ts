@@ -12,6 +12,12 @@ import {
   type DisplayMode,
   type TextSize,
 } from "@/lib/meshi/display";
+import {
+  CVD_STRENGTHS,
+  CVD_TYPES,
+  type CvdStrength,
+  type CvdType,
+} from "@/lib/meshi/cvd-filter";
 
 export type MaxPriceTier = 1 | 2 | 3 | null;
 /** お店まで何で行くか。探す範囲(travelMinutes と合わせて)と、カードの「◯分」に使う。 */
@@ -31,7 +37,21 @@ export interface SearchSettings {
   displayMode: DisplayMode;
   /** 文字・ボタンの大きさ(アプリ全体) */
   textSize: TextSize;
+  /** 見えにくい方モードの写真の色補正(@/lib/meshi/cvd-filter)。本人がオンにしたときだけかける */
+  photoCorrection: PhotoCorrection;
 }
+
+export interface PhotoCorrection {
+  on: boolean;
+  type: CvdType;
+  strength: CvdStrength;
+}
+
+export const DEFAULT_PHOTO_CORRECTION: PhotoCorrection = {
+  on: false,
+  type: "unknown",
+  strength: "medium",
+};
 
 export interface Account {
   /** False until the saved settings have been read — don't search before then. */
@@ -56,6 +76,7 @@ export const DEFAULT_SETTINGS: SearchSettings = {
   quickPicks: DEFAULT_QUICK_PICKS,
   displayMode: "standard",
   textSize: "standard",
+  photoCorrection: DEFAULT_PHOTO_CORRECTION,
 };
 const TRAVEL_MODES: TravelMode[] = ["walk", "bike", "car"];
 const LOCAL_KEY = "meshi:account";
@@ -106,6 +127,18 @@ function parseSettings(raw: unknown): SearchSettings {
     textSize: TEXT_SIZE_IDS.includes(s.textSize as TextSize)
       ? (s.textSize as TextSize)
       : "standard",
+    photoCorrection: parsePhotoCorrection(s.photoCorrection),
+  };
+}
+
+function parsePhotoCorrection(raw: unknown): PhotoCorrection {
+  const p = (raw ?? {}) as Partial<Record<keyof PhotoCorrection, unknown>>;
+  return {
+    on: p.on === true,
+    type: CVD_TYPES.some((t) => t.id === p.type) ? (p.type as CvdType) : DEFAULT_PHOTO_CORRECTION.type,
+    strength: CVD_STRENGTHS.some((t) => t.id === p.strength)
+      ? (p.strength as CvdStrength)
+      : DEFAULT_PHOTO_CORRECTION.strength,
   };
 }
 
@@ -206,6 +239,11 @@ export async function saveDisplaySettings(display: {
   textSize: TextSize;
 }) {
   await saveSettings({ ...cache.settings, ...display });
+}
+
+/** 写真の色補正の設定を保存する(すぐ画面に反映)。 */
+export async function savePhotoCorrection(photoCorrection: PhotoCorrection) {
+  await saveSettings({ ...cache.settings, photoCorrection });
 }
 
 export async function saveDisplayName(displayName: string) {

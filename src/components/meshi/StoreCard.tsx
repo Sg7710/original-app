@@ -16,6 +16,7 @@ import { MAX_GOOD_TAGS } from "@/lib/meshi/store-tags";
 import { TravelTime } from "./TravelTime";
 import { openStatus, type OpenStatus } from "@/lib/meshi/open-status";
 import { Furi, NoFuri } from "@/components/Furi";
+import { usePhotoFilter } from "@/components/PhotoColorFilter";
 
 const OPEN_STATUS_TEXT: Record<OpenStatus, string> = {
   open: "営業中",
@@ -137,6 +138,8 @@ export const StoreCard = forwardRef<StoreCardHandle, StoreCardProps>(function St
   ref,
 ) {
   const senior = useSeniorMode();
+  // 見えにくい方モードの写真の色補正(料理写真の <img> だけにかける。出典・スタンプにはかけない)
+  const photoFilter = usePhotoFilter();
   const [flying, setFlying] = useState<"like" | "pass" | null>(null);
   // ドラッグ中の位置は React の状態に入れず、カードの見た目を直接動かす(指に遅れず付いてくるように)。
   // grab = つかんだのがカードの上半分なら 1、下半分なら -1(回る向きが変わる)。
@@ -471,6 +474,7 @@ export const StoreCard = forwardRef<StoreCardHandle, StoreCardProps>(function St
             style={
               photoBox
                 ? {
+                    filter: photoFilter,
                     left: photoBox.left,
                     top: photoBox.top,
                     width: photoBox.width,
@@ -480,7 +484,7 @@ export const StoreCard = forwardRef<StoreCardHandle, StoreCardProps>(function St
                     maskComposite: "intersect",
                     WebkitMaskComposite: "source-in",
                   }
-                : undefined
+                : { filter: photoFilter }
             }
             onLoad={(e) => {
               const img = e.currentTarget;
