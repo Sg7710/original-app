@@ -52,6 +52,13 @@ export function QuickPickToggles() {
                       {pick.kind === "meal" ? `${usableLabel(pick)} に使えます` : pick.description}
                     </span>
                   </span>
+                  {/* 色とつまみの位置だけでなく、文字でもオン/オフが分かるようにする */}
+                  <span
+                    aria-hidden
+                    className={`w-6 shrink-0 text-right text-xs font-bold ${on ? "text-text-primary" : "text-text-secondary"}`}
+                  >
+                    {on ? "オン" : "オフ"}
+                  </span>
                   {/* オン = 黒地に白い丸、オフ = 白地に灰色の縁と灰色の丸。
                     灰色(#8f8878)は白とのコントラスト比 3.5:1(WCAG 2.2 AA の文字以外の基準 3:1 以上) */}
                   <span

@@ -101,11 +101,13 @@ export function QuickPickBar({
                     ? "bg-text-primary text-white"
                     : usable
                       ? "border border-card-border bg-white text-text-primary"
-                      : "border border-card-border bg-white text-text-primary opacity-40"
+                      : // 時間外: うすくする(文字が読みにくくなる)のではなく、点線の枠と「時間外」の文字で見分ける
+                        "border border-dashed border-[#8f8878] bg-white text-text-secondary"
                 } disabled:cursor-wait`}
               >
                 <span aria-hidden>{pick.emoji}</span>
                 {loading ? "探しています…" : pick.label}
+                {!usable && !active && <span className="font-normal">（時間外）</span>}
                 {active && (
                   <span aria-label="やめる" className="ml-0.5">
                     ✕

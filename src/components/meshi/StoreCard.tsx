@@ -628,8 +628,9 @@ function TagRow({ good, caution }: { good: string[]; caution: string | null }) {
           </li>
         ))}
         {caution && (
-          // 注意タグは、良い特徴とは色とアイコンを変える
-          <li className="flex items-center gap-1 rounded-full border border-[#E0A43B] bg-[#FFF4DE] px-2.5 py-0.5 text-xs font-bold text-[#7A4A00]">
+          // 注意タグは、良い特徴とは色・アイコン(⚠)・枠線で見分ける(枠はカラーユニバーサルデザイン
+          // 推奨配色セット ver.4 のオレンジ)
+          <li className="flex items-center gap-1 rounded-full border-2 border-[#F6AA00] bg-[#FFF4DE] px-2.5 py-0.5 text-xs font-bold text-[#7A4A00]">
             <span aria-hidden="true">⚠</span>
             <span>
               <span className="sr-only">注意: </span>

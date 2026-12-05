@@ -15,12 +15,17 @@ interface HeaderProps {
   onOpenConditions: () => void;
 }
 
-const STATUS_DOT: Record<LocationStatus, string> = {
-  idle: "bg-text-tertiary",
-  requesting: "bg-[#C8811A]",
-  granted: "bg-[#2E9E63]",
-  denied: "bg-[#BF3A25]",
-  error: "bg-[#BF3A25]",
+/**
+ * 現在地の状態の印。色だけで見分けなくてよいように、形(✓・！・…)も変える。
+ * 色はカラーユニバーサルデザイン推奨配色セット ver.4(緑 #03AF7A・オレンジ #F6AA00)。
+ * 赤は文字にも使う濃い赤(#BF3A25)のまま
+ */
+const STATUS_ICON: Record<LocationStatus, { mark: string; className: string }> = {
+  idle: { mark: "…", className: "bg-text-tertiary text-white" },
+  requesting: { mark: "…", className: "bg-[#F6AA00] text-text-primary" },
+  granted: { mark: "✓", className: "bg-[#03AF7A] text-white" },
+  denied: { mark: "!", className: "bg-[#BF3A25] text-white" },
+  error: { mark: "!", className: "bg-[#BF3A25] text-white" },
 };
 
 const STATUS_LABEL: Record<LocationStatus, string> = {
@@ -47,7 +52,12 @@ export function Header({ locationStatus, reach, maxPriceTier, onOpenConditions }
           <span className="font-mono">{conditions}</span>
         </button>
         <p className="flex min-w-0 items-center gap-1.5 text-xs font-bold text-text-secondary">
-          <span className={`h-2 w-2 shrink-0 rounded-full ${STATUS_DOT[locationStatus]}`} />
+          <span
+            aria-hidden
+            className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[0.625rem] font-black leading-none ${STATUS_ICON[locationStatus].className}`}
+          >
+            {STATUS_ICON[locationStatus].mark}
+          </span>
           <span>{STATUS_LABEL[locationStatus]}</span>
         </p>
       </div>

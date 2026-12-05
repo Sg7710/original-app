@@ -52,27 +52,34 @@ export function DirectionsLink({ store }: { store: Store }) {
   );
 }
 
-/** 営業状況ごとの行の色(背景・ふち)とバッジ。 */
+/**
+ * 営業状況ごとの行の色(背景・ふち)とバッジ。色だけで見分けなくてよいように、どの状況にも文字のバッジを付ける。
+ * ふちの色はカラーユニバーサルデザイン推奨配色セット ver.4(緑 #03AF7A・赤 #FF4B00・オレンジ #F6AA00)
+ */
 export const OPEN_STATUS_LOOK: Record<
   OpenStatus,
   { background: string; border: string; badge: { label: string; className: string } | null }
 > = {
   open: {
     background: "#FFFFFF",
-    border: "rgba(62,158,104,0.45)",
+    border: "rgba(3,175,122,0.55)",
     badge: { label: "営業中", className: "bg-[#E3F3EA] text-[#2E7D4F]" },
   },
   closing: {
     background: "#FFF4EE",
-    border: "rgba(232,102,61,0.45)",
+    border: "rgba(255,75,0,0.55)",
     badge: { label: "まもなく閉店", className: "bg-[#FCE1D4] text-[#B4471F]" },
   },
   soon: {
     background: "#FFF8E8",
-    border: "rgba(226,179,58,0.45)",
+    border: "rgba(246,170,0,0.6)",
     badge: { label: "まもなく開店", className: "bg-[#FBEFD2] text-[#8F5E10]" },
   },
-  unknown: { background: "#FFFFFF", border: "rgba(26,24,19,0.07)", badge: null },
+  unknown: {
+    background: "#FFFFFF",
+    border: "rgba(26,24,19,0.07)",
+    badge: { label: "時間不明", className: "bg-[#E6E2DA] text-text-secondary" },
+  },
   closed: {
     background: "#F3F1EC",
     border: "rgba(26,24,19,0.07)",
