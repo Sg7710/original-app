@@ -1,8 +1,13 @@
 import type { Store } from "@/types/store";
-import { Furi } from "@/components/Furi";
+import { Furi, NoFuri } from "@/components/Furi";
 import { usePhotoFilter } from "@/components/PhotoColorFilter";
 
-/** List thumbnail with the photo credit Google's terms require, tiny, right under it. */
+/**
+ * 一覧の小さい写真。写真の出典(撮った人の名前)は、押して大きい写真を開ける(onOpen がある)ときは出さない。
+ * Google のルール(Places API の Policies「Attribute all content to the content author」)で、
+ * サムネイルのように場所がないときは、出典つきの大きい写真を見られるなら省いてよいとされているため。
+ * 大きい写真(@/components/meshi/PhotoViewer)には出典を出している。開けないときは、下に小さく出す。
+ */
 export function StoreThumb({
   store,
   size,
@@ -44,9 +49,11 @@ export function StoreThumb({
         ) : (
           img
         )}
-        <p className="truncate text-xs leading-tight text-text-tertiary">
-          写真: {store.photoAttribution}
-        </p>
+        {!onOpen && (
+          <p className="truncate text-xs leading-tight text-text-tertiary">
+            写真: <NoFuri>{store.photoAttribution}</NoFuri>
+          </p>
+        )}
       </div>
     </Furi>
   );

@@ -559,7 +559,8 @@ export const StoreCard = forwardRef<StoreCardHandle, StoreCardProps>(function St
               ) : (
                 <span />
               )}
-              <span className="lv-plate truncate text-xs text-white/80 [text-shadow:0_1px_2px_rgba(0,0,0,0.6)]">
+              {/* 写真の出典は控えめに(見えにくい方モードでも札を敷かない)。Google のルールで、読める濃さは残す */}
+              <span className="truncate text-xs text-white/80 [text-shadow:0_1px_2px_rgba(0,0,0,0.6)]">
                 写真: <NoFuri>{shown.attribution}</NoFuri>
               </span>
             </div>
