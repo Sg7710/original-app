@@ -9,7 +9,16 @@ import {
   useState,
 } from "react";
 import type { Store } from "@/types/store";
-import { clockText, PRICE_TIER_COLORS, PRICE_UNKNOWN_COLOR } from "@/lib/meshi/derived";
+import {
+  clockText,
+  PRICE_TIER_COLORS,
+  PRICE_UNKNOWN_COLOR,
+  travelLabel,
+  travelText,
+} from "@/lib/meshi/derived";
+import { useAccount } from "@/hooks/useAccount";
+import { useTravelMinutes } from "@/hooks/useTravelTime";
+import { cardSpeech } from "@/lib/meshi/card-speech";
 import { useSeniorMode } from "@/hooks/useDisplayMode";
 import { plainPrice } from "@/lib/meshi/display";
 import { MAX_GOOD_TAGS } from "@/lib/meshi/store-tags";
@@ -185,6 +194,28 @@ export const StoreCard = forwardRef<StoreCardHandle, StoreCardProps>(function St
   const [shownAt] = useState(() => Date.now());
   const status = openStatus(store, shownAt);
   const badge = timeBadge(store, status);
+  // ボタンで付いたタグ(地元の名物・チェーン店名)を先に、ひとことタグをそのあとに
+  const goodTags = [...new Set([...(store.tags ?? []), ...(oneLiners?.good ?? [])])].slice(
+    0,
+    MAX_GOOD_TAGS,
+  );
+  // スマホの読み上げ機能(VoiceOver・TalkBack)で読む文。カードに表示しているのと同じ移動時間を使う
+  const { travelMode } = useAccount().settings;
+  const routedMinutes = useTravelMinutes(store.placeId, travelMode);
+  const speech = cardSpeech({
+    name: store.name,
+    genre: store.genre,
+    travel: showTravelTime
+      ? typeof routedMinutes === "number"
+        ? travelLabel(routedMinutes, travelMode)
+        : travelText(store.walkMinutes, travelMode)
+      : null,
+    statusText: showTravelTime ? null : OPEN_STATUS_TEXT[status],
+    price: store.price,
+    badge: badge?.text ?? null,
+    tags: [...(store.highlight ? [store.highlight] : []), ...goodTags],
+    caution: oneLiners?.caution ?? null,
+  });
 
   // Keyboard users tab/focus onto whichever card is currently on top; when a
   // card becomes the top card (after the previous one is swiped away), move
@@ -415,7 +446,10 @@ export const StoreCard = forwardRef<StoreCardHandle, StoreCardProps>(function St
         zIndex: 10 - position,
       }}
       tabIndex={isTop ? 0 : -1}
-      aria-label={`${store.name}。${badge ? `${badge.text}。` : ""}右矢印キーで食べたいに追加、左矢印キーで${senior ? "見送る" : "パス"}${photos.length > 1 ? `、上下の矢印キーで写真を切り替え(${shownPhoto + 1}/${photos.length}枚目)` : ""}`}
+      role="group"
+      aria-roledescription="お店のカード"
+      // 店名・ジャンル・距離・値段・タグの順に読み、キーボードの操作の説明は最後に
+      aria-label={`${speech}右矢印キーで食べたいに追加、左矢印キーで${senior ? "見送る" : "パス"}${photos.length > 1 ? `、上下の矢印キーで写真を切り替え(${shownPhoto + 1}/${photos.length}枚目)` : ""}`}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
@@ -592,14 +626,7 @@ export const StoreCard = forwardRef<StoreCardHandle, StoreCardProps>(function St
               {store.price ? ` / ${store.price}` : ""}
             </p>
           )}
-          <TagRow
-            // ボタンで付いたタグ(地元の名物・チェーン店名)を先に、ひとことタグをそのあとに
-            good={[...new Set([...(store.tags ?? []), ...(oneLiners?.good ?? [])])].slice(
-              0,
-              MAX_GOOD_TAGS,
-            )}
-            caution={oneLiners?.caution ?? null}
-          />
+          <TagRow good={goodTags} caution={oneLiners?.caution ?? null} />
         </div>
       </div>
     </div>

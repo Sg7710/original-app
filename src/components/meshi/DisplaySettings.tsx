@@ -12,6 +12,7 @@ import {
 } from "@/lib/meshi/display";
 import { Furi } from "@/components/Furi";
 import { PhotoCorrectionSettings } from "./PhotoCorrectionSettings";
+import { SpeechGuide } from "./SpeechGuide";
 
 /**
  * 設定画面の「見やすさ・使いやすさ」。モード(ふつう・シニア・見えにくい方・こども)を選ぶと
@@ -116,6 +117,8 @@ export function DisplaySettings() {
         </div>
         {/* 見えにくい方モードのときだけ: 料理写真の色補正 */}
         {settings.displayMode === "lowVision" && <PhotoCorrectionSettings />}
+        {/* 見えにくい方モードのときだけ: スマホの読み上げ機能の使い方 */}
+        {settings.displayMode === "lowVision" && <SpeechGuide />}
         {error && (
           <p role="alert" className="text-xs font-bold text-[#BF3A25]">
             保存できませんでした。もう一度お試しください。
