@@ -1,7 +1,7 @@
 import { useId } from "react";
 import { ArrowUpIcon } from "./icons";
 import { ReplyHeading } from "./ReplyModeButtons";
-import { useSeniorWords } from "@/hooks/useDisplayMode";
+import { useLowVisionMode, useSeniorWords } from "@/hooks/useDisplayMode";
 import { Furi } from "@/components/Furi";
 
 /** 自分の言葉で答える(free): 入力欄と丸い送信ボタン。 */
@@ -27,6 +27,7 @@ export function FreeReply({
   onChangeMode?: () => void;
 }) {
   const w = useSeniorWords();
+  const lowVision = useLowVisionMode();
   const id = useId();
   const canSend = value.trim().length > 0 && !disabled;
   return (
@@ -59,9 +60,17 @@ export function FreeReply({
             type="submit"
             aria-label="送信"
             disabled={!canSend}
-            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-ink text-paper disabled:opacity-40"
+            className={`flex h-12 shrink-0 items-center justify-center gap-1 rounded-full bg-ink text-paper disabled:opacity-40 ${
+              lowVision ? "px-4" : "w-12"
+            }`}
           >
             <ArrowUpIcon />
+            {/* 見えにくい方モード: アイコンだけにせず文字を添える */}
+            {lowVision && (
+              <span aria-hidden className="text-sm font-bold">
+                送る
+              </span>
+            )}
           </button>
         </form>
       </>

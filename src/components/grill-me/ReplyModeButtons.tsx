@@ -1,5 +1,6 @@
 import { ArrowLeftIcon, ChevronRightIcon, PenIcon, TapIcon } from "./icons";
 import { Furi } from "@/components/Furi";
+import { useLowVisionMode } from "@/hooks/useDisplayMode";
 
 export type ReplyMode = "choice" | "free";
 
@@ -14,6 +15,7 @@ export function ReplyHeading({
   children: React.ReactNode;
   onChangeMode?: () => void;
 }) {
+  const lowVision = useLowVisionMode();
   return (
     <Furi>
       <div className="flex min-h-11 items-center gap-1">
@@ -23,9 +25,17 @@ export function ReplyHeading({
             onClick={onChangeMode}
             aria-label="返し方を変える"
             title="返し方を変える"
-            className="-ml-3 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-ink"
+            className={`-ml-3 flex h-11 shrink-0 items-center justify-center gap-0.5 rounded-full text-ink ${
+              lowVision ? "pl-1.5 pr-3" : "w-11"
+            }`}
           >
             <ArrowLeftIcon />
+            {/* 見えにくい方モード: アイコンだけにせず文字を添える */}
+            {lowVision && (
+              <span aria-hidden className="text-sm font-bold">
+                戻る
+              </span>
+            )}
           </button>
         )}
         <p className="text-base text-muted">{children}</p>

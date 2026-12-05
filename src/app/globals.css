@@ -10,6 +10,12 @@
   --accent: #f2a93b;
   --card-border: rgba(26, 24, 19, 0.07);
   --tab-active-bg: #f1eee7;
+  /* Grill me の色のうち、見えにくい方モードで替えるもの(使い方は @theme の --color-*) */
+  --gm-muted: #5e5650;
+  --gm-line: #d6cfc5;
+  --gm-terracotta: #a4502e;
+  --gm-placeholder: #6b625b;
+  --gm-danger: #bf3a25;
 }
 
 @theme inline {
@@ -29,17 +35,18 @@
 
   /* Grill me の色。文字はすべて背景とのコントラスト比 4.5:1 以上(WCAG 2.2 AA)。
      muted より薄い文字色は使わない。terracotta はロゴの「me」と AI の吹き出しだけに使う */
+  /* 見えにくい方モードで濃い色に替えるものは、:root の変数を通す(@theme inline の値は替えられないため) */
   --color-paper: #f6f3ee; /* 背景 */
   --color-ink: #2a2522; /* 本文・ボタン 13.7:1 */
   --color-ink-sub: #3f3833; /* コピー 10.4:1 */
-  --color-muted: #5e5650; /* 補足文 6.5:1 */
-  --color-line: #d6cfc5; /* ユーザーの吹き出しの枠(飾り) */
-  --color-terracotta: #a4502e; /* アクセント */
+  --color-muted: var(--gm-muted); /* 補足文 6.5:1 */
+  --color-line: var(--gm-line); /* ユーザーの吹き出しの枠(飾り) */
+  --color-terracotta: var(--gm-terracotta); /* アクセント */
   --color-on-accent: #fffcf8; /* terracotta の上の文字 5.5:1 */
   --color-on-ink-note: #d9d2c9; /* ink の上の補足文 10.1:1 */
   --color-ink-note: #4f4842; /* paper の上のボタンの補足文 8.1:1 */
-  --color-placeholder: #6b625b; /* 入力欄の例文(白の上 6.0:1) */
-  --color-danger: #bf3a25; /* エラー(paper の上 4.9:1) */
+  --color-placeholder: var(--gm-placeholder); /* 入力欄の例文(白の上 6.0:1) */
+  --color-danger: var(--gm-danger); /* エラー(paper の上 4.9:1) */
   --shadow-card: 0 18px 44px rgba(26, 24, 19, 0.1);
   --animate-popup-in: popup-in 0.18s ease-out;
 
@@ -70,6 +77,63 @@ html[data-display-mode="senior"] {
   --text-secondary: #4a453c;
   --text-tertiary: #4a453c;
 }
+/* 見えにくい方モード: はっきり表示。
+   - 文字は背景とのコントラスト比 7:1 以上(WCAG 2.2 AAA)。薄いグレーの文字を使わない
+   - 半透明・ぼかしの背景をやめて無地にする(写真の上の文字には無地の札を敷く)
+   - 枠線を太く・濃くして、カードやボタンの境目をはっきりさせる
+   ほかのモードには効かない(DisplayPrefs が <html data-display-mode="lowVision"> を付けたときだけ) */
+html[data-display-mode="lowVision"] {
+  --text-secondary: #2f2b25;
+  --text-tertiary: #2f2b25;
+  --card-border: #6b6558;
+  --gm-muted: #2f2b25;
+  --gm-line: #6b6558;
+  --gm-terracotta: #7a3518;
+  --gm-placeholder: #3f3833;
+  --gm-danger: #8a2414;
+}
+html[data-display-mode="lowVision"] .border {
+  border-width: 2px;
+}
+/* エラーの赤い文字(#BF3A25 は 4.9:1)と、Google マップなどの青いボタン(#1A73E8 は 4.6:1)を濃くする */
+html[data-display-mode="lowVision"] [class*="text-[#BF3A25]"] {
+  color: #8a2414;
+}
+html[data-display-mode="lowVision"] [class*="bg-[#BF3A25]"] {
+  background-color: #8a2414;
+}
+html[data-display-mode="lowVision"] [class*="bg-[#1A73E8]"] {
+  background-color: #0b4aa8;
+}
+/* 押せないボタン: うすくすると文字が読めなくなるので、うすくせず点線の枠で見分ける */
+html[data-display-mode="lowVision"] button:disabled:not(.lv-keep) {
+  opacity: 1 !important;
+  border: 2px dashed #6b6558;
+}
+/* 写真の上の文字(出典・時刻・スタンプ)と、写真の上の札: 無地の札を敷く */
+html[data-display-mode="lowVision"] .lv-plate {
+  background-color: #1a1813 !important;
+  color: #ffffff !important;
+  text-shadow: none !important;
+  border-radius: 8px;
+  padding: 0.125rem 0.5rem;
+}
+html[data-display-mode="lowVision"] .lv-plate-light {
+  background-color: #ffffff !important;
+  color: #1a1813 !important;
+}
+html[data-display-mode="lowVision"] .lv-pad {
+  border-radius: 8px;
+  padding: 0.125rem 0.5rem;
+}
+/* 写真のすき間を埋めるぼかし・写真の読み込み中の暗い幕をやめる */
+html[data-display-mode="lowVision"] .lv-no-bg {
+  background-color: transparent !important;
+}
+html[data-display-mode="lowVision"] .lv-hide {
+  display: none !important;
+}
+
 /* Grill me の返し方の欄: 文字が大きいと欄が高くなり、下に固定すると会話を隠すので固定しない */
 html[data-text-size] .grill-reply {
   position: static;

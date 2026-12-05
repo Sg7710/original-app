@@ -30,11 +30,12 @@ export function DisplayPrefs() {
     }
   }, [loaded, textSize]);
 
-  // シニアモードでは、薄い文字を濃くする(globals.css の html[data-display-mode="senior"])
+  // シニアモードでは薄い文字を濃くし、見えにくい方モードでははっきり表示にする
+  // (globals.css の html[data-display-mode="senior"] / html[data-display-mode="lowVision"])
   useEffect(() => {
     if (!loaded) return;
     const root = document.documentElement;
-    if (displayMode === "senior") root.dataset.displayMode = displayMode;
+    if (displayMode === "senior" || displayMode === "lowVision") root.dataset.displayMode = displayMode;
     else delete root.dataset.displayMode;
   }, [loaded, displayMode]);
 

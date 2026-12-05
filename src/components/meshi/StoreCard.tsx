@@ -425,14 +425,17 @@ export const StoreCard = forwardRef<StoreCardHandle, StoreCardProps>(function St
         className="flex h-[min(2.5rem,44px)] shrink-0 items-center gap-2 px-2"
         style={{ color: frame.fg }}
       >
-        <span className="truncate text-[0.9375rem] font-bold"><NoFuri>{store.genre}</NoFuri></span>
+        {/* 見えにくい方モードでは、帯の色(値段の高さ)の上で 7:1 に届かないので、白い札を敷く */}
+        <span className="lv-plate-light lv-pad truncate text-[0.9375rem] font-bold">
+          <NoFuri>{store.genre}</NoFuri>
+        </span>
         {store.highlight && (
-          <span className="shrink-0 rounded-full bg-white/90 px-2 py-0.5 text-xs font-bold text-text-primary">
+          <span className="shrink-0 rounded-full bg-white/90 lv-plate-light px-2 py-0.5 text-xs font-bold text-text-primary">
             {store.highlight}
           </span>
         )}
         {isRelapse && (
-          <span className="shrink-0 rounded-full bg-white/90 px-2 py-0.5 text-xs font-bold text-text-primary">
+          <span className="shrink-0 rounded-full bg-white/90 lv-plate-light px-2 py-0.5 text-xs font-bold text-text-primary">
             再登場
           </span>
         )}
@@ -452,7 +455,7 @@ export const StoreCard = forwardRef<StoreCardHandle, StoreCardProps>(function St
               src={shown.url}
               alt=""
               aria-hidden="true"
-              className="absolute inset-0 h-full w-full scale-125 object-cover blur-3xl brightness-[0.8] saturate-[0.85]"
+              className="lv-hide absolute inset-0 h-full w-full scale-125 object-cover blur-3xl brightness-[0.8] saturate-[0.85]"
               draggable={false}
             />
           )}
@@ -499,7 +502,7 @@ export const StoreCard = forwardRef<StoreCardHandle, StoreCardProps>(function St
                 onLoad={() => setShownPhoto(wantedPhoto)}
                 onError={() => setWantedPhoto(shownPhoto)}
               />
-              <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/20">
+              <div className="lv-no-bg pointer-events-none absolute inset-0 flex items-center justify-center bg-black/20">
                 <span
                   role="status"
                   aria-label="写真を読み込み中"
@@ -518,7 +521,7 @@ export const StoreCard = forwardRef<StoreCardHandle, StoreCardProps>(function St
               ) : (
                 <span />
               )}
-              <span className="truncate text-xs text-white/80 [text-shadow:0_1px_2px_rgba(0,0,0,0.6)]">
+              <span className="lv-plate truncate text-xs text-white/80 [text-shadow:0_1px_2px_rgba(0,0,0,0.6)]">
                 写真: <NoFuri>{shown.attribution}</NoFuri>
               </span>
             </div>
@@ -539,14 +542,14 @@ export const StoreCard = forwardRef<StoreCardHandle, StoreCardProps>(function St
             <>
               <div
                 ref={likeStampRef}
-                className="pointer-events-none absolute right-6 top-6 rounded-lg border-4 border-accent px-3 py-1 text-lg font-black text-accent opacity-0"
+                className="lv-plate-light pointer-events-none absolute right-6 top-6 rounded-lg border-4 border-accent px-3 py-1 text-lg font-black text-accent opacity-0"
                 style={{ transform: "rotate(-12deg)" }}
               >
                 👍 食べたい
               </div>
               <div
                 ref={passStampRef}
-                className="pointer-events-none absolute left-6 top-6 rounded-lg border-4 border-text-secondary px-3 py-1 text-lg font-black text-text-secondary opacity-0"
+                className="lv-plate-light pointer-events-none absolute left-6 top-6 rounded-lg border-4 border-text-secondary px-3 py-1 text-lg font-black text-text-secondary opacity-0"
                 style={{ transform: "rotate(12deg)" }}
               >
                 {senior ? "❌ 見送る" : "❌ パス"}

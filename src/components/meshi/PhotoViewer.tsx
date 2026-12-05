@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Store } from "@/types/store";
 import { MAX_PHOTOS } from "./StoreCard";
 import { Furi, NoFuri } from "@/components/Furi";
+import { useLowVisionMode } from "@/hooks/useDisplayMode";
 
 interface PhotoViewerProps {
   store: Pick<Store, "name" | "photos" | "photoUrl" | "photoAttribution">;
@@ -15,6 +16,7 @@ interface PhotoViewerProps {
  * めくったときに1枚ずつ取る(写真は1枚ごとに料金がかかるため)。写真は切らずに全体を出す。
  */
 export function PhotoViewer({ store, onClose }: PhotoViewerProps) {
+  const lowVision = useLowVisionMode();
   const photos = store.photos.length
     ? store.photos.slice(0, MAX_PHOTOS)
     : [{ url: store.photoUrl, attribution: store.photoAttribution }];
@@ -115,15 +117,28 @@ export function PhotoViewer({ store, onClose }: PhotoViewerProps) {
                   aria-label="前の写真"
                   disabled={wanted === 0}
                   onClick={() => flip(-1)}
-                  className="absolute inset-y-0 left-0 w-1/2"
-                />
+                  className="lv-keep absolute inset-y-0 left-0 w-1/2"
+                >
+                  {/* 見えにくい方モード: 押せる場所が見えないので、文字で示す */}
+                  {lowVision && wanted > 0 && (
+                    <span aria-hidden className="lv-plate absolute bottom-3 left-3 text-sm font-bold">
+                      ‹ 前へ
+                    </span>
+                  )}
+                </button>
                 <button
                   type="button"
                   aria-label="次の写真"
                   disabled={wanted === photos.length - 1}
                   onClick={() => flip(1)}
-                  className="absolute inset-y-0 right-0 w-1/2"
-                />
+                  className="lv-keep absolute inset-y-0 right-0 w-1/2"
+                >
+                  {lowVision && wanted < photos.length - 1 && (
+                    <span aria-hidden className="lv-plate absolute bottom-3 right-3 text-sm font-bold">
+                      次へ ›
+                    </span>
+                  )}
+                </button>
               </>
             )}
           </div>

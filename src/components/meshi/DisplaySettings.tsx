@@ -113,10 +113,6 @@ export function DisplaySettings() {
             <span className="font-bold text-text-primary">見本：</span>徒歩10分・営業中・〜¥1,000
           </p>
         </div>
-  
-        <p className="border-t border-card-border pt-3 text-xs text-text-tertiary">
-          このあと追加: はっきり表示（見えにくい方）
-        </p>
         {error && (
           <p role="alert" className="text-xs font-bold text-[#BF3A25]">
             保存できませんでした。もう一度お試しください。

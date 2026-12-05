@@ -23,7 +23,7 @@ interface HeaderProps {
 const STATUS_ICON: Record<LocationStatus, { mark: string; className: string }> = {
   idle: { mark: "…", className: "bg-text-tertiary text-white" },
   requesting: { mark: "…", className: "bg-[#F6AA00] text-text-primary" },
-  granted: { mark: "✓", className: "bg-[#03AF7A] text-white" },
+  granted: { mark: "✓", className: "bg-[#03AF7A] text-text-primary" },
   denied: { mark: "!", className: "bg-[#BF3A25] text-white" },
   error: { mark: "!", className: "bg-[#BF3A25] text-white" },
 };

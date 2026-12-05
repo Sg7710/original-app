@@ -51,10 +51,12 @@ export const DISPLAY_MODES: DisplayModeOption[] = [
   {
     id: "lowVision",
     label: "見えにくい方",
-    note: "文字・ボタン 特大",
+    note: "はっきり表示・文字 特大",
     textSize: "xlarge",
-    hasFeatures: false,
+    // 濃い文字・太い枠・無地の背景・アイコンに文字を添える(globals.css と各画面の useLowVisionMode)
+    hasFeatures: true,
     available: true,
+    featureNote: "はっきり表示",
   },
   {
     id: "kids",
