@@ -11,6 +11,11 @@ export function useSeniorMode(): boolean {
   return useAccount().settings.displayMode === "senior";
 }
 
+/** こどもモードか(さがす画面の山を子ども向きの店にする・上のボタンでお酒の店を出さない)。 */
+export function useKidsMode(): boolean {
+  return useAccount().settings.displayMode === "kids";
+}
+
 /**
  * 画面の言葉を、シニアモードのときだけ置きかえる関数を返す(「いつものスワイプ」→「いつもの探し方」など)。
  * ふつうのモードでは、そのまま返す。

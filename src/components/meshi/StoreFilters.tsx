@@ -6,6 +6,7 @@ import type { MaxPriceTier } from "@/hooks/useAccount";
 import { PRICE_TIER_COLORS } from "@/lib/meshi/derived";
 import { isOpenNow, OPEN_STATUS_RANK, openStatus, type OpenStatus } from "@/lib/meshi/open-status";
 import { PRICE_OPTIONS } from "./SearchConditions";
+import { Furi } from "@/components/Furi";
 
 /** オン/オフで切り替えるフィルターのボタン。 */
 function ToggleChip({
@@ -18,18 +19,20 @@ function ToggleChip({
   children: React.ReactNode;
 }) {
   return (
-    <button
-      type="button"
-      aria-pressed={on}
-      onClick={onClick}
-      className={`h-9 rounded-full px-3.5 text-xs font-bold ${
-        on
-          ? "bg-text-primary text-white"
-          : "border border-[rgba(26,24,19,0.12)] bg-white text-text-secondary"
-      }`}
-    >
-      {children}
-    </button>
+    <Furi>
+      <button
+        type="button"
+        aria-pressed={on}
+        onClick={onClick}
+        className={`h-9 rounded-full px-3.5 text-xs font-bold ${
+          on
+            ? "bg-text-primary text-white"
+            : "border border-[rgba(26,24,19,0.12)] bg-white text-text-secondary"
+        }`}
+      >
+        {children}
+      </button>
+    </Furi>
   );
 }
 
@@ -100,67 +103,71 @@ export function StoreFilterBar({
   total: number;
 }) {
   return (
-    <div className="flex flex-col gap-2">
-      <div className="flex items-center gap-2">
-        <ToggleChip on={filters.openOnly} onClick={filters.toggleOpenOnly}>
-          営業中だけ
-        </ToggleChip>
-        <ToggleChip on={filters.nearFirst} onClick={filters.toggleNearFirst}>
-          近い順
-        </ToggleChip>
-        {filters.narrowing && (
-          <span className="ml-auto font-mono text-xs text-text-tertiary">
-            {shown}/{total}件
-          </span>
-        )}
+    <Furi>
+      <div className="flex flex-col gap-2">
+        <div className="flex items-center gap-2">
+          <ToggleChip on={filters.openOnly} onClick={filters.toggleOpenOnly}>
+            営業中だけ
+          </ToggleChip>
+          <ToggleChip on={filters.nearFirst} onClick={filters.toggleNearFirst}>
+            近い順
+          </ToggleChip>
+          {filters.narrowing && (
+            <span className="ml-auto font-mono text-xs text-text-tertiary">
+              {shown}/{total}件
+            </span>
+          )}
+        </div>
+        <div
+          role="radiogroup"
+          aria-label="予算の上限"
+          className="flex gap-1 rounded-[22px] bg-tab-active p-1"
+        >
+          {PRICE_OPTIONS.map((o) => {
+            const selected = o.value === filters.maxPriceTier;
+            return (
+              <button
+                key={o.label}
+                type="button"
+                role="radio"
+                aria-checked={selected}
+                onClick={() => filters.setMaxPriceTier(o.value)}
+                className={`flex h-9 flex-1 flex-col items-center justify-center gap-0.5 rounded-[18px] ${
+                  selected ? "bg-white font-bold text-text-primary shadow-sm" : "text-text-secondary"
+                }`}
+              >
+                <span className="flex gap-0.5" aria-hidden>
+                  {o.dots.map((t) => (
+                    <span
+                      key={t}
+                      className="h-1.5 w-1.5 rounded-full"
+                      style={{ backgroundColor: PRICE_TIER_COLORS[t].bg }}
+                    />
+                  ))}
+                </span>
+                <span className="text-xs leading-none">{o.label}</span>
+              </button>
+            );
+          })}
+        </div>
       </div>
-      <div
-        role="radiogroup"
-        aria-label="予算の上限"
-        className="flex gap-1 rounded-[22px] bg-tab-active p-1"
-      >
-        {PRICE_OPTIONS.map((o) => {
-          const selected = o.value === filters.maxPriceTier;
-          return (
-            <button
-              key={o.label}
-              type="button"
-              role="radio"
-              aria-checked={selected}
-              onClick={() => filters.setMaxPriceTier(o.value)}
-              className={`flex h-9 flex-1 flex-col items-center justify-center gap-0.5 rounded-[18px] ${
-                selected ? "bg-white font-bold text-text-primary shadow-sm" : "text-text-secondary"
-              }`}
-            >
-              <span className="flex gap-0.5" aria-hidden>
-                {o.dots.map((t) => (
-                  <span
-                    key={t}
-                    className="h-1.5 w-1.5 rounded-full"
-                    style={{ backgroundColor: PRICE_TIER_COLORS[t].bg }}
-                  />
-                ))}
-              </span>
-              <span className="text-xs leading-none">{o.label}</span>
-            </button>
-          );
-        })}
-      </div>
-    </div>
+    </Furi>
   );
 }
 
 export function NoMatchingStores({ onReset }: { onReset: () => void }) {
   return (
-    <div className="flex flex-col items-center gap-3 px-8 pt-10 text-center">
-      <p className="text-sm font-bold text-text-primary">条件に合うお店がありません</p>
-      <button
-        type="button"
-        onClick={onReset}
-        className="h-11 rounded-[22px] border border-[rgba(26,24,19,0.12)] bg-white px-5 text-xs font-bold text-text-secondary"
-      >
-        しぼり込みをやめる
-      </button>
-    </div>
+    <Furi>
+      <div className="flex flex-col items-center gap-3 px-8 pt-10 text-center">
+        <p className="text-sm font-bold text-text-primary">条件に合うお店がありません</p>
+        <button
+          type="button"
+          onClick={onReset}
+          className="h-11 rounded-[22px] border border-[rgba(26,24,19,0.12)] bg-white px-5 text-xs font-bold text-text-secondary"
+        >
+          しぼり込みをやめる
+        </button>
+      </div>
+    </Furi>
   );
 }

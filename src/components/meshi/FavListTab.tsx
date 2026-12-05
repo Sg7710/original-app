@@ -11,6 +11,7 @@ import { FavListHeader, type FavView } from "./FavListHeader";
 import { FavListMineView } from "./FavListMineView";
 import { FavListHistoryView, type HistoryEntry } from "./FavListHistoryView";
 import { dayLabel, TODAY } from "./DayHeader";
+import { Furi } from "@/components/Furi";
 
 const HISTORY_LIMIT = 30;
 
@@ -116,55 +117,57 @@ export function FavListTab({
   }
 
   return (
-    <div className="relative flex flex-1 flex-col overflow-hidden">
-      <FavListHeader
-        view={view}
-        onChangeView={changeView}
-        mineCount={favorites.length}
-        historyCount={recentHistory.length}
-      />
-
-      {view === "mine" && (
-        <FavListMineView
-          favorites={favorites}
-          swipedAt={swipedAt}
-          stores={knownStores}
-          loading={mineLookup.loading || !favoritesLoaded}
-          openDays={mineOpenDays}
-          onOpenDay={openMineDay}
-          onToggleDay={(label) =>
-            setMineOpenDays((prev) => {
-              const next = new Set(prev);
-              if (next.has(label)) next.delete(label);
-              else next.add(label);
-              return next;
-            })
-          }
-          onRemove={onRemove}
+    <Furi>
+      <div className="relative flex flex-1 flex-col overflow-hidden">
+        <FavListHeader
+          view={view}
+          onChangeView={changeView}
+          mineCount={favorites.length}
+          historyCount={recentHistory.length}
         />
-      )}
-      {view === "history" && (
-        <FavListHistoryView
-          history={recentHistory}
-          stores={knownStores}
-          loading={historyLookup.loading}
-          openDays={openDays}
-          onToggleDay={(label) =>
-            setOpenDays((prev) => {
-              const next = new Set(prev);
-              if (next.has(label)) next.delete(label);
-              else next.add(label);
-              return next;
-            })
-          }
-          myFavoritePlaceIds={myFavoritePlaceIds}
-          onToggleMine={onToggleFavorite}
-          onBulkAdd={(placeIds) => {
-            onAddMany(placeIds);
-            setView("mine");
-          }}
-        />
-      )}
-    </div>
+  
+        {view === "mine" && (
+          <FavListMineView
+            favorites={favorites}
+            swipedAt={swipedAt}
+            stores={knownStores}
+            loading={mineLookup.loading || !favoritesLoaded}
+            openDays={mineOpenDays}
+            onOpenDay={openMineDay}
+            onToggleDay={(label) =>
+              setMineOpenDays((prev) => {
+                const next = new Set(prev);
+                if (next.has(label)) next.delete(label);
+                else next.add(label);
+                return next;
+              })
+            }
+            onRemove={onRemove}
+          />
+        )}
+        {view === "history" && (
+          <FavListHistoryView
+            history={recentHistory}
+            stores={knownStores}
+            loading={historyLookup.loading}
+            openDays={openDays}
+            onToggleDay={(label) =>
+              setOpenDays((prev) => {
+                const next = new Set(prev);
+                if (next.has(label)) next.delete(label);
+                else next.add(label);
+                return next;
+              })
+            }
+            myFavoritePlaceIds={myFavoritePlaceIds}
+            onToggleMine={onToggleFavorite}
+            onBulkAdd={(placeIds) => {
+              onAddMany(placeIds);
+              setView("mine");
+            }}
+          />
+        )}
+      </div>
+    </Furi>
   );
 }

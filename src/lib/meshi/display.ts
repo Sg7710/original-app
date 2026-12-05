@@ -25,6 +25,8 @@ export interface DisplayModeOption {
   hasFeatures: boolean;
   /** まだ作っていないモードは押せない */
   available: boolean;
+  /** 大きさ以外の変更の説明(hasFeatures のモード。選んだあとの説明「◯◯・文字 大」に使う) */
+  featureNote?: string;
 }
 
 /** 設定画面に並べるモードのボタン(custom はボタンにしない) */
@@ -44,6 +46,7 @@ export const DISPLAY_MODES: DisplayModeOption[] = [
     textSize: "large",
     hasFeatures: true,
     available: true,
+    featureNote: "かんたん表示",
   },
   {
     id: "lowVision",
@@ -56,10 +59,13 @@ export const DISPLAY_MODES: DisplayModeOption[] = [
   {
     id: "kids",
     label: "こども",
-    note: "あとで追加",
+    note: "子ども向きのお店・ふりがな",
     textSize: "standard",
-    hasFeatures: false,
-    available: false,
+    // さがす画面の山を子ども向きの店にする・アプリの文字をやさしい言葉にして、漢字に読みを付ける
+    // (@/components/Furi)
+    hasFeatures: true,
+    available: true,
+    featureNote: "子ども向きのお店・ふりがな",
   },
 ];
 
@@ -83,15 +89,26 @@ export function modeAfterTextSizeChange(mode: DisplayMode, textSize: TextSize): 
   return current.hasFeatures || current.textSize === textSize ? mode : "custom";
 }
 
-/** モードのボタンの説明。選ばれているシニアは、いまの大きさを出す(大きさだけ変えたとき用)。 */
+/** モードのボタンの説明。選ばれているシニア・こどもは、いまの大きさを出す(大きさだけ変えたとき用)。 */
 export function displayModeNote(option: DisplayModeOption, selected: TextSize | null): string {
   if (!option.hasFeatures || selected === null) return option.note;
   const size = TEXT_SIZES.find((s) => s.id === selected)?.label ?? "";
-  return `かんたん表示・文字 ${size}`;
+  return `${option.featureNote}・文字 ${size}`;
 }
 
 /** シニアモードで、スワイプ画面の上に残すボタン(ほかは隠す)。 */
 export const SENIOR_QUICK_PICKS = ["morning", "lunch", "cafe", "local"];
+/** こどもモードで隠すボタン(お酒・大人向け) */
+export const KIDS_HIDDEN_QUICK_PICKS = ["drinking", "date"];
+
+/**
+ * モードごとに、スワイプ画面の上と設定の一覧に出すボタン(出さないボタンのオン・オフは覚えたまま)。
+ */
+export function quickPicksForMode<T extends string>(mode: DisplayMode, ids: readonly T[]): T[] {
+  if (mode === "senior") return ids.filter((id) => SENIOR_QUICK_PICKS.includes(id));
+  if (mode === "kids") return ids.filter((id) => !KIDS_HIDDEN_QUICK_PICKS.includes(id));
+  return [...ids];
+}
 
 /**
  * 値段を、記号を使わない書き方にする(シニアモード)。

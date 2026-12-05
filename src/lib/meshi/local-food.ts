@@ -84,3 +84,44 @@ export function mentionsDish(dish: LocalDish, text: string): boolean {
       .every((w) => normalized.includes(w)),
   );
 }
+
+/**
+ * ひとことタグの名物・売り: 今いる都道府県の名物の言葉(searchKeywords)が、店名・お店の説明・
+ * 口コミのまとめ・口コミ2件以上のどれかに入っていれば、その名物名を返す(AI の名物・売りより優先する)。
+ * 当てはまる名物が複数あるときは、いちばんよく出てくるもの(店名 > 説明 > 口コミの件数)。
+ * (そば屋の口コミに「ソースカツ丼とのセット」が出てきても、そば屋の名物はおろしそばにするため)
+ * 「要確認」の名物は使わない。見つからなければ null。
+ */
+export function localSpecialty(
+  prefecture: string,
+  store: {
+    name: string;
+    editorialSummary: string | null;
+    reviewSummary: string | null;
+    reviews: string[];
+  },
+): string | null {
+  const dishes = (PREFECTURES.get(prefecture) ?? []).filter((d) => !d.needsReview);
+  let best: { name: string; score: number } | null = null;
+  for (const dish of dishes) {
+    const has = (text: string) => {
+      const normalized = text.replace(/\s+/g, "");
+      return dish.searchKeywords.some((k) =>
+        k
+          .split(/\s+/)
+          .filter(Boolean)
+          .every((w) => normalized.includes(w)),
+      );
+    };
+    const reviewHits = store.reviews.filter(has).length;
+    const inName = has(store.name);
+    // お店の説明と、Google の口コミのまとめは同じ扱い
+    const inSummary =
+      (!!store.editorialSummary && has(store.editorialSummary)) ||
+      (!!store.reviewSummary && has(store.reviewSummary));
+    if (!inName && !inSummary && reviewHits < 2) continue;
+    const score = (inName ? 100 : 0) + (inSummary ? 50 : 0) + reviewHits;
+    if (!best || score > best.score) best = { name: dish.name, score };
+  }
+  return best?.name ?? null;
+}

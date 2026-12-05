@@ -6,6 +6,7 @@ import { useTravelMinutes } from "@/hooks/useTravelTime";
 import { travelLabel, travelText } from "@/lib/meshi/derived";
 import { useSeniorMode } from "@/hooks/useDisplayMode";
 import { plainTravel } from "@/lib/meshi/display";
+import { Furi } from "@/components/Furi";
 
 /**
  * "徒歩約12分" / "車約1時間5分" for a store, in the travel mode from settings.
@@ -21,5 +22,9 @@ export function TravelTime({ store }: { store: Pick<Store, "placeId" | "walkMinu
       ? travelLabel(routed, travelMode)
       : travelText(store.walkMinutes, travelMode);
   // シニアモードは「歩いて約5分」のように文章で読める書き方にする
-  return <>{senior ? plainTravel(label) : label}</>;
+  return (
+    <Furi>
+      <>{senior ? plainTravel(label) : label}</>
+    </Furi>
+  );
 }

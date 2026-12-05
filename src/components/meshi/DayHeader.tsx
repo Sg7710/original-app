@@ -1,4 +1,5 @@
 "use client";
+import { Furi } from "@/components/Furi";
 
 export const TODAY = "今日";
 export const YESTERDAY = "昨日";
@@ -28,23 +29,25 @@ export function DayHeader({
   onToggle: () => void;
 }) {
   return (
-    <button
-      type="button"
-      aria-expanded={open}
-      onClick={onToggle}
-      className="flex h-9 items-center gap-2 text-left"
-    >
-      <span className="text-[0.8125rem] font-bold text-text-primary">{label}</span>
-      {/* 「今日」「昨日」のときだけ日付を横に添える(それ以外は見出しがもう日付) */}
-      {(label === TODAY || label === YESTERDAY) && (
-        <span className="font-mono text-xs text-text-tertiary">
-          {date.getMonth() + 1}/{date.getDate()}
+    <Furi>
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={onToggle}
+        className="flex h-9 items-center gap-2 text-left"
+      >
+        <span className="text-[0.8125rem] font-bold text-text-primary">{label}</span>
+        {/* 「今日」「昨日」のときだけ日付を横に添える(それ以外は見出しがもう日付) */}
+        {(label === TODAY || label === YESTERDAY) && (
+          <span className="font-mono text-xs text-text-tertiary">
+            {date.getMonth() + 1}/{date.getDate()}
+          </span>
+        )}
+        <span className="text-xs text-text-secondary">・{count}件</span>
+        <span aria-hidden className="ml-auto text-xs text-text-tertiary">
+          {open ? "▲ 閉じる" : "▼ 見る"}
         </span>
-      )}
-      <span className="text-xs text-text-secondary">・{count}件</span>
-      <span aria-hidden className="ml-auto text-xs text-text-tertiary">
-        {open ? "▲ 閉じる" : "▼ 見る"}
-      </span>
-    </button>
+      </button>
+    </Furi>
   );
 }

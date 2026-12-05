@@ -21,6 +21,7 @@ import { RunoffLink, TieChooser, WinnerReveal } from "./PollFinal";
 import { FRAME_CLASS } from "./frame";
 import { SwipeTab } from "./SwipeTab";
 import { useSeniorMode } from "@/hooks/useDisplayMode";
+import { Furi, NoFuri } from "@/components/Furi";
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 /** 結果の画面を開いている間、この間隔で票を読み直す(Supabase だけなので Google の料金はかからない)。 */
@@ -221,160 +222,162 @@ export function PollPage({ id }: { id: string }) {
   }
 
   return (
-    <div className={FRAME_CLASS}>
-      {load.kind === "ok" && (
-        <header className="flex shrink-0 flex-col gap-0.5 px-5 pb-2 pt-4">
-          {/* 投票ページからアプリへ戻る道。ログインしていない友達には「開く」として見せる */}
-          {/* アプリの中での切り替え(Link)だと、アプリが ?tab=list を読む前に画面ができてしまう
-              ことがあるので、ページごと開き直す普通のリンクにする */}
-          <a
-            href={account.email ? "/?tab=list" : "/"}
-            className="-ml-1 mb-1 flex h-9 w-fit items-center gap-1 rounded-full px-2 text-xs font-bold text-text-secondary"
-          >
-            {account.email ? "‹ アプリに戻る" : "直観メシを開く ›"}
-          </a>
-          <p className="text-xs font-bold text-[#8F5E10]">
-            🗳 {load.poll.isOpen ? "投票受付中" : "投票は終わりました"}
-          </p>
-          <h1 className="text-2xl font-black text-text-primary">{load.poll.title}</h1>
-        </header>
-      )}
-
-      {load.kind !== "ok" && (
-        <Center>
-          {load.kind === "loading" && (
-            <p className="text-sm text-text-secondary">読み込んでいます…</p>
-          )}
-          {load.kind === "missing" && (
-            <Message
-              title="投票が見つかりません"
-              body="URLが正しいか、送ってくれた人に確かめてください。"
-            />
-          )}
-          {load.kind === "error" && (
-            <Message
-              title="投票を読み込めませんでした"
-              body="時間をおいて、もう一度開いてください。"
-            />
-          )}
-          <TopLink />
-        </Center>
-      )}
-
-      {load.kind === "ok" && step === "checking" && (
-        <Center>
-          <p className="text-sm text-text-secondary">読み込んでいます…</p>
-        </Center>
-      )}
-
-      {load.kind === "ok" && step === "name" && (
-        <Center>
-          <p className="text-sm text-text-secondary">
-            {senior
-              ? `候補${stores.length}軒を見て、行きたいお店を選んでください。`
-              : `候補${stores.length}軒をスワイプして、行きたいお店を選んでください。`}
-          </p>
-          <label className="flex w-full max-w-[300px] flex-col gap-1.5 text-left">
-            <span className="text-xs font-bold text-text-secondary">あなたの名前</span>
-            <input
-              id="voter-name"
-              value={draftName}
-              maxLength={VOTER_NAME_MAX}
-              onChange={(e) => setDraftName(e.target.value)}
-              onKeyDown={(e) => e.key === "Enter" && confirmName()}
-              placeholder="例：ゆき"
-              className="h-12 rounded-[14px] border border-card-border bg-white px-3 text-base text-text-primary"
-            />
-          </label>
-          <button
-            type="button"
-            onClick={confirmName}
-            disabled={!draftName.trim()}
-            className="h-12 w-full max-w-[300px] rounded-full bg-accent text-sm font-black text-text-primary disabled:opacity-40"
-          >
-            投票をはじめる
-          </button>
-        </Center>
-      )}
-
-      {load.kind === "ok" && step === "swipe" && (
-        <>
-          <p className="shrink-0 px-5 text-xs text-text-secondary">
-            {senior
-              ? `${name}さん、行きたい店は「食べたい」、行かない店は「見送る」を押してください`
-              : `${name}さん、行きたい店は右、パスは左へスワイプ`}
-            {sendError && (
-              <span role="alert" className="mt-1 block font-bold text-[#BF3A25]">
-                {senior
-                  ? "送れませんでした。もう一度押してください。"
-                  : "送れませんでした。もう一度スワイプしてください。"}
-              </span>
+    <Furi>
+      <div className={FRAME_CLASS}>
+        {load.kind === "ok" && (
+          <header className="flex shrink-0 flex-col gap-0.5 px-5 pb-2 pt-4">
+            {/* 投票ページからアプリへ戻る道。ログインしていない友達には「開く」として見せる */}
+            {/* アプリの中での切り替え(Link)だと、アプリが ?tab=list を読む前に画面ができてしまう
+                ことがあるので、ページごと開き直す普通のリンクにする */}
+            <a
+              href={account.email ? "/?tab=list" : "/"}
+              className="-ml-1 mb-1 flex h-9 w-fit items-center gap-1 rounded-full px-2 text-xs font-bold text-text-secondary"
+            >
+              {account.email ? "‹ アプリに戻る" : "直観メシを開く ›"}
+            </a>
+            <p className="text-xs font-bold text-[#8F5E10]">
+              🗳 {load.poll.isOpen ? "投票受付中" : "投票は終わりました"}
+            </p>
+            <h1 className="text-2xl font-black text-text-primary"><NoFuri>{load.poll.title}</NoFuri></h1>
+          </header>
+        )}
+  
+        {load.kind !== "ok" && (
+          <Center>
+            {load.kind === "loading" && (
+              <p className="text-sm text-text-secondary">読み込んでいます…</p>
             )}
-          </p>
-          <SwipeTab
-            stores={stores}
-            idx={idx}
-            showTravelTime={false}
-            onAdvance={advance}
-            onLike={(placeId) => answer(placeId, true)}
-            onPass={(placeId) => answer(placeId, false)}
-          />
-        </>
-      )}
-
-      {load.kind === "ok" && step === "sending" && (
-        <Center>
-          <p className="text-sm text-text-secondary">投票を送っています…</p>
-        </Center>
-      )}
-
-      {load.kind === "ok" && step === "results" && (
-        <ResultsView
-          stores={stores}
-          results={results}
-          actions={
-            <>
-              <button
-                type="button"
-                onClick={startOver}
-                className="h-12 w-full rounded-full border border-card-border bg-white text-sm font-bold text-text-primary"
-              >
-                投票し直す
-              </button>
-              {load.poll.isOwner && <EndPollButton busy={busy} onEnd={endPoll} />}
-              {actionError && (
-                <p role="alert" className="text-center text-xs font-bold text-[#BF3A25]">
-                  うまくいきませんでした。もう一度押してください。
-                </p>
-              )}
-            </>
-          }
-        />
-      )}
-
-      {load.kind === "ok" && step === "final" && (
-        <ResultsView
-          stores={stores}
-          results={results}
-          winnerPlaceId={load.poll.winnerPlaceId}
-          header={
-            load.poll.runoffPollId ? (
-              <RunoffLink runoffPollId={load.poll.runoffPollId} />
-            ) : load.poll.winnerPlaceId ? (
-              <WinnerReveal poll={load.poll} stores={stores} />
-            ) : load.poll.tiedPlaceIds ? (
-              <TieChooser
-                poll={load.poll}
-                stores={stores}
-                busy={busy}
-                error={actionError}
-                onChoose={chooseTieBreak}
+            {load.kind === "missing" && (
+              <Message
+                title="投票が見つかりません"
+                body="URLが正しいか、送ってくれた人に確かめてください。"
               />
-            ) : null
-          }
-        />
-      )}
-    </div>
+            )}
+            {load.kind === "error" && (
+              <Message
+                title="投票を読み込めませんでした"
+                body="時間をおいて、もう一度開いてください。"
+              />
+            )}
+            <TopLink />
+          </Center>
+        )}
+  
+        {load.kind === "ok" && step === "checking" && (
+          <Center>
+            <p className="text-sm text-text-secondary">読み込んでいます…</p>
+          </Center>
+        )}
+  
+        {load.kind === "ok" && step === "name" && (
+          <Center>
+            <p className="text-sm text-text-secondary">
+              {senior
+                ? `候補${stores.length}軒を見て、行きたいお店を選んでください。`
+                : `候補${stores.length}軒をスワイプして、行きたいお店を選んでください。`}
+            </p>
+            <label className="flex w-full max-w-[300px] flex-col gap-1.5 text-left">
+              <span className="text-xs font-bold text-text-secondary">あなたの名前</span>
+              <input
+                id="voter-name"
+                value={draftName}
+                maxLength={VOTER_NAME_MAX}
+                onChange={(e) => setDraftName(e.target.value)}
+                onKeyDown={(e) => e.key === "Enter" && confirmName()}
+                placeholder="例：ゆき"
+                className="h-12 rounded-[14px] border border-card-border bg-white px-3 text-base text-text-primary"
+              />
+            </label>
+            <button
+              type="button"
+              onClick={confirmName}
+              disabled={!draftName.trim()}
+              className="h-12 w-full max-w-[300px] rounded-full bg-accent text-sm font-black text-text-primary disabled:opacity-40"
+            >
+              投票をはじめる
+            </button>
+          </Center>
+        )}
+  
+        {load.kind === "ok" && step === "swipe" && (
+          <>
+            <p className="shrink-0 px-5 text-xs text-text-secondary">
+              {senior
+                ? `${name}さん、行きたい店は「食べたい」、行かない店は「見送る」を押してください`
+                : `${name}さん、行きたい店は右、パスは左へスワイプ`}
+              {sendError && (
+                <span role="alert" className="mt-1 block font-bold text-[#BF3A25]">
+                  {senior
+                    ? "送れませんでした。もう一度押してください。"
+                    : "送れませんでした。もう一度スワイプしてください。"}
+                </span>
+              )}
+            </p>
+            <SwipeTab
+              stores={stores}
+              idx={idx}
+              showTravelTime={false}
+              onAdvance={advance}
+              onLike={(placeId) => answer(placeId, true)}
+              onPass={(placeId) => answer(placeId, false)}
+            />
+          </>
+        )}
+  
+        {load.kind === "ok" && step === "sending" && (
+          <Center>
+            <p className="text-sm text-text-secondary">投票を送っています…</p>
+          </Center>
+        )}
+  
+        {load.kind === "ok" && step === "results" && (
+          <ResultsView
+            stores={stores}
+            results={results}
+            actions={
+              <>
+                <button
+                  type="button"
+                  onClick={startOver}
+                  className="h-12 w-full rounded-full border border-card-border bg-white text-sm font-bold text-text-primary"
+                >
+                  投票し直す
+                </button>
+                {load.poll.isOwner && <EndPollButton busy={busy} onEnd={endPoll} />}
+                {actionError && (
+                  <p role="alert" className="text-center text-xs font-bold text-[#BF3A25]">
+                    うまくいきませんでした。もう一度押してください。
+                  </p>
+                )}
+              </>
+            }
+          />
+        )}
+  
+        {load.kind === "ok" && step === "final" && (
+          <ResultsView
+            stores={stores}
+            results={results}
+            winnerPlaceId={load.poll.winnerPlaceId}
+            header={
+              load.poll.runoffPollId ? (
+                <RunoffLink runoffPollId={load.poll.runoffPollId} />
+              ) : load.poll.winnerPlaceId ? (
+                <WinnerReveal poll={load.poll} stores={stores} />
+              ) : load.poll.tiedPlaceIds ? (
+                <TieChooser
+                  poll={load.poll}
+                  stores={stores}
+                  busy={busy}
+                  error={actionError}
+                  onChoose={chooseTieBreak}
+                />
+              ) : null
+            }
+          />
+        )}
+      </div>
+    </Furi>
   );
 }
 
@@ -403,84 +406,92 @@ function ResultsView({
     .sort((a, b) => b.names.length - a.names.length);
 
   return (
-    <div className="flex flex-1 flex-col overflow-hidden">
-      <div className="flex flex-1 flex-col overflow-y-auto">
-        {header}
-        <p className="shrink-0 px-5 pb-3 text-xs text-text-secondary" aria-live="polite">
-          {voters}人が投票{actions ? "・10秒ごとに更新" : ""}
-        </p>
-        <ul className="flex flex-col gap-3 px-5 pb-5">
-          {rows.map(({ store, names }, i) => (
-            <li
-              key={store.placeId}
-              className={`flex flex-col gap-2 rounded-[20px] border bg-white p-3 ${
-                (winnerPlaceId ? store.placeId === winnerPlaceId : i === 0 && names.length > 0)
-                  ? "border-accent"
-                  : "border-card-border"
-              }`}
-            >
-              <div className="flex items-center gap-3">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={store.photoUrl}
-                  alt=""
-                  className="h-14 w-14 shrink-0 rounded-[14px] object-cover"
-                />
-                <div className="flex min-w-0 flex-1 flex-col">
-                  <p className="text-[0.9375rem] font-bold leading-snug text-text-primary">
-                    {store.name}
+    <Furi>
+      <div className="flex flex-1 flex-col overflow-hidden">
+        <div className="flex flex-1 flex-col overflow-y-auto">
+          {header}
+          <p className="shrink-0 px-5 pb-3 text-xs text-text-secondary" aria-live="polite">
+            {voters}人が投票{actions ? "・10秒ごとに更新" : ""}
+          </p>
+          <ul className="flex flex-col gap-3 px-5 pb-5">
+            {rows.map(({ store, names }, i) => (
+              <li
+                key={store.placeId}
+                className={`flex flex-col gap-2 rounded-[20px] border bg-white p-3 ${
+                  (winnerPlaceId ? store.placeId === winnerPlaceId : i === 0 && names.length > 0)
+                    ? "border-accent"
+                    : "border-card-border"
+                }`}
+              >
+                <div className="flex items-center gap-3">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={store.photoUrl}
+                    alt=""
+                    className="h-14 w-14 shrink-0 rounded-[14px] object-cover"
+                  />
+                  <div className="flex min-w-0 flex-1 flex-col">
+                    <p className="text-[0.9375rem] font-bold leading-snug text-text-primary">
+                      <NoFuri>{store.name}</NoFuri>
+                    </p>
+                    <p className="truncate text-xs text-text-secondary"><NoFuri>{store.genre}</NoFuri></p>
+                  </div>
+                  <p className="shrink-0 font-mono text-lg font-black text-text-primary">
+                    {names.length}
+                    <span className="ml-0.5 text-xs font-bold text-text-secondary">票</span>
                   </p>
-                  <p className="truncate text-xs text-text-secondary">{store.genre}</p>
                 </div>
-                <p className="shrink-0 font-mono text-lg font-black text-text-primary">
-                  {names.length}
-                  <span className="ml-0.5 text-xs font-bold text-text-secondary">票</span>
-                </p>
-              </div>
-              <div className="h-2 overflow-hidden rounded-full bg-tab-active" aria-hidden>
-                <div
-                  className="h-full rounded-full bg-accent transition-[width] duration-500"
-                  style={{ width: voters ? `${(names.length / voters) * 100}%` : "0%" }}
-                />
-              </div>
-              {names.length > 0 && (
-                <p className="text-xs text-text-secondary">{names.join("・")}</p>
-              )}
-            </li>
-          ))}
-        </ul>
-      </div>
-      {actions && (
-        <div className="flex shrink-0 flex-col gap-2 border-t border-card-border bg-app px-5 py-3">
-          {actions}
+                <div className="h-2 overflow-hidden rounded-full bg-tab-active" aria-hidden>
+                  <div
+                    className="h-full rounded-full bg-accent transition-[width] duration-500"
+                    style={{ width: voters ? `${(names.length / voters) * 100}%` : "0%" }}
+                  />
+                </div>
+                {names.length > 0 && (
+                  <p className="text-xs text-text-secondary">{names.join("・")}</p>
+                )}
+              </li>
+            ))}
+          </ul>
         </div>
-      )}
-    </div>
+        {actions && (
+          <div className="flex shrink-0 flex-col gap-2 border-t border-card-border bg-app px-5 py-3">
+            {actions}
+          </div>
+        )}
+      </div>
+    </Furi>
   );
 }
 
 function Center({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex flex-1 flex-col items-center justify-center gap-3 px-8 text-center">
-      {children}
-    </div>
+    <Furi>
+      <div className="flex flex-1 flex-col items-center justify-center gap-3 px-8 text-center">
+        {children}
+      </div>
+    </Furi>
   );
 }
 
 function Message({ title, body }: { title: string; body: string }) {
   return (
-    <>
-      <h2 className="text-lg font-bold text-text-primary">{title}</h2>
-      <p className="text-sm text-text-secondary">{body}</p>
-    </>
+    <Furi>
+      <>
+        <h2 className="text-lg font-bold text-text-primary">{title}</h2>
+        <p className="text-sm text-text-secondary">{body}</p>
+      </>
+    </Furi>
   );
 }
 
 function TopLink() {
   return (
-    <Link href="/" className="mt-4 text-sm font-bold text-text-secondary underline">
-      直観メシのトップへ
-    </Link>
+    <Furi>
+      <Link href="/" className="mt-4 text-sm font-bold text-text-secondary underline">
+        直観メシのトップへ
+      </Link>
+    </Furi>
   );
 }
 
@@ -489,32 +500,36 @@ function EndPollButton({ busy, onEnd }: { busy: boolean; onEnd: () => void }) {
   const [confirming, setConfirming] = useState(false);
   if (!confirming) {
     return (
-      <button
-        type="button"
-        onClick={() => setConfirming(true)}
-        className="h-12 w-full rounded-full bg-text-primary text-sm font-black text-white"
-      >
-        投票を終わって1軒に決める
-      </button>
+      <Furi>
+        <button
+          type="button"
+          onClick={() => setConfirming(true)}
+          className="h-12 w-full rounded-full bg-text-primary text-sm font-black text-white"
+        >
+          投票を終わって1軒に決める
+        </button>
+      </Furi>
     );
   }
   return (
-    <div className="flex gap-2">
-      <button
-        type="button"
-        onClick={() => setConfirming(false)}
-        className="h-12 flex-1 rounded-full border border-card-border bg-white text-sm font-bold text-text-secondary"
-      >
-        やめる
-      </button>
-      <button
-        type="button"
-        disabled={busy}
-        onClick={onEnd}
-        className="h-12 flex-[2] rounded-full bg-[#BF3A25] text-sm font-black text-white disabled:opacity-40"
-      >
-        {busy ? "決めています…" : "本当に終わる"}
-      </button>
-    </div>
+    <Furi>
+      <div className="flex gap-2">
+        <button
+          type="button"
+          onClick={() => setConfirming(false)}
+          className="h-12 flex-1 rounded-full border border-card-border bg-white text-sm font-bold text-text-secondary"
+        >
+          やめる
+        </button>
+        <button
+          type="button"
+          disabled={busy}
+          onClick={onEnd}
+          className="h-12 flex-[2] rounded-full bg-[#BF3A25] text-sm font-black text-white disabled:opacity-40"
+        >
+          {busy ? "決めています…" : "本当に終わる"}
+        </button>
+      </div>
+    </Furi>
   );
 }

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Store } from "@/types/store";
 import { MAX_PHOTOS } from "./StoreCard";
+import { Furi, NoFuri } from "@/components/Furi";
 
 interface PhotoViewerProps {
   store: Pick<Store, "name" | "photos" | "photoUrl" | "photoAttribution">;
@@ -41,96 +42,98 @@ export function PhotoViewer({ store, onClose }: PhotoViewerProps) {
   }, [onClose]);
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label={`${store.name}の写真`}
-      className="fixed inset-0 z-50 flex justify-center bg-black"
-    >
-      <div className="flex h-full w-full max-w-[402px] flex-col">
-        <div className="flex shrink-0 flex-col gap-2 px-4 pb-2 pt-[max(0.75rem,env(safe-area-inset-top))]">
-          <div className="flex items-center justify-between">
-            <button
-              ref={closeRef}
-              type="button"
-              onClick={onClose}
-              className="min-h-11 shrink-0 whitespace-nowrap rounded-full bg-white/15 px-4 text-sm font-bold text-white"
-            >
-              ✕ 閉じる
-            </button>
+    <Furi>
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={`${store.name}の写真`}
+        className="fixed inset-0 z-50 flex justify-center bg-black"
+      >
+        <div className="flex h-full w-full max-w-[402px] flex-col">
+          <div className="flex shrink-0 flex-col gap-2 px-4 pb-2 pt-[max(0.75rem,env(safe-area-inset-top))]">
+            <div className="flex items-center justify-between">
+              <button
+                ref={closeRef}
+                type="button"
+                onClick={onClose}
+                className="min-h-11 shrink-0 whitespace-nowrap rounded-full bg-white/15 px-4 text-sm font-bold text-white"
+              >
+                ✕ 閉じる
+              </button>
+              {photos.length > 1 && (
+                <span className="font-mono text-sm text-white/80">
+                  {wanted + 1} / {photos.length}
+                </span>
+              )}
+            </div>
             {photos.length > 1 && (
-              <span className="font-mono text-sm text-white/80">
-                {wanted + 1} / {photos.length}
-              </span>
+              <div className="flex gap-1.5" aria-hidden="true">
+                {photos.map((p, i) => (
+                  <span
+                    key={p.url}
+                    className={`h-[4px] flex-1 rounded-full ${i === wanted ? "bg-white" : "bg-white/35"}`}
+                  />
+                ))}
+              </div>
             )}
           </div>
-          {photos.length > 1 && (
-            <div className="flex gap-1.5" aria-hidden="true">
-              {photos.map((p, i) => (
-                <span
-                  key={p.url}
-                  className={`h-[4px] flex-1 rounded-full ${i === wanted ? "bg-white" : "bg-white/35"}`}
+  
+          <div className="relative min-h-0 flex-1">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={photos[shown].url}
+              alt={store.name}
+              className="absolute inset-0 h-full w-full object-contain"
+              draggable={false}
+            />
+            {loading && (
+              <>
+                {/* 見えないところで次の写真を読み込み、終わったら差し替える */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  key={photos[wanted].url}
+                  src={photos[wanted].url}
+                  alt=""
+                  className="hidden"
+                  onLoad={() => setShown(wanted)}
+                  onError={() => setWanted(shown)}
                 />
-              ))}
-            </div>
-          )}
-        </div>
-
-        <div className="relative min-h-0 flex-1">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={photos[shown].url}
-            alt={store.name}
-            className="absolute inset-0 h-full w-full object-contain"
-            draggable={false}
-          />
-          {loading && (
-            <>
-              {/* 見えないところで次の写真を読み込み、終わったら差し替える */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                key={photos[wanted].url}
-                src={photos[wanted].url}
-                alt=""
-                className="hidden"
-                onLoad={() => setShown(wanted)}
-                onError={() => setWanted(shown)}
-              />
-              <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                <span
-                  role="status"
-                  aria-label="写真を読み込み中"
-                  className="h-10 w-10 animate-spin rounded-full border-4 border-white/30 border-t-white motion-reduce:animate-none"
+                <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+                  <span
+                    role="status"
+                    aria-label="写真を読み込み中"
+                    className="h-10 w-10 animate-spin rounded-full border-4 border-white/30 border-t-white motion-reduce:animate-none"
+                  />
+                </div>
+              </>
+            )}
+            {/* 左半分タップで前、右半分タップで次の写真(スワイプのカードと同じ操作) */}
+            {photos.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  aria-label="前の写真"
+                  disabled={wanted === 0}
+                  onClick={() => flip(-1)}
+                  className="absolute inset-y-0 left-0 w-1/2"
                 />
-              </div>
-            </>
-          )}
-          {/* 左半分タップで前、右半分タップで次の写真(スワイプのカードと同じ操作) */}
-          {photos.length > 1 && (
-            <>
-              <button
-                type="button"
-                aria-label="前の写真"
-                disabled={wanted === 0}
-                onClick={() => flip(-1)}
-                className="absolute inset-y-0 left-0 w-1/2"
-              />
-              <button
-                type="button"
-                aria-label="次の写真"
-                disabled={wanted === photos.length - 1}
-                onClick={() => flip(1)}
-                className="absolute inset-y-0 right-0 w-1/2"
-              />
-            </>
-          )}
-        </div>
-
-        <div className="shrink-0 px-4 pb-[max(2rem,env(safe-area-inset-bottom))] pt-3">
-          <p className="text-base font-bold leading-snug text-white">{store.name}</p>
-          <p className="mt-1 text-xs text-white/60">写真: {photos[shown].attribution}</p>
+                <button
+                  type="button"
+                  aria-label="次の写真"
+                  disabled={wanted === photos.length - 1}
+                  onClick={() => flip(1)}
+                  className="absolute inset-y-0 right-0 w-1/2"
+                />
+              </>
+            )}
+          </div>
+  
+          <div className="shrink-0 px-4 pb-[max(2rem,env(safe-area-inset-bottom))] pt-3">
+            <p className="text-base font-bold leading-snug text-white"><NoFuri>{store.name}</NoFuri></p>
+            <p className="mt-1 text-xs text-white/60">写真: <NoFuri>{photos[shown].attribution}</NoFuri></p>
+          </div>
         </div>
       </div>
-    </div>
+    </Furi>
   );
 }

@@ -1,4 +1,5 @@
 import type { Store } from "@/types/store";
+import { Furi } from "@/components/Furi";
 
 /** List thumbnail with the photo credit Google's terms require, tiny, right under it. */
 export function StoreThumb({
@@ -25,23 +26,25 @@ export function StoreThumb({
     />
   );
   return (
-    <div className="flex shrink-0 flex-col gap-0.5" style={{ width: size }}>
-      {onOpen ? (
-        <button
-          type="button"
-          onClick={onOpen}
-          aria-label={`${store.name}の写真を大きく見る`}
-          className="block"
-          style={{ borderRadius: radius }}
-        >
-          {img}
-        </button>
-      ) : (
-        img
-      )}
-      <p className="truncate text-xs leading-tight text-text-tertiary">
-        写真: {store.photoAttribution}
-      </p>
-    </div>
+    <Furi>
+      <div className="flex shrink-0 flex-col gap-0.5" style={{ width: size }}>
+        {onOpen ? (
+          <button
+            type="button"
+            onClick={onOpen}
+            aria-label={`${store.name}の写真を大きく見る`}
+            className="block"
+            style={{ borderRadius: radius }}
+          >
+            {img}
+          </button>
+        ) : (
+          img
+        )}
+        <p className="truncate text-xs leading-tight text-text-tertiary">
+          写真: {store.photoAttribution}
+        </p>
+      </div>
+    </Furi>
   );
 }

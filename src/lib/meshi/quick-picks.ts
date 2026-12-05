@@ -4,7 +4,15 @@
  * ボタンはここに1つずつ足していく。
  */
 
-export type QuickPickId = "morning" | "lunch" | "date" | "drinking" | "cafe" | "local" | "chain";
+export type QuickPickId =
+  | "morning"
+  | "lunch"
+  | "date"
+  | "drinking"
+  | "cafe"
+  | "local"
+  | "chain"
+  | "family";
 /** AI 判定ボタンのタグ(タグごとの設定は @/lib/meshi/rank-tags。サーバー側だけで使う) */
 export type AiRankTagId = "drinking";
 
@@ -132,7 +140,16 @@ export interface ChainPick extends QuickPickBase {
   description: string;
 }
 
-export type QuickPick = MealPick | AiPick | TypesPick | LocalPick | ChainPick;
+/**
+ * 家族: 家族連れ(小学生以下の子ども連れ)で行きやすい店を、AI の判定で選ぶ。
+ * 判定はこどもモードと共通(/api/stores/family。どの店を出すかは @/lib/meshi/family-deck)。
+ */
+export interface FamilyPick extends QuickPickBase {
+  kind: "family";
+  description: string;
+}
+
+export type QuickPick = MealPick | AiPick | TypesPick | LocalPick | ChainPick | FamilyPick;
 
 const h = (hour: number, minute = 0) => hour * 60 + minute;
 
@@ -318,6 +335,15 @@ export const QUICK_PICKS: Record<QuickPickId, QuickPick> = {
     usableFrom: 0,
     usableUntil: h(24),
   },
+  family: {
+    kind: "family",
+    id: "family",
+    label: "家族",
+    emoji: "👨‍👩‍👧",
+    description: "子ども連れの家族で行きやすいお店を、口コミなどから AI が選んで表示します",
+    usableFrom: 0,
+    usableUntil: h(24),
+  },
   drinking: {
     // 12/3 に AI の判定をやめ、種類とチェーン店リストで選ぶ方式にした(試し)。
     // AI の判定に戻すときは kind: "ai", rankTag: "drinking" に戻す(設定は @/lib/meshi/rank-tags/drinking)
@@ -388,6 +414,7 @@ export const DEFAULT_QUICK_PICKS: QuickPickId[] = [
   "drinking",
   "cafe",
   "local",
+  "family",
 ];
 
 /** 「営業中の◯◯が見つかりませんでした」などに使う、ボタンで探したお店の呼び方。 */
@@ -396,6 +423,7 @@ export function quickPickStoresNoun(pick: QuickPick): string {
   if (pick.kind === "types") return pick.noun;
   if (pick.kind === "local") return "地元の名物のお店";
   if (pick.kind === "chain") return "チェーン店";
+  if (pick.kind === "family") return "家族で行きやすいお店";
   return `${pick.label}をやっているお店`;
 }
 

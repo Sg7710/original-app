@@ -8,6 +8,7 @@ import {
   usableLabel,
   type QuickPickId,
 } from "@/lib/meshi/quick-picks";
+import { Furi } from "@/components/Furi";
 
 interface QuickPickBarProps {
   /** 設定でオンにしたボタン(この順に並べる。モーニング・ランチは時間内なら左端、時間外なら右端) */
@@ -68,59 +69,61 @@ export function QuickPickBar({
   ];
 
   return (
-    <div className="shrink-0">
-      <div
-        className="flex gap-2 overflow-x-auto px-5 pb-1 pt-2 [scrollbar-width:none]"
-        role="group"
-        aria-label="条件のボタン"
-      >
-        {ordered.map((id) => {
-          const pick = QUICK_PICKS[id];
-          const active = activeId === id;
-          const loading = loadingId === id;
-          const usable = isQuickPickUsable(pick, now);
-          return (
-            <button
-              key={id}
-              type="button"
-              aria-pressed={active}
-              disabled={loadingId !== null}
-              onClick={() => {
-                if (active) return onClear();
-                if (!usable) {
-                  setNotice(`${pick.label}は ${usableLabel(pick)} に使えます`);
-                  return;
-                }
-                setNotice(null);
-                onPick(id);
-              }}
-              className={`flex h-9 shrink-0 items-center gap-1 rounded-full px-3.5 text-xs font-bold ${
-                active
-                  ? "bg-text-primary text-white"
-                  : usable
-                    ? "border border-card-border bg-white text-text-primary"
-                    : "border border-card-border bg-white text-text-primary opacity-40"
-              } disabled:cursor-wait`}
-            >
-              <span aria-hidden>{pick.emoji}</span>
-              {loading ? "探しています…" : pick.label}
-              {active && (
-                <span aria-label="やめる" className="ml-0.5">
-                  ✕
-                </span>
-              )}
-            </button>
-          );
-        })}
-      </div>
-      {(notice || error) && (
-        <p
-          role={error && !notice ? "alert" : "status"}
-          className={`px-5 pt-1 text-xs font-bold ${notice ? "text-text-secondary" : "text-[#BF3A25]"}`}
+    <Furi>
+      <div className="shrink-0">
+        <div
+          className="flex gap-2 overflow-x-auto px-5 pb-1 pt-2 [scrollbar-width:none]"
+          role="group"
+          aria-label="条件のボタン"
         >
-          {notice ?? error}
-        </p>
-      )}
-    </div>
+          {ordered.map((id) => {
+            const pick = QUICK_PICKS[id];
+            const active = activeId === id;
+            const loading = loadingId === id;
+            const usable = isQuickPickUsable(pick, now);
+            return (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={active}
+                disabled={loadingId !== null}
+                onClick={() => {
+                  if (active) return onClear();
+                  if (!usable) {
+                    setNotice(`${pick.label}は ${usableLabel(pick)} に使えます`);
+                    return;
+                  }
+                  setNotice(null);
+                  onPick(id);
+                }}
+                className={`flex h-9 shrink-0 items-center gap-1 rounded-full px-3.5 text-xs font-bold ${
+                  active
+                    ? "bg-text-primary text-white"
+                    : usable
+                      ? "border border-card-border bg-white text-text-primary"
+                      : "border border-card-border bg-white text-text-primary opacity-40"
+                } disabled:cursor-wait`}
+              >
+                <span aria-hidden>{pick.emoji}</span>
+                {loading ? "探しています…" : pick.label}
+                {active && (
+                  <span aria-label="やめる" className="ml-0.5">
+                    ✕
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+        {(notice || error) && (
+          <p
+            role={error && !notice ? "alert" : "status"}
+            className={`px-5 pt-1 text-xs font-bold ${notice ? "text-text-secondary" : "text-[#BF3A25]"}`}
+          >
+            {notice ?? error}
+          </p>
+        )}
+      </div>
+    </Furi>
   );
 }

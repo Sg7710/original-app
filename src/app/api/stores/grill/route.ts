@@ -3,6 +3,7 @@ import {
   opensAtFor,
   searchNearbyRestaurants,
   searchOpenRestaurantsByText,
+  TAG_FIELDS,
   type RawPlace,
 } from "@/lib/google/places";
 import { buildStores } from "@/lib/google/build-stores";
@@ -77,11 +78,13 @@ export async function POST(request: Request) {
             radius,
             undefined,
             keyword,
-            mustHave ? ["reviews"] : [],
+            TAG_FIELDS,
           ).then((r) => r.places)
         : Promise.resolve([]),
       types.length > 0 && !mustHave
-        ? searchNearbyRestaurants(lat, lng, radius, types.slice(0, 50)).then((r) => r.places)
+        ? searchNearbyRestaurants(lat, lng, radius, types.slice(0, 50), TAG_FIELDS).then(
+            (r) => r.places,
+          )
         : Promise.resolve([]),
     ]);
     // 言葉で探した店は、Google マップと同じく言葉の近さで選ばれるので、気分と違う種類も

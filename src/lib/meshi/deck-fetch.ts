@@ -5,6 +5,7 @@ import type { GrillConditions } from "@/lib/meshi/grill";
 import type { QuickPickId } from "@/lib/meshi/quick-picks";
 import type { Reach } from "@/lib/meshi/reach";
 import type { Store } from "@/types/store";
+import { familyDeck } from "@/lib/meshi/family-deck";
 
 // Grill me・上のボタンのお店をサーバーに探してもらう(ブラウザだけで使う)。
 // サーバーが出した本当の移動時間は、カードの表示用に覚えておく。
@@ -46,7 +47,8 @@ export async function fetchGrillStores(
  */
 const REUSED_PICKS: QuickPickId[] = ["local", "chain"];
 // v2: v1 は0件・地域が分からなかった結果も覚えていて、押しても探し直さなかったので捨てる
-const PICK_CACHE_KEY = "meshi:quickPick:v2";
+// v3: ひとことタグの材料(tagInput・cashOnly)を追加。v2 の結果にはないので捨てる
+const PICK_CACHE_KEY = "meshi:quickPick:v3";
 const PICK_CACHE_TTL_MS = 30 * 60 * 1000;
 
 interface PickCacheEntry {
@@ -56,7 +58,7 @@ interface PickCacheEntry {
   result: { stores: Store[]; reach: Reach; emptyMessage?: string };
 }
 
-function pickCacheKey(id: QuickPickId, reach: Reach) {
+function pickCacheKey(id: QuickPickId | "familyJudge", reach: Reach) {
   return `${id}:${reach.mode}:${reach.minutes}`;
 }
 
@@ -68,7 +70,11 @@ function readPickCache(): Record<string, PickCacheEntry> {
   }
 }
 
-function findPickCache(coords: { lat: number; lng: number }, id: QuickPickId, reach: Reach) {
+function findPickCache(
+  coords: { lat: number; lng: number },
+  id: QuickPickId | "familyJudge",
+  reach: Reach,
+) {
   const hit = readPickCache()[pickCacheKey(id, reach)];
   if (!hit || Date.now() - hit.savedAt > PICK_CACHE_TTL_MS) return null;
   if (straightDistance(hit, coords) >= MOVE_THRESHOLD_M) return null;
@@ -79,7 +85,7 @@ function findPickCache(coords: { lat: number; lng: number }, id: QuickPickId, re
 
 function savePickCache(
   coords: { lat: number; lng: number },
-  id: QuickPickId,
+  id: QuickPickId | "familyJudge",
   reach: Reach,
   result: { stores: Store[]; reach: Reach; emptyMessage?: string },
 ) {
@@ -96,15 +102,53 @@ function savePickCache(
   }
 }
 
+/**
+ * 家族・こどもの判定つきのお店(/api/stores/family)。家族ボタンとこどもモードで同じ結果を使う
+ * (AI の判定は1回)。30分・ほぼ同じ場所・同じ範囲なら、覚えている結果を使い回す。
+ * どの店を出すかは呼ぶ側で決める(@/lib/meshi/family-deck の familyDeck・kidsDeck)。
+ * 判定に失敗したときは stores が空で、emptyMessage に「判定に失敗しました」が入る(覚えない)。
+ */
+export async function fetchFamilyJudged(
+  coords: { lat: number; lng: number },
+  reach: Reach,
+  fresh = false,
+): Promise<{ stores: Store[]; reach: Reach; emptyMessage?: string }> {
+  const cached = fresh ? null : findPickCache(coords, "familyJudge", reach);
+  if (cached) {
+    seedTravelMinutes(coords, cached.reach.mode, cached.stores);
+    return cached;
+  }
+  const res = await fetch("/api/stores/family", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ lat: coords.lat, lng: coords.lng, mode: reach.mode, minutes: reach.minutes }),
+  });
+  if (!res.ok) throw new Error(String(res.status));
+  const data = (await res.json()) as { stores: Store[]; reach: Reach; emptyMessage?: string };
+  seedTravelMinutes(coords, reach.mode, data.stores);
+  if (data.stores.length > 0 && !data.emptyMessage) {
+    savePickCache(coords, "familyJudge", reach, data);
+  }
+  return data;
+}
+
 export async function fetchQuickPickStores(
   coords: { lat: number; lng: number },
   id: QuickPickId,
   reach: Reach,
   /** true なら覚えている結果を使わずに、必ずサーバーに聞く(「もう一度探す」) */
   fresh = false,
+  /** こどもモード: どのボタンでも、お酒がメインの店を出さない */
+  kids = false,
 ): Promise<{ stores: Store[]; reach: Reach; emptyMessage?: string }> {
+  if (id === "family") {
+    const judged = await fetchFamilyJudged(coords, reach, fresh);
+    return { ...judged, stores: familyDeck(judged.stores) };
+  }
+  // こどもモードの結果は、ふつうの結果と分けて覚える
+  const cacheId = (kids ? `${id}:kids` : id) as QuickPickId;
   const reuse = REUSED_PICKS.includes(id);
-  const cached = reuse && !fresh ? findPickCache(coords, id, reach) : null;
+  const cached = reuse && !fresh ? findPickCache(coords, cacheId, reach) : null;
   if (cached) {
     seedTravelMinutes(coords, cached.reach.mode, cached.stores);
     return cached;
@@ -118,12 +162,13 @@ export async function fetchQuickPickStores(
       mode: reach.mode,
       minutes: reach.minutes,
       id,
+      kids,
     }),
   });
   if (!res.ok) throw new Error(String(res.status));
   const data = (await res.json()) as { stores: Store[]; reach: Reach; emptyMessage?: string };
   seedTravelMinutes(coords, reach.mode, data.stores);
   // 0件・地域が分からなかった結果は覚えない(もう一度押したときに、ちゃんと探し直すため)
-  if (reuse && data.stores.length > 0 && !data.emptyMessage) savePickCache(coords, id, reach, data);
+  if (reuse && data.stores.length > 0 && !data.emptyMessage) savePickCache(coords, cacheId, reach, data);
   return data;
 }

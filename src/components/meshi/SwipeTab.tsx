@@ -5,6 +5,7 @@ import type { Store } from "@/types/store";
 import { StoreCard, type StoreCardHandle } from "./StoreCard";
 import { useSeniorMode } from "@/hooks/useDisplayMode";
 import { useSeniorWords } from "@/hooks/useDisplayMode";
+import { Furi } from "@/components/Furi";
 
 interface SwipeTabProps {
   stores: Store[];
@@ -17,6 +18,8 @@ interface SwipeTabProps {
   showTravelTime?: boolean;
   /** 一番上のカードの写真がめくられたとき */
   onPhotoFlip?: () => void;
+  /** お店ごとのひとことタグ(ないときは出さない。投票ページなど) */
+  oneLinersFor?: (store: Store) => { good: string[]; caution: string | null };
 }
 
 export function SwipeTab({
@@ -28,6 +31,7 @@ export function SwipeTab({
   onPass,
   showTravelTime = true,
   onPhotoFlip,
+  oneLinersFor,
 }: SwipeTabProps) {
   const w = useSeniorWords();
   // シニアモードでは「パス」を「見送る」と呼ぶ
@@ -61,53 +65,58 @@ export function SwipeTab({
 
   if (stack.length === 0) {
     return (
-      <div className="flex flex-1 flex-col items-center justify-center gap-2 px-8 text-center">
-        {liveRegion}
-        <p className="text-sm text-text-secondary">読み込み中…</p>
-      </div>
+      <Furi>
+        <div className="flex flex-1 flex-col items-center justify-center gap-2 px-8 text-center">
+          {liveRegion}
+          <p className="text-sm text-text-secondary">読み込み中…</p>
+        </div>
+      </Furi>
     );
   }
 
   return (
-    <div className="flex flex-1 flex-col px-5 pt-4">
-      {liveRegion}
-      {/* カードを投げたとき、この枠の外まで切れずに飛んでいけるよう overflow は見せる */}
-      <div className="relative flex-1">
-        {stack.map((store, i) => (
-          <StoreCard
-            key={store.placeId}
-            ref={i === 0 ? topRef : undefined}
-            store={store}
-            position={i}
-            isRelapse={isRelapse}
-            onCommit={handleCommit}
-            onAdvance={onAdvance}
-            showTravelTime={showTravelTime}
-            onPhotoFlip={i === 0 ? onPhotoFlip : undefined}
-          />
-        ))}
+    <Furi>
+      <div className="flex flex-1 flex-col px-5 pt-4">
+        {liveRegion}
+        {/* カードを投げたとき、この枠の外まで切れずに飛んでいけるよう overflow は見せる */}
+        <div className="relative flex-1">
+          {stack.map((store, i) => (
+            <StoreCard
+              key={store.placeId}
+              ref={i === 0 ? topRef : undefined}
+              store={store}
+              position={i}
+              isRelapse={isRelapse}
+              onCommit={handleCommit}
+              onAdvance={onAdvance}
+              showTravelTime={showTravelTime}
+              onPhotoFlip={i === 0 ? onPhotoFlip : undefined}
+              oneLiners={oneLinersFor?.(store)}
+            />
+          ))}
+        </div>
+        <div className="flex items-center justify-center gap-4 py-5">
+          <button
+            type="button"
+            aria-label={senior ? "見送る" : "パスする"}
+            onClick={() => topRef.current?.commit("pass")}
+            className="flex min-h-[min(3.875rem,64px)] flex-1 items-center justify-center gap-2 rounded-full border border-card-border bg-white text-base font-bold text-text-secondary shadow-card"
+          >
+            {senior ? "❌ 見送る" : "❌ パス"}
+          </button>
+          <button
+            type="button"
+            aria-label="食べたいリストに追加"
+            onClick={() => topRef.current?.commit("like")}
+            className="flex min-h-[min(3.875rem,64px)] flex-1 items-center justify-center gap-2 rounded-full bg-accent text-base font-bold text-text-primary shadow-card"
+          >
+            👍 食べたい
+          </button>
+        </div>
+        <p className="pb-4 text-center font-mono text-xs text-text-tertiary">
+          {current}/{total}
+        </p>
       </div>
-      <div className="flex items-center justify-center gap-4 py-5">
-        <button
-          type="button"
-          aria-label={senior ? "見送る" : "パスする"}
-          onClick={() => topRef.current?.commit("pass")}
-          className="flex min-h-[min(3.875rem,64px)] flex-1 items-center justify-center gap-2 rounded-full border border-card-border bg-white text-base font-bold text-text-secondary shadow-card"
-        >
-          {senior ? "❌ 見送る" : "❌ パス"}
-        </button>
-        <button
-          type="button"
-          aria-label="食べたいリストに追加"
-          onClick={() => topRef.current?.commit("like")}
-          className="flex min-h-[min(3.875rem,64px)] flex-1 items-center justify-center gap-2 rounded-full bg-accent text-base font-bold text-text-primary shadow-card"
-        >
-          👍 食べたい
-        </button>
-      </div>
-      <p className="pb-4 text-center font-mono text-xs text-text-tertiary">
-        {current}/{total}
-      </p>
-    </div>
+    </Furi>
   );
 }

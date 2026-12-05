@@ -8,6 +8,8 @@ export interface Store {
   placeId: string;
   name: string;
   genre: string;
+  /** Google の「主な種類」(例: "ramen_restaurant")。こどもモードでお酒の店を外すのに使う */
+  primaryType?: string;
   /** Display label: "¥1,000〜2,000" when Google has a price range, else "¥"–"¥¥¥", else null. */
   price: string | null;
   /**
@@ -44,4 +46,53 @@ export interface Store {
    * (同じ計算を二重に払わないため)。探したあとで移動手段を変えたら使わない。
    */
   travelMinutes?: number;
+  /**
+   * 家族・こどもの AI 判定の結果(家族ボタンとこどもモードで共通。@/lib/meshi/family-rank)。
+   * 家族ボタンは familyScore 順、こどもモードは kidsScore 順に並べる。
+   */
+  family?: FamilyJudge;
+  /** ひとことタグの材料(@/lib/meshi/store-tags) */
+  tagInput?: StoreTagInput;
+  /** 現金のみの店(Google の paymentOptions.acceptsCashOnly。AI は使わない) */
+  cashOnly?: boolean;
+}
+
+export interface FamilyJudge {
+  /** 親目線: 家族連れで行きやすいか(0〜100) */
+  familyScore: number;
+  /** 子ども目線: 子どもが喜びそうか(0〜100) */
+  kidsScore: number;
+  familyExcluded: boolean;
+  kidsExcluded: boolean;
+}
+
+/**
+ * ひとことタグの材料(お店を探したときに一緒に取った口コミなど)。サーバーが入れ、画面は
+ * /api/stores/tags に送り返すだけ(表示しない)。口コミも説明もない店には入らない。
+ */
+export interface StoreTagInput {
+  primaryType: string | null;
+  editorialSummary: string | null;
+  /** Google が口コミ全体を AI でまとめた文章(口コミ5件より多くの口コミがもとになっている) */
+  reviewSummary: string | null;
+  /** 口コミの本文(最大5件) */
+  reviews: string[];
+  servesBeer: boolean | null;
+  servesWine: boolean | null;
+  servesDessert: boolean | null;
+  menuForChildren: boolean | null;
+  goodForGroups: boolean | null;
+  reservable: boolean | null;
+}
+
+/** AI と名物の照合で作った、ひとことタグ(表示のしかたは @/lib/meshi/store-tags の displayTags) */
+export interface StoreTags {
+  /** 名物・売り(1つまで) */
+  specialty: string | null;
+  /** 体験(最大2つ) */
+  experience: string[];
+  /** 雰囲気・席(最大2つ) */
+  atmosphere: string[];
+  /** 注意(「行列あり」。最大1つ) */
+  caution: string[];
 }

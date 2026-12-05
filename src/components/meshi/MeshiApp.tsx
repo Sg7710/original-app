@@ -8,6 +8,9 @@ import { setTravelOrigin } from "@/hooks/useTravelTime";
 import { useOnboarding } from "@/hooks/useOnboarding";
 import { usePassHistory } from "@/hooks/usePassHistory";
 import { useStores } from "@/hooks/useStores";
+import { useKidsStores } from "@/hooks/useKidsStores";
+import { useStoreTags } from "@/hooks/useStoreTags";
+import { displayTags, type TagOrder } from "@/lib/meshi/store-tags";
 import { useAccount } from "@/hooks/useAccount";
 import { nextMinutes, reachLabel, type Reach, type TravelMinutes } from "@/lib/meshi/reach";
 import { orderForDeck } from "@/lib/meshi/derived";
@@ -27,10 +30,11 @@ import { EMPTY_GRILL_CHAT, GrillTab, type GrillChat } from "./GrillTab";
 import type { GrillConditions } from "@/lib/meshi/grill";
 import { QUICK_PICKS, quickPickStoresNoun, type QuickPickId } from "@/lib/meshi/quick-picks";
 import { closedHoursReason } from "@/lib/meshi/empty-reason";
-import { SENIOR_QUICK_PICKS } from "@/lib/meshi/display";
+import { quickPicksForMode } from "@/lib/meshi/display";
 import { useSeniorWords } from "@/hooks/useDisplayMode";
 import { fetchGrillStores, fetchQuickPickStores } from "@/lib/meshi/deck-fetch";
 import { QuickPickBar } from "./QuickPickBar";
+import { Furi } from "@/components/Furi";
 
 type Stage = "location" | "choice" | "app";
 // lap1 = 1周目(全件ランダム順)、confirm = 「もう一度見ますか」、
@@ -80,31 +84,33 @@ function CenteredMessage({
   footer?: React.ReactNode;
 }) {
   return (
-    <div className={FRAME_CLASS}>
-      <div className="flex flex-1 flex-col items-center justify-center gap-2 px-8 text-center">
-        <h2 className="text-lg font-bold text-text-primary">{title}</h2>
-        {body && <p className="text-sm text-text-secondary">{body}</p>}
-        {actionLabel && onAction && (
-          <button
-            type="button"
-            onClick={onAction}
-            className="mt-4 h-12 rounded-full bg-accent px-6 text-sm font-bold text-text-primary"
-          >
-            {actionLabel}
-          </button>
-        )}
-        {secondaryLabel && onSecondary && (
-          <button
-            type="button"
-            onClick={onSecondary}
-            className="h-12 rounded-full border border-card-border px-6 text-sm font-bold text-text-primary"
-          >
-            {secondaryLabel}
-          </button>
-        )}
+    <Furi>
+      <div className={FRAME_CLASS}>
+        <div className="flex flex-1 flex-col items-center justify-center gap-2 px-8 text-center">
+          <h2 className="text-lg font-bold text-text-primary">{title}</h2>
+          {body && <p className="text-sm text-text-secondary">{body}</p>}
+          {actionLabel && onAction && (
+            <button
+              type="button"
+              onClick={onAction}
+              className="mt-4 h-12 rounded-full bg-accent px-6 text-sm font-bold text-text-primary"
+            >
+              {actionLabel}
+            </button>
+          )}
+          {secondaryLabel && onSecondary && (
+            <button
+              type="button"
+              onClick={onSecondary}
+              className="h-12 rounded-full border border-card-border px-6 text-sm font-bold text-text-primary"
+            >
+              {secondaryLabel}
+            </button>
+          )}
+        </div>
+        {footer}
       </div>
-      {footer}
-    </div>
+    </Furi>
   );
 }
 
@@ -168,7 +174,12 @@ export function MeshiApp() {
     setTravelOrigin(searchCoords);
   }, [searchCoords]);
   // 保存済みの設定を読み終えるまで検索しない(既定値で1回、設定値でもう1回、と二重に払わないため)。
-  const search = useStores(searchCoords, account.loaded ? reach : null);
+  // こどもモードは、さがす画面の山を「家族・こどもの AI 判定」の子ども向きの店にする
+  // (使わない方は探さない = お金がかからない)
+  const kids = account.settings.displayMode === "kids";
+  const normalSearch = useStores(kids ? null : searchCoords, account.loaded ? reach : null);
+  const kidsSearch = useKidsStores(kids ? searchCoords : null, account.loaded ? reach : null);
+  const search = kids ? kidsSearch : normalSearch;
   const deckStores = grill ? grill.stores : search.stores;
   // 「もっとお店を見てみよう」で延ばす次の時間(徒歩10分 → 15分)
   const nextReachMinutes = nextMinutes(reach);
@@ -218,7 +229,7 @@ export function MeshiApp() {
 
   // 条件(距離・予算)や探す場所が変わったら、スワイプ済みの店を除いて山を作り直す。
   const placeKey = searchCoords ? `${searchCoords.lat},${searchCoords.lng}` : "";
-  const conditionKey = `${reach.mode}${reach.minutes}:${maxPriceTier}:${kindsKey}:${placeKey}:${grill?.id ?? ""}`;
+  const conditionKey = `${reach.mode}${reach.minutes}:${maxPriceTier}:${kindsKey}:${placeKey}:${grill?.id ?? ""}:${kids ? "kids" : ""}`;
   const [appliedKey, setAppliedKey] = useState(conditionKey);
   if (conditionKey !== appliedKey) {
     // 距離が変わると探し直しの読み込み画面になるので、条件シートは閉じておく。
@@ -239,7 +250,8 @@ export function MeshiApp() {
   // はじかずに後ろに並べる(はじくと、いつものスワイプで見た店ばかりのときに「以上です」になってしまう)。
   // いつものスワイプでも、距離などを変えて探し直したら、もうスワイプした店しかなかったときは、
   // その店をもう一度出す(何も出ずに「以上です」にならないように。食べたいに入れた店は出さない)。
-  const isSpecialDeck = grill !== null;
+  // こどもモードの山も、子ども向きの店にしぼって子ども向きの順に並べているので同じ扱いにする
+  const isSpecialDeck = grill !== null || kids;
   const lap1List = useMemo(() => {
     const seen = (s: Store) => excluded.has(s.placeId) || hiddenFavorites.has(s.placeId);
     const fits = deckStores.filter((s) => {
@@ -261,6 +273,20 @@ export function MeshiApp() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [deckStores, excluded, hiddenFavorites, maxPriceTier, kindsKey, deckBuiltAt, isSpecialDeck]);
   const currentList = phase === "lap2" ? lap2List : lap1List;
+
+  // ひとことタグ: これから見るカードの順に、裏で AI に頼む(こどもモードは出さないので頼まない)
+  const upcomingStores = useMemo(() => currentList.slice(idx), [currentList, idx]);
+  const storeTagsFor = useStoreTags(upcomingStores, searchCoords, !kids);
+  // モードごとに、優先する分類を前に出す(家族ボタン: 体験・雰囲気、シニア: 雰囲気)
+  const tagOrder: TagOrder =
+    grill?.quickPick === "family"
+      ? "family"
+      : account.settings.displayMode === "senior"
+        ? "senior"
+        : "normal";
+  const oneLinersFor = kids
+    ? undefined
+    : (s: Store) => displayTags(storeTagsFor(s.placeId), s.cashOnly === true, tagOrder);
 
   // Freeze "is this a returning visitor" the first time we know it, so later
   // markSeen() calls can't flip this mid-flow.
@@ -308,14 +334,16 @@ export function MeshiApp() {
   // 使い方の練習は専用の画面。お店の検索の状態に関係なく、これだけを出す。
   if (showTutorial) {
     return (
-      <div className={FRAME_CLASS}>
-        <PracticeTutorial
-          onDone={() => {
-            setShowTutorial(false);
-            setTab("swipe");
-          }}
-        />
-      </div>
+      <Furi>
+        <div className={FRAME_CLASS}>
+          <PracticeTutorial
+            onDone={() => {
+              setShowTutorial(false);
+              setTab("swipe");
+            }}
+          />
+        </div>
+      </Furi>
     );
   }
 
@@ -327,15 +355,17 @@ export function MeshiApp() {
   // プロフィールタブは検索の状態に関係なく出す(距離を変えて探し直している間も編集を続けられるように)。
   if (tab === "profile") {
     return (
-      <div className={FRAME_CLASS}>
-        <SettingsPanel
-          onShowTutorial={() => {
-            setShowTutorial(true);
-          }}
-          onSearch={() => setTab("swipe")}
-        />
-        <BottomTabBar tab={tab} favCount={favorites.length} onChange={setTab} />
-      </div>
+      <Furi>
+        <div className={FRAME_CLASS}>
+          <SettingsPanel
+            onShowTutorial={() => {
+              setShowTutorial(true);
+            }}
+            onSearch={() => setTab("swipe")}
+          />
+          <BottomTabBar tab={tab} favCount={favorites.length} onChange={setTab} />
+        </div>
+      </Furi>
     );
   }
 
@@ -344,38 +374,42 @@ export function MeshiApp() {
   // 食べたいリストは検索の状態に関係なく出す(お店が0件・検索に失敗したときも閉じ込められないように)。
   if (tab === "fav") {
     return (
-      <div className={FRAME_CLASS}>
-        <FavListTab
-          initialView={openListFirst ? "mine" : "history"}
-          favorites={favorites}
-          favoritesLoaded={favoritesLoaded}
-          stores={search.stores}
-          coords={searchCoords}
-          likeHistory={likeHistory}
-          onRemove={removeFavorite}
-          onToggleFavorite={toggleFavorite}
-          onAddMany={(placeIds) => placeIds.forEach((placeId) => addFavorite(placeId))}
-        />
-        {tabBar}
-      </div>
+      <Furi>
+        <div className={FRAME_CLASS}>
+          <FavListTab
+            initialView={openListFirst ? "mine" : "history"}
+            favorites={favorites}
+            favoritesLoaded={favoritesLoaded}
+            stores={search.stores}
+            coords={searchCoords}
+            likeHistory={likeHistory}
+            onRemove={removeFavorite}
+            onToggleFavorite={toggleFavorite}
+            onAddMany={(placeIds) => placeIds.forEach((placeId) => addFavorite(placeId))}
+          />
+          {tabBar}
+        </div>
+      </Furi>
     );
   }
 
   if (tab === "grill") {
     return (
-      <div className={FRAME_CLASS}>
-        <GrillTab
-          chat={grillChat}
-          onChatChange={setGrillChat}
-          coords={searchCoords}
-          reach={reach}
-          onDeck={(conditions, stores, deckReach) => {
-            setGrill({ id: newDeckId(), conditions, quickPick: null, stores, reach: deckReach });
-            setTab("swipe");
-          }}
-        />
-        {tabBar}
-      </div>
+      <Furi>
+        <div className={FRAME_CLASS}>
+          <GrillTab
+            chat={grillChat}
+            onChatChange={setGrillChat}
+            coords={searchCoords}
+            reach={reach}
+            onDeck={(conditions, stores, deckReach) => {
+              setGrill({ id: newDeckId(), conditions, quickPick: null, stores, reach: deckReach });
+              setTab("swipe");
+            }}
+          />
+          {tabBar}
+        </div>
+      </Furi>
     );
   }
 
@@ -392,7 +426,7 @@ export function MeshiApp() {
     setQuickLoading(id);
     setQuickError(null);
     try {
-      const data = await fetchQuickPickStores(searchCoords, id, reach, fresh);
+      const data = await fetchQuickPickStores(searchCoords, id, reach, fresh, kids);
       setGrill({
         id: newDeckId(),
         conditions: null,
@@ -415,7 +449,7 @@ export function MeshiApp() {
     setGrillWidenError(false);
     try {
       const data = grill.quickPick
-        ? await fetchQuickPickStores(searchCoords, grill.quickPick, grillNextReach)
+        ? await fetchQuickPickStores(searchCoords, grill.quickPick, grillNextReach, false, kids)
         : await fetchGrillStores(searchCoords, grill.conditions!, grillNextReach);
       setGrill({
         ...grill,
@@ -518,8 +552,8 @@ export function MeshiApp() {
     return (
       <CenteredMessage
         footer={tabBar}
-        title="読み込めませんでした"
-        actionLabel="再試行"
+        title={(kids && kidsSearch.failureMessage) || "読み込めませんでした"}
+        actionLabel={kids ? "もう一度さがす" : "再試行"}
         onAction={search.retry}
         secondaryLabel="条件を変える"
         onSecondary={openSettings}
@@ -528,7 +562,12 @@ export function MeshiApp() {
   }
 
   if (!grill && search.status !== "success") {
-    return <CenteredMessage title="お店を探しています…" footer={tabBar} />;
+    return (
+      <CenteredMessage
+        title={kids ? "子ども向きのお店を選んでいます…" : "お店を探しています…"}
+        footer={tabBar}
+      />
+    );
   }
 
   // 選んだ時間で行ける範囲に、営業中の店が1件もなかった(自動では広げない)。
@@ -538,7 +577,11 @@ export function MeshiApp() {
     return (
       <CenteredMessage
         footer={tabBar}
-        title={`${reachLabel(reach)}で行ける範囲に、今開いているお店が見つかりませんでした`}
+        title={
+          kids
+            ? `${reachLabel(reach)}で行ける範囲に、子ども向きのお店が見つかりませんでした`
+            : `${reachLabel(reach)}で行ける範囲に、今開いているお店が見つかりませんでした`
+        }
         body={
           (reason ? `${reason}` : "") +
           (nextReachMinutes
@@ -587,157 +630,157 @@ export function MeshiApp() {
   }
 
   return (
-    <div className={FRAME_CLASS}>
-      <>
-        <Header
-          locationStatus={locationStatus}
-          reach={grill ? grill.reach : reach}
-          maxPriceTier={maxPriceTier}
-          onOpenConditions={() => setConditionsOpen(true)}
-        />
-        <QuickPickBar
-          // シニアモードは、モーニング・ランチ・カフェ・地元だけにする(選ぶボタンを減らす)
-          ids={
-            account.settings.displayMode === "senior"
-              ? account.settings.quickPicks.filter((id) => SENIOR_QUICK_PICKS.includes(id))
-              : account.settings.quickPicks
-          }
-          activeId={grill?.quickPick ?? null}
-          loadingId={quickLoading}
-          onPick={startQuickPick}
-          onClear={leaveGrill}
-          error={quickError}
-        />
-        {/* 飲みを車の範囲で探しているときだけ、飲酒運転にならないよう一言出す */}
-        {grill?.quickPick === "drinking" && grill.reach.mode === "car" && (
-          <p
-            role="note"
-            className="mx-5 mt-1 shrink-0 rounded-[14px] bg-tab-active px-4 py-2 text-xs font-bold leading-relaxed text-text-primary"
-          >
-            🚗
-            車で行ける範囲で探しています。運転する人はお酒を飲まないでください（帰りは運転代行・タクシーなどを）。
-          </p>
-        )}
-        {grill?.conditions && (
-          <div className="mx-5 mt-1 flex shrink-0 items-center gap-2 rounded-full bg-text-primary py-1 pl-4 pr-1 text-xs font-bold text-white">
-            <span aria-hidden>💬</span>
-            <span className="min-w-0 flex-1 truncate">
-              {w("Grill me: ")}
-              {grill.conditions.moods.join("・") || "おまかせ"}
-            </span>
-            <button
-              type="button"
-              onClick={leaveGrill}
-              aria-label={w("Grill me をやめて、いつものスワイプに戻る")}
-              className="flex h-8 items-center rounded-full bg-white/15 px-3"
+    <Furi>
+      <div className={FRAME_CLASS}>
+        <>
+          <Header
+            locationStatus={locationStatus}
+            reach={grill ? grill.reach : reach}
+            maxPriceTier={maxPriceTier}
+            onOpenConditions={() => setConditionsOpen(true)}
+          />
+          <QuickPickBar
+            // シニアモードは、モーニング・ランチ・カフェ・地元だけにする(選ぶボタンを減らす)。
+            // こどもモードは、デート・飲みを出さない
+            ids={quickPicksForMode(account.settings.displayMode, account.settings.quickPicks)}
+            activeId={grill?.quickPick ?? null}
+            loadingId={quickLoading}
+            onPick={startQuickPick}
+            onClear={leaveGrill}
+            error={quickError}
+          />
+          {/* 飲みを車の範囲で探しているときだけ、飲酒運転にならないよう一言出す */}
+          {grill?.quickPick === "drinking" && grill.reach.mode === "car" && (
+            <p
+              role="note"
+              className="mx-5 mt-1 shrink-0 rounded-[14px] bg-tab-active px-4 py-2 text-xs font-bold leading-relaxed text-text-primary"
             >
-              ✕ やめる
-            </button>
-          </div>
-        )}
-
-        {phase === "confirm" ? (
-          <div className="flex flex-1 flex-col items-center justify-center gap-2 px-8 text-center">
-            <h2 className="text-lg font-bold text-text-primary">もう一度見ますか？</h2>
-            <p className="text-sm text-text-secondary">
-              {w(`さっきパスした${lap2List.length}件を、もう一度だけ出します。`)}
+              🚗
+              車で行ける範囲で探しています。運転する人はお酒を飲まないでください（帰りは運転代行・タクシーなどを）。
             </p>
-            <div className="mt-4 flex w-full max-w-[260px] flex-col gap-3">
+          )}
+          {grill?.conditions && (
+            <div className="mx-5 mt-1 flex shrink-0 items-center gap-2 rounded-full bg-text-primary py-1 pl-4 pr-1 text-xs font-bold text-white">
+              <span aria-hidden>💬</span>
+              <span className="min-w-0 flex-1 truncate">
+                {w("Grill me: ")}
+                {grill.conditions.moods.join("・") || "おまかせ"}
+              </span>
               <button
                 type="button"
-                onClick={() => setPhase("lap2")}
-                className="h-12 rounded-full bg-accent text-sm font-bold text-text-primary"
+                onClick={leaveGrill}
+                aria-label={w("Grill me をやめて、いつものスワイプに戻る")}
+                className="flex h-8 items-center rounded-full bg-white/15 px-3"
               >
-                見る
-              </button>
-              <button
-                type="button"
-                onClick={() => setPhase("done")}
-                className="h-12 rounded-full border border-card-border text-sm font-bold text-text-primary"
-              >
-                見ない
+                ✕ やめる
               </button>
             </div>
-          </div>
-        ) : phase === "done" ? (
-          <div className="flex flex-1 flex-col items-center justify-center gap-2 px-8 text-center">
-            <h2 className="text-lg font-bold text-text-primary">
-              {quickPick
-                ? `近くの${quickPickStoresNoun(quickPick)}は以上です`
-                : grill
-                  ? "気分に合う近くの店は以上です"
-                  : "条件に合う近くの店は以上です"}
-            </h2>
-            <p className="text-sm text-text-secondary">
-              {grill
-                ? grillWidenError
-                  ? "お店を探せませんでした。もう一度お試しください。"
-                  : grillNextReach
-                    ? quickPick
-                      ? `${reachLabel(grillNextReach)}まで広げて、ほかのお店も見てみよう`
-                      : `${reachLabel(grillNextReach)}まで広げるか、別の気分で探してみよう`
-                    : quickPick
-                      ? w("いつものスワイプでほかのお店も見てみよう")
-                      : w("別の気分で探すか、いつものスワイプでほかのお店も見てみよう")
-                : nextReachMinutes
-                  ? `${reachLabel({ ...reach, minutes: nextReachMinutes })}まで広げて、ほかのお店も見てみよう`
-                  : "いちばん広い範囲まで探しました。移動手段や予算を変えると、ほかのお店も見つかるかもしれません"}
-            </p>
-            <div className="mt-4 flex w-full max-w-[260px] flex-col gap-3">
-              {grill && grillNextReach && (
+          )}
+  
+          {phase === "confirm" ? (
+            <div className="flex flex-1 flex-col items-center justify-center gap-2 px-8 text-center">
+              <h2 className="text-lg font-bold text-text-primary">もう一度見ますか？</h2>
+              <p className="text-sm text-text-secondary">
+                {w(`さっきパスした${lap2List.length}件を、もう一度だけ出します。`)}
+              </p>
+              <div className="mt-4 flex w-full max-w-[260px] flex-col gap-3">
                 <button
                   type="button"
-                  onClick={widenGrill}
-                  disabled={grillWidening}
-                  className="h-12 rounded-full bg-accent text-sm font-bold text-text-primary disabled:opacity-60"
-                >
-                  {widenGrillLabel}
-                </button>
-              )}
-              {!quickPick && (
-                <button
-                  type="button"
-                  onClick={grill ? () => setTab("grill") : seeMore}
+                  onClick={() => setPhase("lap2")}
                   className="h-12 rounded-full bg-accent text-sm font-bold text-text-primary"
                 >
-                  {grill ? w("Grill me で別の気分を探す") : seeMoreLabel}
+                  見る
                 </button>
-              )}
-              {grill && (
                 <button
                   type="button"
-                  onClick={leaveGrill}
+                  onClick={() => setPhase("done")}
                   className="h-12 rounded-full border border-card-border text-sm font-bold text-text-primary"
                 >
-                  {w("いつものスワイプに戻る")}
+                  見ない
                 </button>
-              )}
-              <button
-                type="button"
-                onClick={() => setTab("fav")}
-                className="h-12 rounded-full border border-card-border text-sm font-bold text-text-primary"
-              >
-                食べたいリストを見る
-              </button>
+              </div>
             </div>
-          </div>
-        ) : (
-          <SwipeTab
-            stores={currentList}
-            idx={idx}
-            isRelapse={phase === "lap2"}
-            onAdvance={() => setIdx((i) => i + 1)}
-            onLike={handleLike}
-            onPass={handlePass}
-          />
+          ) : phase === "done" ? (
+            <div className="flex flex-1 flex-col items-center justify-center gap-2 px-8 text-center">
+              <h2 className="text-lg font-bold text-text-primary">
+                {quickPick
+                  ? `近くの${quickPickStoresNoun(quickPick)}は以上です`
+                  : grill
+                    ? "気分に合う近くの店は以上です"
+                    : "条件に合う近くの店は以上です"}
+              </h2>
+              <p className="text-sm text-text-secondary">
+                {grill
+                  ? grillWidenError
+                    ? "お店を探せませんでした。もう一度お試しください。"
+                    : grillNextReach
+                      ? quickPick
+                        ? `${reachLabel(grillNextReach)}まで広げて、ほかのお店も見てみよう`
+                        : `${reachLabel(grillNextReach)}まで広げるか、別の気分で探してみよう`
+                      : quickPick
+                        ? w("いつものスワイプでほかのお店も見てみよう")
+                        : w("別の気分で探すか、いつものスワイプでほかのお店も見てみよう")
+                  : nextReachMinutes
+                    ? `${reachLabel({ ...reach, minutes: nextReachMinutes })}まで広げて、ほかのお店も見てみよう`
+                    : "いちばん広い範囲まで探しました。移動手段や予算を変えると、ほかのお店も見つかるかもしれません"}
+              </p>
+              <div className="mt-4 flex w-full max-w-[260px] flex-col gap-3">
+                {grill && grillNextReach && (
+                  <button
+                    type="button"
+                    onClick={widenGrill}
+                    disabled={grillWidening}
+                    className="h-12 rounded-full bg-accent text-sm font-bold text-text-primary disabled:opacity-60"
+                  >
+                    {widenGrillLabel}
+                  </button>
+                )}
+                {!quickPick && (
+                  <button
+                    type="button"
+                    onClick={grill ? () => setTab("grill") : seeMore}
+                    className="h-12 rounded-full bg-accent text-sm font-bold text-text-primary"
+                  >
+                    {grill ? w("Grill me で別の気分を探す") : seeMoreLabel}
+                  </button>
+                )}
+                {grill && (
+                  <button
+                    type="button"
+                    onClick={leaveGrill}
+                    className="h-12 rounded-full border border-card-border text-sm font-bold text-text-primary"
+                  >
+                    {w("いつものスワイプに戻る")}
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setTab("fav")}
+                  className="h-12 rounded-full border border-card-border text-sm font-bold text-text-primary"
+                >
+                  食べたいリストを見る
+                </button>
+              </div>
+            </div>
+          ) : (
+            <SwipeTab
+              stores={currentList}
+              idx={idx}
+              isRelapse={phase === "lap2"}
+              onAdvance={() => setIdx((i) => i + 1)}
+              onLike={handleLike}
+              onPass={handlePass}
+              oneLinersFor={oneLinersFor}
+            />
+          )}
+        </>
+  
+        {tabBar}
+  
+        {conditionsOpen && tab === "swipe" && (
+          <ConditionsSheet minutesValue={reach.minutes} onClose={() => setConditionsOpen(false)} />
         )}
-      </>
-
-      {tabBar}
-
-      {conditionsOpen && tab === "swipe" && (
-        <ConditionsSheet minutesValue={reach.minutes} onClose={() => setConditionsOpen(false)} />
-      )}
-    </div>
+      </div>
+    </Furi>
   );
 }

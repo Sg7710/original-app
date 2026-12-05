@@ -3,6 +3,7 @@ import {
   opensAtFor,
   searchNearbyRestaurants,
   searchOpenRestaurantsByText,
+  TAG_FIELDS,
   type RawPlace,
 } from "@/lib/google/places";
 import { buildStores } from "@/lib/google/build-stores";
@@ -61,7 +62,14 @@ async function addOpenStores(
       let count = 0;
       try {
         do {
-          const page = await searchOpenRestaurantsByText(lat, lng, r, pageToken);
+          const page = await searchOpenRestaurantsByText(
+            lat,
+            lng,
+            r,
+            pageToken,
+            undefined,
+            TAG_FIELDS,
+          );
           count += 1;
           found.push(...page.places);
           pageToken = page.nextPageToken;
@@ -114,8 +122,9 @@ export async function POST(request: Request) {
     // 人気順と近い順の20件ずつを合わせる(夜は人気店が閉まっていて、人気順だけだと
     // 近くの開いている店がこぼれるため)。人気順の店を先に並べる。
     const [popular, nearest] = await Promise.all([
-      searchNearbyRestaurants(lat, lng, radius),
-      searchNearbyRestaurants(lat, lng, radius, undefined, [], "DISTANCE"),
+      // ひとことタグの材料(口コミなど)も一緒に取る
+      searchNearbyRestaurants(lat, lng, radius, undefined, TAG_FIELDS),
+      searchNearbyRestaurants(lat, lng, radius, undefined, TAG_FIELDS, "DISTANCE"),
     ]);
     const merged = new Map(popular.places.map((p) => [p.id, p]));
     for (const p of nearest.places) if (!merged.has(p.id)) merged.set(p.id, p);

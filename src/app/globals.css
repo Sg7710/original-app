@@ -75,6 +75,18 @@ html[data-text-size] .grill-reply {
   position: static;
 }
 
+/* こどもモードのフリガナ(@/components/Furi)。読みは漢字の上に小さく。
+   読みが漢字より長いとき、漢字の間をあけずに(「条 件」にならないように)まとめて真ん中に寄せる */
+rt {
+  font-size: 0.5em;
+  font-weight: 400;
+  line-height: 1;
+}
+ruby {
+  ruby-position: over;
+  ruby-align: center;
+}
+
 body {
   background: var(--outer-bg);
   color: var(--text-primary);

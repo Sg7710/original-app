@@ -1,12 +1,21 @@
 "use client";
 
-import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
+import {
+  forwardRef,
+  useEffect,
+  useImperativeHandle,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import type { Store } from "@/types/store";
 import { clockText, PRICE_TIER_COLORS, PRICE_UNKNOWN_COLOR } from "@/lib/meshi/derived";
 import { useSeniorMode } from "@/hooks/useDisplayMode";
 import { plainPrice } from "@/lib/meshi/display";
+import { MAX_GOOD_TAGS } from "@/lib/meshi/store-tags";
 import { TravelTime } from "./TravelTime";
 import { openStatus, type OpenStatus } from "@/lib/meshi/open-status";
+import { Furi, NoFuri } from "@/components/Furi";
 
 const OPEN_STATUS_TEXT: Record<OpenStatus, string> = {
   open: "営業中",
@@ -47,6 +56,8 @@ interface StoreCardProps {
   showTravelTime?: boolean;
   /** 写真をめくったとき(使い方の練習で「タップしてみよう」を見届けるため) */
   onPhotoFlip?: () => void;
+  /** ひとことタグ(@/lib/meshi/store-tags の displayTags)。ないときは store.tags だけ出す */
+  oneLiners?: { good: string[]; caution: string | null };
 }
 
 /** これだけ横に動かしたら確定(カード幅の28%、ただし最大110px)。 */
@@ -113,7 +124,16 @@ function edgeFadeMask(box: PhotoBox): string | undefined {
 }
 
 export const StoreCard = forwardRef<StoreCardHandle, StoreCardProps>(function StoreCard(
-  { store, position, isRelapse = false, onCommit, onAdvance, showTravelTime = true, onPhotoFlip },
+  {
+    store,
+    position,
+    isRelapse = false,
+    onCommit,
+    onAdvance,
+    showTravelTime = true,
+    onPhotoFlip,
+    oneLiners,
+  },
   ref,
 ) {
   const senior = useSeniorMode();
@@ -378,6 +398,7 @@ export const StoreCard = forwardRef<StoreCardHandle, StoreCardProps>(function St
   const frame = store.priceTier ? PRICE_TIER_COLORS[store.priceTier] : PRICE_UNKNOWN_FRAME;
 
   return (
+    <Furi>
     <div
       ref={cardRef}
       className="absolute inset-0 flex touch-none select-none flex-col overflow-hidden rounded-[24px] shadow-card [-webkit-touch-callout:none]"
@@ -404,7 +425,7 @@ export const StoreCard = forwardRef<StoreCardHandle, StoreCardProps>(function St
         className="flex h-[min(2.5rem,44px)] shrink-0 items-center gap-2 px-2"
         style={{ color: frame.fg }}
       >
-        <span className="truncate text-[0.9375rem] font-bold">{store.genre}</span>
+        <span className="truncate text-[0.9375rem] font-bold"><NoFuri>{store.genre}</NoFuri></span>
         {store.highlight && (
           <span className="shrink-0 rounded-full bg-white/90 px-2 py-0.5 text-xs font-bold text-text-primary">
             {store.highlight}
@@ -498,7 +519,7 @@ export const StoreCard = forwardRef<StoreCardHandle, StoreCardProps>(function St
                 <span />
               )}
               <span className="truncate text-xs text-white/80 [text-shadow:0_1px_2px_rgba(0,0,0,0.6)]">
-                写真: {shown.attribution}
+                写真: <NoFuri>{shown.attribution}</NoFuri>
               </span>
             </div>
             {isTop && photos.length > 1 && (
@@ -537,21 +558,26 @@ export const StoreCard = forwardRef<StoreCardHandle, StoreCardProps>(function St
           {/* 店名は2行まで(長い店名・大きい文字で写真を押し出さないように)。文字を大きくする設定でも
               28px までにする(もともと大きい文字なので、それ以上は写真が小さくなりすぎる) */}
           <h2 className="line-clamp-2 text-[min(1.625rem,28px)] font-black leading-tight text-text-primary">
-            {store.name}
+            <NoFuri>{store.name}</NoFuri>
           </h2>
           {senior ? (
             // シニアモード: 記号を使わず、文章で読める書き方にする(「歩いて約5分・1,000〜2,000円」)
-            // 「1,000〜2,000」と「円」が別の行に分かれないように、区切りごとに折り返さないかたまりにする
+            // 「1,000〜2,000」と「円」が別の行に分かれないように、区切りごとに折り返さないかたまりにする。
+            // 「・」は行の頭に来られない文字なので、前のかたまりの終わりに付ける(かたまりの頭に付けると、
+            // どこでも折り返せなくなって、カードの右にはみ出す)
             <p className="text-sm text-text-secondary">
-              <span className="whitespace-nowrap">
-                {showTravelTime ? <TravelTime store={store} /> : OPEN_STATUS_TEXT[status]}
-              </span>
-              {store.price && (
-                <span className="whitespace-nowrap">・{plainPrice(store.price)}</span>
-              )}
-              {store.closesAt && (
-                <span className="whitespace-nowrap">・{clockText(store.closesAt)}まで営業</span>
-              )}
+              {[
+                showTravelTime ? <TravelTime key="time" store={store} /> : OPEN_STATUS_TEXT[status],
+                store.price ? plainPrice(store.price) : null,
+                store.closesAt ? `${clockText(store.closesAt)}まで営業` : null,
+              ]
+                .filter((part) => part !== null)
+                .map((part, i, parts) => (
+                  <span key={i} className="whitespace-nowrap">
+                    {part}
+                    {i < parts.length - 1 ? "・" : ""}
+                  </span>
+                ))}
             </p>
           ) : (
             <p className="truncate font-mono text-sm text-text-secondary">
@@ -559,20 +585,59 @@ export const StoreCard = forwardRef<StoreCardHandle, StoreCardProps>(function St
               {store.price ? ` / ${store.price}` : ""}
             </p>
           )}
-          {store.tags && store.tags.length > 0 && (
-            <ul className="mt-1 flex flex-wrap gap-1.5" aria-label="お店の特徴">
-              {store.tags.map((tag) => (
-                <li
-                  key={tag}
-                  className="rounded-full bg-tab-active px-2.5 py-0.5 text-xs font-bold text-text-secondary"
-                >
-                  {tag}
-                </li>
-              ))}
-            </ul>
-          )}
+          <TagRow
+            // ボタンで付いたタグ(地元の名物・チェーン店名)を先に、ひとことタグをそのあとに
+            good={[...new Set([...(store.tags ?? []), ...(oneLiners?.good ?? [])])].slice(
+              0,
+              MAX_GOOD_TAGS,
+            )}
+            caution={oneLiners?.caution ?? null}
+          />
         </div>
       </div>
     </div>
+    </Furi>
   );
 });
+
+/**
+ * 店名の下のタグの行。良い特徴(最大3つ)と、注意タグ(「現金のみ」「行列あり」。1つまで、色を変える)。
+ * 3つ並べて折り返してしまうときは、良い特徴を2つまでに減らす(画面に描いたあとで測る)。
+ */
+function TagRow({ good, caution }: { good: string[]; caution: string | null }) {
+  const listRef = useRef<HTMLUListElement>(null);
+  const key = `${good.join("|")}#${caution ?? ""}`;
+  const [fit, setFit] = useState<{ key: string; limit: number }>({ key, limit: MAX_GOOD_TAGS });
+  const limit = fit.key === key ? fit.limit : MAX_GOOD_TAGS;
+  useLayoutEffect(() => {
+    const list = listRef.current;
+    if (!list || limit <= 2 || good.length <= 2) return;
+    const tops = [...list.children].map((c) => (c as HTMLElement).offsetTop);
+    if (tops.some((t) => t !== tops[0])) setFit({ key, limit: 2 });
+  }, [key, limit, good.length]);
+  if (good.length === 0 && !caution) return null;
+  return (
+    <Furi>
+      <ul ref={listRef} className="mt-1 flex flex-wrap gap-1.5" aria-label="お店の特徴">
+        {good.slice(0, limit).map((tag) => (
+          <li
+            key={tag}
+            className="rounded-full bg-tab-active px-2.5 py-0.5 text-xs font-bold text-text-secondary"
+          >
+            {tag}
+          </li>
+        ))}
+        {caution && (
+          // 注意タグは、良い特徴とは色とアイコンを変える
+          <li className="flex items-center gap-1 rounded-full border border-[#E0A43B] bg-[#FFF4DE] px-2.5 py-0.5 text-xs font-bold text-[#7A4A00]">
+            <span aria-hidden="true">⚠</span>
+            <span>
+              <span className="sr-only">注意: </span>
+              {caution}
+            </span>
+          </li>
+        )}
+      </ul>
+    </Furi>
+  );
+}

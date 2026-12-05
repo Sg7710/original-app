@@ -6,6 +6,7 @@ import { SwipeTab } from "./SwipeTab";
 import { OPEN_STATUS_LOOK, StoreDetailRow } from "./StoreDetailRow";
 import { DoubleThumbsIcon } from "./DoubleThumbsIcon";
 import { useSeniorMode } from "@/hooks/useDisplayMode";
+import { Furi } from "@/components/Furi";
 
 /**
  * 使い方の練習(チュートリアル)。本物のお店は使わず、練習用のカードと練習用の
@@ -87,63 +88,65 @@ export function PracticeTutorial({ onDone }: { onDone: () => void }) {
       : (senior ? SENIOR_GUIDE : GUIDE)[step];
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label="使い方の練習"
-      className="flex min-h-0 flex-1 flex-col"
-    >
-      {/* 上: 何ステップ目か と スキップ */}
-      <div className="flex shrink-0 items-center justify-between px-5 pb-2 pt-4">
-        <div className="flex items-center gap-2">
-          <span className="rounded-full bg-accent px-2.5 py-1 text-xs font-black text-text-primary">
-            練習
-          </span>
-          <div className="flex gap-1" aria-label={`${STEPS}ステップ中${step}ステップ目`}>
-            {Array.from({ length: STEPS }, (_, i) => (
-              <span
-                key={i}
-                className={`h-1.5 rounded-full transition-all ${
-                  i + 1 === step
-                    ? "w-5 bg-text-primary"
-                    : i + 1 < step
-                      ? "w-1.5 bg-text-primary/60"
-                      : "w-1.5 bg-text-primary/15"
-                }`}
-              />
-            ))}
+    <Furi>
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="使い方の練習"
+        className="flex min-h-0 flex-1 flex-col"
+      >
+        {/* 上: 何ステップ目か と スキップ */}
+        <div className="flex shrink-0 items-center justify-between px-5 pb-2 pt-4">
+          <div className="flex items-center gap-2">
+            <span className="rounded-full bg-accent px-2.5 py-1 text-xs font-black text-text-primary">
+              練習
+            </span>
+            <div className="flex gap-1" aria-label={`${STEPS}ステップ中${step}ステップ目`}>
+              {Array.from({ length: STEPS }, (_, i) => (
+                <span
+                  key={i}
+                  className={`h-1.5 rounded-full transition-all ${
+                    i + 1 === step
+                      ? "w-5 bg-text-primary"
+                      : i + 1 < step
+                        ? "w-1.5 bg-text-primary/60"
+                        : "w-1.5 bg-text-primary/15"
+                  }`}
+                />
+              ))}
+            </div>
           </div>
+          <button
+            type="button"
+            onClick={onDone}
+            className="h-9 rounded-full px-3 text-xs font-bold text-text-secondary"
+          >
+            スキップ
+          </button>
         </div>
-        <button
-          type="button"
-          onClick={onDone}
-          className="h-9 rounded-full px-3 text-xs font-bold text-text-secondary"
-        >
-          スキップ
-        </button>
+  
+        {/* 吹き出し */}
+        <div className="shrink-0 px-5 pb-1" aria-live="polite">
+          <p className="rounded-[18px] bg-text-primary px-4 py-3 text-sm font-bold leading-relaxed text-white">
+            {guide}
+          </p>
+          {hint && <p className="mt-1.5 text-center text-xs font-bold text-[#BF3A25]">{hint}</p>}
+        </div>
+  
+        {step <= 3 && (
+          <SwipeTab
+            stores={cards}
+            idx={step - 1}
+            onLike={() => (lastSwipe.current = "like")}
+            onPass={() => (lastSwipe.current = "pass")}
+            onAdvance={afterSwipe}
+            onPhotoFlip={photoFlipped}
+          />
+        )}
+  
+        {step >= 4 && <PracticeList step={step} onAddToList={() => setStep(5)} onDone={onDone} />}
       </div>
-
-      {/* 吹き出し */}
-      <div className="shrink-0 px-5 pb-1" aria-live="polite">
-        <p className="rounded-[18px] bg-text-primary px-4 py-3 text-sm font-bold leading-relaxed text-white">
-          {guide}
-        </p>
-        {hint && <p className="mt-1.5 text-center text-xs font-bold text-[#BF3A25]">{hint}</p>}
-      </div>
-
-      {step <= 3 && (
-        <SwipeTab
-          stores={cards}
-          idx={step - 1}
-          onLike={() => (lastSwipe.current = "like")}
-          onPass={() => (lastSwipe.current = "pass")}
-          onAdvance={afterSwipe}
-          onPhotoFlip={photoFlipped}
-        />
-      )}
-
-      {step >= 4 && <PracticeList step={step} onAddToList={() => setStep(5)} onDone={onDone} />}
-    </div>
+    </Furi>
   );
 }
 
@@ -167,81 +170,83 @@ function PracticeList({
   );
 
   return (
-    <div className="flex flex-1 flex-col overflow-hidden pt-3">
-      <div className="flex shrink-0 flex-col gap-3 px-5 pb-3">
-        <h2 className="text-2xl font-black text-text-primary">食べたいリスト</h2>
-        <div className="flex gap-1 rounded-[22px] bg-tab-active p-1" aria-hidden>
-          {[
-            { label: "食べたい", count: inList ? 0 : 1, active: !inList },
-            { label: "リスト", count: inList ? 1 : 0, active: inList },
-          ].map((seg) => (
-            <span
-              key={seg.label}
-              className={`flex h-10 flex-1 items-center justify-center gap-1.5 rounded-[18px] text-[0.8125rem] font-bold ${
-                seg.active
-                  ? "bg-white text-text-primary shadow-[0_2px_8px_rgba(26,24,19,0.08)]"
-                  : "text-text-secondary"
-              }`}
-            >
-              {seg.label}
-              <span className="font-mono text-xs opacity-70">{seg.count}</span>
-            </span>
-          ))}
-        </div>
-      </div>
-
-      <div className="flex-1 overflow-y-auto px-5">
-        <div
-          className="flex flex-col gap-2 rounded-[20px] border p-3"
-          style={{ backgroundColor: look.background, borderColor: look.border }}
-        >
-          <StoreDetailRow
-            store={PRACTICE_LIKE}
-            status="open"
-            onOpenPhoto={() => {}}
-            actions={
-              <>
-                {fakeRoute}
-                {inList ? (
-                  <span className="flex h-11 min-w-[64px] items-center justify-center rounded-[22px] border border-[rgba(26,24,19,0.12)] px-3 text-xs font-bold text-text-secondary">
-                    はずす
-                  </span>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={onAddToList}
-                    className="h-11 min-w-[72px] animate-pulse rounded-[22px] border-2 border-accent bg-white px-3 text-xs font-black text-[#8F5E10] ring-4 ring-accent/40 motion-reduce:animate-none"
-                  >
-                    ＋ リスト
-                  </button>
-                )}
-              </>
-            }
-          />
-        </div>
-      </div>
-
-      {inList && (
-        <div className="flex shrink-0 flex-col gap-3 border-t border-card-border bg-app px-5 py-3">
-          <div className="flex gap-2.5" aria-hidden>
-            <span className="flex min-h-[3.25rem] flex-1 items-center justify-center gap-2 rounded-[26px] bg-text-primary text-sm font-black text-white ring-4 ring-accent/50">
-              <span>🎰</span>
-              ルーレット
-            </span>
-            <span className="flex min-h-[3.25rem] flex-1 items-center justify-center gap-2 rounded-[26px] bg-accent text-sm font-black text-text-primary ring-4 ring-accent/50">
-              <DoubleThumbsIcon gapColor="var(--accent)" />
-              {senior ? "みんなで決める" : "みんなでスワイプ"}
-            </span>
+    <Furi>
+      <div className="flex flex-1 flex-col overflow-hidden pt-3">
+        <div className="flex shrink-0 flex-col gap-3 px-5 pb-3">
+          <h2 className="text-2xl font-black text-text-primary">食べたいリスト</h2>
+          <div className="flex gap-1 rounded-[22px] bg-tab-active p-1" aria-hidden>
+            {[
+              { label: "食べたい", count: inList ? 0 : 1, active: !inList },
+              { label: "リスト", count: inList ? 1 : 0, active: inList },
+            ].map((seg) => (
+              <span
+                key={seg.label}
+                className={`flex h-10 flex-1 items-center justify-center gap-1.5 rounded-[18px] text-[0.8125rem] font-bold ${
+                  seg.active
+                    ? "bg-white text-text-primary shadow-[0_2px_8px_rgba(26,24,19,0.08)]"
+                    : "text-text-secondary"
+                }`}
+              >
+                {seg.label}
+                <span className="font-mono text-xs opacity-70">{seg.count}</span>
+              </span>
+            ))}
           </div>
-          <button
-            type="button"
-            onClick={onDone}
-            className="min-h-[3.25rem] rounded-[26px] border border-card-border bg-white text-sm font-black text-text-primary"
-          >
-            はじめる
-          </button>
         </div>
-      )}
-    </div>
+  
+        <div className="flex-1 overflow-y-auto px-5">
+          <div
+            className="flex flex-col gap-2 rounded-[20px] border p-3"
+            style={{ backgroundColor: look.background, borderColor: look.border }}
+          >
+            <StoreDetailRow
+              store={PRACTICE_LIKE}
+              status="open"
+              onOpenPhoto={() => {}}
+              actions={
+                <>
+                  {fakeRoute}
+                  {inList ? (
+                    <span className="flex h-11 min-w-[64px] items-center justify-center rounded-[22px] border border-[rgba(26,24,19,0.12)] px-3 text-xs font-bold text-text-secondary">
+                      はずす
+                    </span>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={onAddToList}
+                      className="h-11 min-w-[72px] animate-pulse rounded-[22px] border-2 border-accent bg-white px-3 text-xs font-black text-[#8F5E10] ring-4 ring-accent/40 motion-reduce:animate-none"
+                    >
+                      ＋ リスト
+                    </button>
+                  )}
+                </>
+              }
+            />
+          </div>
+        </div>
+  
+        {inList && (
+          <div className="flex shrink-0 flex-col gap-3 border-t border-card-border bg-app px-5 py-3">
+            <div className="flex gap-2.5" aria-hidden>
+              <span className="flex min-h-[3.25rem] flex-1 items-center justify-center gap-2 rounded-[26px] bg-text-primary text-sm font-black text-white ring-4 ring-accent/50">
+                <span>🎰</span>
+                ルーレット
+              </span>
+              <span className="flex min-h-[3.25rem] flex-1 items-center justify-center gap-2 rounded-[26px] bg-accent text-sm font-black text-text-primary ring-4 ring-accent/50">
+                <DoubleThumbsIcon gapColor="var(--accent)" />
+                {senior ? "みんなで決める" : "みんなでスワイプ"}
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={onDone}
+              className="min-h-[3.25rem] rounded-[26px] border border-card-border bg-white text-sm font-black text-text-primary"
+            >
+              はじめる
+            </button>
+          </div>
+        )}
+      </div>
+    </Furi>
   );
 }

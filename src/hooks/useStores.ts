@@ -35,7 +35,9 @@ interface StoresResult {
 // v2: 営業中かどうか(openNow)を追加。v3: 公式ホームページ(websiteUrl)を追加。
 // v4: 閉店時刻(closesAt)を追加。v5: 「移動手段＋何分」で探し、本当の移動時間(travelMinutes)を追加。
 // v6: カフェ・喫茶・パン屋・バーも探すようにした。v7: レストランだけに戻した(v6 の結果を使わないため)。
-const CACHE_KEY = "meshi:lastSearch:v7";
+// v8: ひとことタグの材料(tagInput・cashOnly)を追加(v7 の結果にはないので、タグが出ない店ができていた)。
+// v9: ひとことタグの材料に Google の口コミのまとめ(reviewSummary)を追加。
+const CACHE_KEY = "meshi:lastSearch:v9";
 const CACHE_TTL_MS = 30 * 60 * 1000;
 
 interface CachedSearch {

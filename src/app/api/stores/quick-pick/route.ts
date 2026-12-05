@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
 import {
   opensAtFor,
-  searchNearbyLocations,
   searchNearbyRestaurants,
   searchOpenRestaurantsByText,
-  type ExtraPlaceField,
+  TAG_FIELDS,
+  withTagFields,
   type RawPlace,
 } from "@/lib/google/places";
 import type { Store } from "@/types/store";
@@ -14,7 +14,8 @@ import { keepChainStores, sortByNearest } from "@/lib/meshi/chain-detect";
 import { reverseGeocode } from "@/lib/geo/prefecture";
 import { mentionsDish, pickLocalDishes, type LocalDish } from "@/lib/meshi/local-food";
 import { RANK_TAGS } from "@/lib/meshi/rank-tags";
-import { SECOND_SPOT_RADIUS_M, SECOND_SPOT_TYPES } from "@/lib/meshi/rank-tags/date";
+import { gatherRankCandidates } from "@/lib/meshi/rank-search";
+import { isAlcoholMainStore } from "@/lib/meshi/family-rank";
 import { buildStores } from "@/lib/google/build-stores";
 import { recordStoresWithoutWebsite } from "@/lib/meshi/no-website";
 import { isMockStores } from "@/lib/meshi/dev-mode";
@@ -67,7 +68,15 @@ function matchingOpenTime(place: RawPlace, pick: MealPick, now: number): number 
  * カフェなど種類だけで絞るボタンは searchByTypes、地元は searchLocal。
  */
 export async function POST(request: Request) {
-  let body: { lat?: number; lng?: number; mode?: unknown; minutes?: unknown; id?: unknown };
+  let body: {
+    lat?: number;
+    lng?: number;
+    mode?: unknown;
+    minutes?: unknown;
+    id?: unknown;
+    /** こどもモード: お酒がメインの店(居酒屋・バーなど)を外す */
+    kids?: unknown;
+  };
   try {
     body = await request.json();
   } catch {
@@ -93,28 +102,30 @@ export async function POST(request: Request) {
   }
 
   try {
-    if (pick.kind === "ai") {
-      // AI 判定に失敗したタグ(デートなど)は、店の代わりに理由(emptyMessage)を返す
-      const ranked = await searchAiRanked(lat, lng, reach, pick.rankTag);
-      return NextResponse.json({ ...ranked, reach });
-    }
-    if (pick.kind === "chain") {
-      return NextResponse.json({ ...(await searchChains(lat, lng, reach, pick)), reach });
-    }
-    const stores =
-      pick.kind === "types"
-        ? await searchByTypes(lat, lng, reach, pick)
-        : pick.kind === "local"
-          ? null
-          : await searchMeal(lat, lng, reach, pick);
-    if (stores) return NextResponse.json({ stores, reach });
-    // 地元は、0件のときの理由(場所が分からなかった など)も返す
-    const local = await searchLocal(lat, lng, reach);
-    return NextResponse.json({ ...local, reach });
+    const result = await searchPick(lat, lng, reach, pick);
+    // こどもモードでは、どのボタンでもお酒がメインの店を出さない
+    const stores = body.kids === true ? result.stores.filter((s) => !isAlcoholMainStore(s)) : result.stores;
+    return NextResponse.json({ ...result, stores, reach });
   } catch (err) {
     console.error("[api/stores/quick-pick]", err);
     return NextResponse.json({ error: "failed to fetch stores" }, { status: 502 });
   }
+}
+
+async function searchPick(
+  lat: number,
+  lng: number,
+  reach: Reach,
+  pick: (typeof QUICK_PICKS)[QuickPickId],
+): Promise<{ stores: Store[]; emptyMessage?: string }> {
+  // AI 判定に失敗したタグ(デートなど)は、店の代わりに理由(emptyMessage)を返す
+  if (pick.kind === "ai") return searchAiRanked(lat, lng, reach, pick.rankTag);
+  if (pick.kind === "chain") return searchChains(lat, lng, reach, pick);
+  if (pick.kind === "types") return { stores: await searchByTypes(lat, lng, reach, pick) };
+  if (pick.kind === "meal") return { stores: await searchMeal(lat, lng, reach, pick) };
+  if (pick.kind === "local") return searchLocal(lat, lng, reach);
+  // 家族は判定を こどもモードと共有するので /api/stores/family で探す
+  throw new Error(`${pick.id}: use /api/stores/family`);
 }
 
 /**
@@ -129,7 +140,7 @@ export async function POST(request: Request) {
  */
 async function searchMeal(lat: number, lng: number, reach: Reach, pick: MealPick) {
   const radius = radiusFor(reach);
-  const extra: ExtraPlaceField[] = [pick.servesField, "regularOpeningHours.periods"];
+  const extra = withTagFields([pick.servesField, "regularOpeningHours.periods"]);
   const [firstPage, nearby] = await Promise.all([
     searchOpenRestaurantsByText(lat, lng, radius, undefined, pick.keyword, extra),
     searchNearbyRestaurants(lat, lng, radius, undefined, extra).then((r) => r.places),
@@ -220,7 +231,7 @@ async function searchByTypes(
   pick: TypesPick,
 ): Promise<Store[]> {
   const radius = radiusFor(reach);
-  const fields: ExtraPlaceField[] = ["types"];
+  const fields = withTagFields(["types"]);
   // ジャンルごとに分けて探す(デートなど)か、まとめて人気順・近い順の2回探す(カフェなど)
   const searches = pick.searchGroups
     ? pick.searchGroups.map((g) => ({
@@ -366,7 +377,7 @@ async function searchLocal(
   }
 
   const radius = radiusFor(reach);
-  const fields: ExtraPlaceField[] = ["reviews", "editorialSummary", "types"];
+  const fields = withTagFields(["reviews", "editorialSummary", "types"]);
   const results = await Promise.all(
     dishes.map((dish) =>
       searchOpenRestaurantsByText(lat, lng, radius, undefined, dish.searchKeywords[0], fields)
@@ -461,22 +472,16 @@ function jstMonth(now: number): number {
   return new Date(now + 9 * 60 * 60 * 1000).getUTCMonth() + 1;
 }
 
-/** AI 判定ボタンの候補がこれより少なければ、営業中の店だけの検索で足す。 */
+/** 種類だけで絞るボタン(カフェなど)の候補がこれより少なければ、営業中の店だけの検索で足す。 */
 const ENOUGH_AI_CANDIDATES = 10;
 
 /**
  * AI 判定ボタン(デート・飲みなど。タグごとの設定は @/lib/meshi/rank-tags):
- * 1. 人気順と近い順で(飲みなどはジャンルごとに分けて)、タグの種類の店を探す(口コミなど判定に使う項目も取る)。
- *    営業中の候補が少ないとき(夜など)は、タグの言葉(「居酒屋」など)で営業中の店だけを追加で探す
- * 2. 種類で分かる、タグの必須条件に合わない店を外す
- * 3. 本当の移動時間で、設定の範囲(徒歩10分など)を超える店を外す
- * 4. (デートだけ)候補の近く(300m以内)のバーの数を数える(バーを1回まとめて探す)
- * 5. AI(Gemini)が点数とタグ(デートは向きも)をつけ、点数の高い順に並べる。
+ * 1. 候補店を集める(@/lib/meshi/rank-search。探す・種類で外す・移動時間で外す)
+ * 2. AI(Gemini)が点数とタグ(デートは向きも)をつけ、点数の高い順に並べる。
  *    点数0(必須条件に合わない)の店は外す。AI に聞けなかったときは通常の並びで出す。
- *    デートなど strict のタグは、決まった点数未満の店を出さず、AI に聞けなかったときは店を出さずに
- *    「判定に失敗しました」と返す。チェーン店を外すタグ(デート)は、店名で外す
- * Google を呼ぶのは、お店の検索2回(飲みのようにジャンルごとに分けて探すタグはジャンルの数。
- * 候補が少ないときは+1回) + 移動時間。
+ *    strict のタグは、決まった点数未満の店を出さず、AI に聞けなかったときは店を出さずに
+ *    「判定に失敗しました」と返す
  */
 async function searchAiRanked(
   lat: number,
@@ -485,112 +490,10 @@ async function searchAiRanked(
   tagId: AiRankTagId,
 ): Promise<{ stores: Store[]; emptyMessage?: string }> {
   const tag = RANK_TAGS[tagId];
-  const radius = radiusFor(reach);
-  // ジャンルごとに分けて探す(飲みなど)か、まとめて人気順・近い順の2回探す
-  const searches = tag.searchGroups
-    ? tag.searchGroups.map((g) => ({
-        label: g.label,
-        run: () =>
-          searchNearbyRestaurants(
-            lat,
-            lng,
-            radius,
-            g.primaryTypes,
-            tag.fields,
-            "POPULARITY",
-            g.excludedPrimaryTypes,
-          ),
-      }))
-    : [
-        {
-          label: "popular",
-          run: () => searchNearbyRestaurants(lat, lng, radius, tag.primaryTypes, tag.fields),
-        },
-        {
-          label: "nearest",
-          run: () =>
-            searchNearbyRestaurants(lat, lng, radius, tag.primaryTypes, tag.fields, "DISTANCE"),
-        },
-      ];
-  let calls = searches.length;
-  const [results, bars] = await Promise.all([
-    Promise.all(
-      searches.map((s) =>
-        s.run().catch((err) => {
-          // 1つのジャンルが失敗しても、ほかのジャンルの結果で続ける(全部失敗したらエラー)
-          console.error(`[api/stores/quick-pick] ${tag.id}: ${s.label} search failed`, err);
-          return null;
-        }),
-      ),
-    ),
-    // 候補の端から300m先のバーまで数えられるように、少し広く探す。失敗しても0軒として続ける
-    tag.needsBars
-      ? searchNearbyLocations(lat, lng, radius + SECOND_SPOT_RADIUS_M, SECOND_SPOT_TYPES).catch(
-          (err) => {
-            console.error(`[api/stores/quick-pick] ${tag.id}: bar search failed`, err);
-            return [];
-          },
-        )
-      : Promise.resolve([]),
-  ]);
-
-  if (results.every((r) => r === null)) throw new Error(`${tag.id}: all searches failed`);
-  const perSearch = searches.map((s, i) => `${s.label} ${results[i]?.places.length ?? "失敗"}`);
-  // 見つかったグループ(AI に渡す候補を、グループから順番に取るため)
-  const groupOf = new Map<string, number>();
-  results.forEach((r, i) => r?.places.forEach((p) => groupOf.has(p.id) || groupOf.set(p.id, i)));
-
-  const rawById = new Map<string, RawPlace>();
-  /**
-   * 候補に足す。種類で分かる向かない店(主な種類・サブの種類)は外す。
-   * onlyTagTypes: 言葉で探した店は種類で絞られていないので、タグで探す種類の店だけ残す(銭湯などを外す)
-   */
-  const add = (places: RawPlace[], onlyTagTypes = false) => {
-    for (const p of places) {
-      if (rawById.has(p.id)) continue;
-      if (tag.excludedTypes.has(p.primaryType ?? "")) continue;
-      if ((p.types ?? []).some((t) => tag.excludedAnyTypes.has(t))) continue;
-      if (onlyTagTypes && !tag.primaryTypes.includes(p.primaryType ?? "")) continue;
-      if (tag.excludeChains && findChain(p.displayName?.text ?? "")) continue;
-      rawById.set(p.id, p);
-    }
-  };
-  add(results.flatMap((r) => r?.places ?? []));
-  // 人気順・近い順の20件は閉まった店で埋まることがある(夜など)。営業中の候補が少なければ、
-  // 営業中の店だけを言葉で追加で探す。失敗しても今の候補で続ける
-  let added = 0;
-  if (rawById.size < ENOUGH_AI_CANDIDATES) {
-    const before = rawById.size;
-    calls++;
-    try {
-      const open = await searchOpenRestaurantsByText(
-        lat,
-        lng,
-        radius,
-        undefined,
-        tag.openSearchKeyword,
-        tag.fields,
-      );
-      add(open.places, true);
-    } catch (err) {
-      console.error(`[api/stores/quick-pick] ${tag.id}: open-now search failed`, err);
-    }
-    added = rawById.size - before;
-  }
-  const now = Date.now();
-  const built = buildStores([...rawById.values()], { lat, lng }, (p) => opensAtFor(p, now) ?? null);
-  recordStoresWithoutWebsite(built);
-  const reachable = interleaveByGroup(
-    await filterByTravelTime({ lat, lng }, built, reach),
-    groupOf,
-  );
-
+  const { reachable, rawById, bars, now, log } = await gatherRankCandidates(lat, lng, reach, tag);
   const ranks = await rankWithAi(tag, reachable, rawById, { now, bars });
   console.info(
-    `[api/stores/quick-pick] ${tag.id} ${reach.mode} ${reach.minutes}min (${radius}m): ` +
-      `Google calls ${calls} [${perSearch.join(", ")}], ` +
-      `open-now added ${added}, candidates ${rawById.size}, reachable ${reachable.length}, ` +
-      `bars ${bars.length}, ` +
+    `[api/stores/quick-pick] ${log}, ` +
       `ranked ${ranks ? "yes" : tag.strict ? "no (failure message)" : "no (normal order)"}`,
   );
   if (ranks) return { stores: orderByRank(tag, reachable, ranks) };
@@ -619,7 +522,7 @@ async function searchChains(
   const search = async (keyword: string, pageToken?: string) => {
     calls++;
     try {
-      return await searchOpenRestaurantsByText(lat, lng, radius, pageToken, keyword);
+      return await searchOpenRestaurantsByText(lat, lng, radius, pageToken, keyword, TAG_FIELDS);
     } catch (err) {
       // 1つのキーワードが失敗しても、ほかのキーワードの結果で続ける
       console.error(`[api/stores/quick-pick] chain: search "${keyword}" failed`, err);
@@ -652,27 +555,6 @@ async function searchChains(
       `shown ${reachable.length}`,
   );
   return { stores: reachable };
-}
-
-/**
- * 見つかったグループから順番に1軒ずつ並べ直す(居酒屋→バー→海鮮→その他→居酒屋…)。
- * AI に渡す候補は先頭から最大25軒なので、1つのジャンルだけで埋まらないようにする。
- * グループのない店(言葉で追加で探した店)は最後に並べる。グループの中の順番は変えない。
- */
-function interleaveByGroup(stores: Store[], groupOf: Map<string, number>): Store[] {
-  const queues = new Map<number, Store[]>();
-  const rest: Store[] = [];
-  for (const s of stores) {
-    const g = groupOf.get(s.placeId);
-    if (g === undefined) rest.push(s);
-    else queues.set(g, [...(queues.get(g) ?? []), s]);
-  }
-  const lists = [...queues.entries()].sort(([a], [b]) => a - b).map(([, list]) => list);
-  const out: Store[] = [];
-  for (let i = 0; lists.some((l) => i < l.length); i++) {
-    for (const l of lists) if (i < l.length) out.push(l[i]);
-  }
-  return [...out, ...rest];
 }
 
 /** チェーン店で、残すカテゴリ(飲みの「居酒屋」など)ではない店か。 */

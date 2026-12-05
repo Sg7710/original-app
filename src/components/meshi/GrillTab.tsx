@@ -24,6 +24,7 @@ import {
 import { ChoiceReplies } from "@/components/grill-me/ChoiceReplies";
 import { FreeReply } from "@/components/grill-me/FreeReply";
 import { useSeniorWords } from "@/hooks/useDisplayMode";
+import { Furi, NoFuri } from "@/components/Furi";
 
 /** 会話の最初の AI の発言(アプリの決まり文句で、AI には送らない)と、最初の選択肢。 */
 const OPENING: GrillMessage = {
@@ -161,6 +162,7 @@ export function GrillTab({ chat, onChatChange, coords, reach, onDeck }: GrillTab
     panel = (
       <ChoiceReplies
         choices={choices}
+        fromAi={chat.messages.length > 1}
         disabled={thinking}
         onChoose={(c) => answer(c)}
         onTypeInstead={() => setMode("free")}
@@ -185,58 +187,61 @@ export function GrillTab({ chat, onChatChange, coords, reach, onDeck }: GrillTab
   }
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col bg-paper font-sans text-ink">
-      {/* 文字を大きくする設定では、ロゴの部分も会話と一緒にスクロールする(固定すると、会話と選択肢の
-          ための場所がほとんど残らないため) */}
-      {!largeText && <GrillMeHeader />}
-
-      {/* 会話と下の操作エリアを1つのスクロールにまとめる。会話はロゴのすぐ下から始まり、
-          操作エリア(選択肢・入力欄)は親指の届く画面の下に置く。会話が長くなったら、
-          操作エリアは sticky で下に貼りついたまま、会話だけがスクロールする */}
-      <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
-        {largeText && <GrillMeHeader />}
-        <div role="log" aria-live="polite" className="flex flex-col gap-4 px-7 pb-2 pt-7">
-          <AiNameRow />
-          {chat.messages.map((m, i) => (
-            <ChatMessage key={i} role={m.role}>
-              {m.text}
-            </ChatMessage>
-          ))}
-          {thinking && <ThinkingMessage />}
-
-          {chat.conditions && (
-            <ConditionsCard
-              conditions={chat.conditions}
-              searching={searching}
-              onSwipe={() => startSwipe(chat.conditions!)}
-              onRestart={restart}
-            />
-          )}
-
-          {error && (
-            <p role="alert" className="text-base font-bold text-danger">
-              {error}
-            </p>
-          )}
+    <Furi>
+      <div className="flex min-h-0 flex-1 flex-col bg-paper font-sans text-ink">
+        {/* 文字を大きくする設定では、ロゴの部分も会話と一緒にスクロールする(固定すると、会話と選択肢の
+            ための場所がほとんど残らないため) */}
+        {!largeText && <GrillMeHeader />}
+  
+        {/* 会話と下の操作エリアを1つのスクロールにまとめる。会話はロゴのすぐ下から始まり、
+            操作エリア(選択肢・入力欄)は親指の届く画面の下に置く。会話が長くなったら、
+            操作エリアは sticky で下に貼りついたまま、会話だけがスクロールする */}
+        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+          {largeText && <GrillMeHeader />}
+          <div role="log" aria-live="polite" className="flex flex-col gap-4 px-7 pb-2 pt-7">
+            <AiNameRow />
+            {chat.messages.map((m, i) => (
+              <ChatMessage key={i} role={m.role}>
+                {/* こどもモードの読みは、最初の決まり文句だけに付ける(AI の返事・自分の入力には付けない) */}
+                {i === 0 ? m.text : <NoFuri>{m.text}</NoFuri>}
+              </ChatMessage>
+            ))}
+            {thinking && <ThinkingMessage />}
+  
+            {chat.conditions && (
+              <ConditionsCard
+                conditions={chat.conditions}
+                searching={searching}
+                onSwipe={() => startSwipe(chat.conditions!)}
+                onRestart={restart}
+              />
+            )}
+  
+            {error && (
+              <p role="alert" className="text-base font-bold text-danger">
+                {error}
+              </p>
+            )}
+          </div>
+  
+          {/* 返し方の欄は下に固定する。ただし文字を大きくする設定では、欄が高くなって会話を隠すので、
+              固定せずに会話と一緒にスクロールする(globals.css の .grill-reply) */}
+          <div className="grill-reply sticky bottom-0 mt-auto flex flex-col gap-2.5 bg-paper px-6 pb-4 pt-4">
+            {panel}
+            {started && !chat.conditions && !thinking && (
+              <button
+                type="button"
+                onClick={restart}
+                className="min-h-11 self-center px-2 text-base text-ink underline underline-offset-4"
+              >
+                最初からやり直す
+              </button>
+            )}
+          </div>
+          <div ref={bottomRef} />
         </div>
-
-        {/* 返し方の欄は下に固定する。ただし文字を大きくする設定では、欄が高くなって会話を隠すので、
-            固定せずに会話と一緒にスクロールする(globals.css の .grill-reply) */}
-        <div className="grill-reply sticky bottom-0 mt-auto flex flex-col gap-2.5 bg-paper px-6 pb-4 pt-4">
-          {panel}
-          {started && !chat.conditions && !thinking && (
-            <button
-              type="button"
-              onClick={restart}
-              className="min-h-11 self-center px-2 text-base text-ink underline underline-offset-4"
-            >
-              最初からやり直す
-            </button>
-          )}
-        </div>
-        <div ref={bottomRef} />
       </div>
-    </div>
+    </Furi>
   );
 }
 
@@ -254,57 +259,61 @@ function ConditionsCard({
 }) {
   const w = useSeniorWords();
   return (
-    <section
-      aria-label="AIが決めた条件"
-      className="flex flex-col gap-3 rounded-[20px] border border-ink bg-white p-5"
-    >
-      <ReplyHeading>この条件で探します</ReplyHeading>
-      <dl className="flex flex-col gap-2 text-base">
-        <ConditionRow label="気分" value={conditions.moods.join("・") || "おまかせ"} />
-        <ConditionRow
-          label="お店の種類"
-          value={conditions.types.map((t) => GRILL_PLACE_TYPES[t]).join(" / ")}
-        />
-        <ConditionRow label="検索語" value={conditions.keyword} />
-        {conditions.mustHave && (
+    <Furi>
+      <section
+        aria-label="AIが決めた条件"
+        className="flex flex-col gap-3 rounded-[20px] border border-ink bg-white p-5"
+      >
+        <ReplyHeading>この条件で探します</ReplyHeading>
+        <dl className="flex flex-col gap-2 text-base">
+          <ConditionRow label="気分" value={conditions.moods.join("・") || "おまかせ"} />
           <ConditionRow
-            label="外せない条件"
-            value={`${conditions.mustHave}（口コミで確かめます）`}
+            label="お店の種類"
+            value={conditions.types.map((t) => GRILL_PLACE_TYPES[t]).join(" / ")}
           />
-        )}
-        <ConditionRow
-          label="予算"
-          value={
-            conditions.maxPriceTier === null
-              ? "設定のまま"
-              : priceLimitLabel(conditions.maxPriceTier)
-          }
-        />
-      </dl>
-      <button
-        type="button"
-        onClick={onSwipe}
-        disabled={searching}
-        className="mt-1 min-h-[3.25rem] rounded-full bg-ink text-base font-bold text-paper disabled:cursor-wait"
-      >
-        {searching ? "お店を探しています…" : w("これでスワイプ")}
-      </button>
-      <button
-        type="button"
-        onClick={onRestart}
-        className="min-h-11 self-center px-2 text-base text-ink underline underline-offset-4"
-      >
-        最初からやり直す
-      </button>
-    </section>
+          <ConditionRow label="検索語" value={conditions.keyword} />
+          {conditions.mustHave && (
+            <ConditionRow
+              label="外せない条件"
+              value={`${conditions.mustHave}（口コミで確かめます）`}
+            />
+          )}
+          <ConditionRow
+            label="予算"
+            value={
+              conditions.maxPriceTier === null
+                ? "設定のまま"
+                : priceLimitLabel(conditions.maxPriceTier)
+            }
+          />
+        </dl>
+        <button
+          type="button"
+          onClick={onSwipe}
+          disabled={searching}
+          className="mt-1 min-h-[3.25rem] rounded-full bg-ink text-base font-bold text-paper disabled:cursor-wait"
+        >
+          {searching ? "お店を探しています…" : w("これでスワイプ")}
+        </button>
+        <button
+          type="button"
+          onClick={onRestart}
+          className="min-h-11 self-center px-2 text-base text-ink underline underline-offset-4"
+        >
+          最初からやり直す
+        </button>
+      </section>
+    </Furi>
   );
 }
 
 function ConditionRow({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex gap-3">
-      <dt className="w-24 shrink-0 text-muted">{label}</dt>
-      <dd className="min-w-0 flex-1 font-bold text-ink">{value}</dd>
-    </div>
+    <Furi>
+      <div className="flex gap-3">
+        <dt className="w-24 shrink-0 text-muted">{label}</dt>
+        <dd className="min-w-0 flex-1 font-bold text-ink">{value}</dd>
+      </div>
+    </Furi>
   );
 }

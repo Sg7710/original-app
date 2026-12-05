@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import type { LocationStatus } from "@/hooks/useLocation";
 import { useOnboarding } from "@/hooks/useOnboarding";
 import { FRAME_CLASS } from "./frame";
+import { Furi } from "@/components/Furi";
 
 interface LocationPermissionProps {
   status: LocationStatus;
@@ -90,21 +91,23 @@ export function LocationPermission({
   })();
 
   return (
-    <div className={FRAME_CLASS}>
-      <div className="flex flex-1 flex-col items-center justify-center gap-2 px-8 text-center">
-        <h2 className="text-lg font-bold text-text-primary">{content.title}</h2>
-        {content.body && <p className="text-sm text-text-secondary">{content.body}</p>}
-        {content.actionLabel && (
-          <button
-            type="button"
-            onClick={onRequest}
-            className="mt-4 h-12 rounded-full bg-accent px-6 text-sm font-bold text-text-primary"
-          >
-            {content.actionLabel}
-          </button>
-        )}
+    <Furi>
+      <div className={FRAME_CLASS}>
+        <div className="flex flex-1 flex-col items-center justify-center gap-2 px-8 text-center">
+          <h2 className="text-lg font-bold text-text-primary">{content.title}</h2>
+          {content.body && <p className="text-sm text-text-secondary">{content.body}</p>}
+          {content.actionLabel && (
+            <button
+              type="button"
+              onClick={onRequest}
+              className="mt-4 h-12 rounded-full bg-accent px-6 text-sm font-bold text-text-primary"
+            >
+              {content.actionLabel}
+            </button>
+          )}
+        </div>
+        {footer}
       </div>
-      {footer}
-    </div>
+    </Furi>
   );
 }

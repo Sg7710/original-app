@@ -30,8 +30,8 @@ export interface RankContext {
   bars: { id: string; lat: number; lng: number }[];
 }
 
-/** タグごとの設定。 */
-export interface RankTagConfig {
+/** AI に渡す候補店の探し方(タグごとの設定と、家族・こどもの判定で共通)。 */
+export interface RankSearchConfig {
   /** ログに出す名前 */
   id: string;
   /** 候補にする店の「主な種類」(最大50) */
@@ -67,6 +67,12 @@ export interface RankTagConfig {
   openSearchKeyword: string;
   /** 店名でチェーン店(@/lib/data/chain-stores)を外すか */
   excludeChains?: boolean;
+  /** AI に渡す前に、コードで外す店(家族: 店内で食べられない店・居酒屋チェーンなど) */
+  excludePlace?: (place: RawPlace) => boolean;
+}
+
+/** タグごとの設定。 */
+export interface RankTagConfig extends RankSearchConfig {
   /**
    * きびしく判定するタグ(デートなど)の設定。ないときは、点数0の店だけ外し、AI に聞けなかったときは
    * 通常の並びで出す。あるときは:
@@ -106,6 +112,29 @@ export function reviewsOf(raw: RawPlace | undefined): string[] {
     .filter((t) => t.length > 0)
     .map((t) => t.slice(0, REVIEW_CHARS));
 }
+
+/**
+ * 候補店の判定を AI(Gemini)に聞き、返事の JSON を返す。15秒を過ぎたら失敗(例外)にする。
+ * 返事の形の確かめ(zod)は呼ぶ側で行う。
+ */
+export async function askRankModel(label: string, prompt: string, schema: object): Promise<unknown> {
+  return Promise.race([
+    generateJson({
+      label,
+      system: "あなたは飲食店データから、条件に合う店を判定する役です。指示どおりの JSON だけを返します。",
+      contents: [{ role: "user", parts: [{ text: prompt }] }],
+      schema,
+      maxOutputTokens: 6000,
+      timeoutMs: MODEL_TIMEOUT_MS,
+    }),
+    new Promise<never>((_, reject) =>
+      setTimeout(() => reject(new Error(`${label} timed out`)), RANK_TIMEOUT_MS),
+    ),
+  ]);
+}
+
+/** AI に渡す候補の数(15秒に収めるため)。 */
+export { MAX_CANDIDATES as MAX_RANK_CANDIDATES };
 
 /** AI の返事の形(タグに向きがあれば label も)。 */
 function schemasFor(tag: RankTagConfig) {
@@ -163,20 +192,11 @@ export async function rankWithAi(
   const seconds = () => ((Date.now() - startedAt) / 1000).toFixed(1);
 
   try {
-    const json = await Promise.race([
-      generateJson({
-        label: `${tag.id}-rank`,
-        system:
-          "あなたは飲食店データから、条件に合う店を判定する役です。指示どおりの JSON だけを返します。",
-        contents: [{ role: "user", parts: [{ text: tag.prompt(JSON.stringify(data), ctx) }] }],
-        schema: schemas.gemini,
-        maxOutputTokens: 6000,
-        timeoutMs: MODEL_TIMEOUT_MS,
-      }),
-      new Promise<never>((_, reject) =>
-        setTimeout(() => reject(new Error(`${tag.id}-rank timed out`)), RANK_TIMEOUT_MS),
-      ),
-    ]);
+    const json = await askRankModel(
+      `${tag.id}-rank`,
+      tag.prompt(JSON.stringify(data), ctx),
+      schemas.gemini,
+    );
     const parsed = schemas.zod.safeParse(json);
     if (!parsed.success) throw new Error(`unexpected ${tag.id}-rank reply`);
 

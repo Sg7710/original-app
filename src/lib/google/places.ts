@@ -104,6 +104,35 @@ export interface RawPlace {
   goodForGroups?: boolean;
   /** 口コミの件数 */
   userRatingCount?: number;
+  /** 家族・こどもの判定用(Google に情報がなければ入らない) */
+  goodForChildren?: boolean;
+  menuForChildren?: boolean;
+  servesDessert?: boolean;
+  /**
+   * Google が口コミ全体を AI でまとめた文章(ひとことタグの材料。画面には出さない)。
+   * 料金区分は reviews と同じ Enterprise + Atmosphere
+   */
+  reviewSummary?: { text?: { text?: string } };
+  /** 支払い方法。acceptsCashOnly が true なら現金のみ(ひとことタグの「現金のみ」) */
+  paymentOptions?: {
+    acceptsCreditCards?: boolean;
+    acceptsDebitCards?: boolean;
+    acceptsCashOnly?: boolean;
+    acceptsNfc?: boolean;
+  };
+  /** 店内で食べられるか(false = テイクアウト・宅配だけの店) */
+  dineIn?: boolean;
+  takeout?: boolean;
+  restroom?: boolean;
+  parkingOptions?: {
+    freeParkingLot?: boolean;
+    paidParkingLot?: boolean;
+    freeStreetParking?: boolean;
+    paidStreetParking?: boolean;
+    valetParking?: boolean;
+    freeGarageParking?: boolean;
+    paidGarageParking?: boolean;
+  };
   /** いつもの営業時間。day は 0 = 日曜。close がなければ24時間営業 */
   regularOpeningHours?: {
     periods?: Array<{
@@ -131,7 +160,39 @@ export type ExtraPlaceField =
   | "servesCocktails"
   | "goodForGroups"
   | "userRatingCount"
-  | "types";
+  | "types"
+  | "goodForChildren"
+  | "menuForChildren"
+  | "servesDessert"
+  | "dineIn"
+  | "takeout"
+  | "restroom"
+  | "parkingOptions"
+  | "paymentOptions"
+  | "reviewSummary";
+
+/**
+ * ひとことタグ(@/lib/meshi/store-tags)の材料にする項目。お店を探すときに一緒に取る
+ * (検索の回数は増えない。料金区分は Enterprise + Atmosphere)。
+ */
+export const TAG_FIELDS: ExtraPlaceField[] = [
+  "reviews",
+  "editorialSummary",
+  "paymentOptions",
+  "servesBeer",
+  "servesWine",
+  "servesDessert",
+  "menuForChildren",
+  "goodForGroups",
+  "reservable",
+  // 口コミ5件より多くの口コミをもとにしたまとめ(名物が書かれていることが多い)
+  "reviewSummary",
+];
+
+/** 足す項目を、重ならないようにまとめる。 */
+export function withTagFields(fields: ExtraPlaceField[] = []): ExtraPlaceField[] {
+  return [...new Set([...fields, ...TAG_FIELDS])];
+}
 
 function extraMask(extraFields: ExtraPlaceField[]): string {
   return extraFields.map((f) => `,places.${f}`).join("");
