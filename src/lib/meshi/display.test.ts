@@ -8,7 +8,9 @@ describe("modeAfterTextSizeChange", () => {
   });
   it("モードの大きさと違えば、モードの選択を外す(custom)", () => {
     expect(modeAfterTextSizeChange("standard", "large")).toBe("custom");
-    expect(modeAfterTextSizeChange("lowVision", "large")).toBe("custom");
+  });
+  it("大きさ以外の変更も含むモード(シニア・見えにくい方)は、大きさを変えても選ばれたまま", () => {
+    expect(modeAfterTextSizeChange("lowVision", "large")).toBe("lowVision");
   });
   it("すでに custom なら custom のまま", () => {
     expect(modeAfterTextSizeChange("custom", "xlarge")).toBe("custom");

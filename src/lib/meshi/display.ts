@@ -82,7 +82,7 @@ export const TEXT_SIZE_IDS = TEXT_SIZES.map((s) => s.id);
 
 /**
  * 大きさを自分で変えたときのモード。今のモードの大きさと同じなら今のモードのまま、
- * 違えば custom(どのモードとも合わない)にする。ただし大きさ以外の変更も含むモード(シニア)は
+ * 違えば custom(どのモードとも合わない)にする。ただし大きさ以外の変更も含むモード(シニア・見えにくい方)は
  * 選ばれたままにする。
  */
 export function modeAfterTextSizeChange(mode: DisplayMode, textSize: TextSize): DisplayMode {
