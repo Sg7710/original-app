@@ -53,6 +53,7 @@ export function FavListMineView({
   onRemove,
 }: FavListMineViewProps) {
   const w = useSeniorWords();
+  const pollLabel = w("みんなでスワイプ");
   const [rouletteOpen, setRouletteOpen] = useState(false);
   const [pollOpen, setPollOpen] = useState(false);
   /** 投票を作ったら「投票中」の帯を読み直す */
@@ -171,16 +172,31 @@ export function FavListMineView({
             onClick={() => setRouletteOpen(true)}
             className="flex min-h-[3.25rem] flex-1 items-center justify-center gap-2 rounded-[26px] bg-text-primary text-sm font-black text-white shadow-card"
           >
-            <span aria-hidden>🎰</span>
+            <span aria-hidden className="lv-hide">
+              🎰
+            </span>
             ルーレット
           </button>
           <button
             type="button"
             onClick={() => setPollOpen(true)}
-            className="flex min-h-[3.25rem] flex-1 items-center justify-center gap-2 rounded-[26px] bg-accent text-sm font-black text-text-primary shadow-card"
+            className="flex min-h-[3.25rem] flex-1 items-center justify-center gap-2 rounded-[26px] bg-accent text-sm font-black text-text-primary shadow-card [html[data-display-mode=lowVision]_&]:px-3"
           >
-            <DoubleThumbsIcon gapColor="var(--accent)" />
-            {w("みんなでスワイプ")}
+            {/* 見えにくい方モードでは、横幅に入りきらないので絵を外し、「みんなで／スワイプ」の切れ目で2行にする */}
+            <span className="lv-hide">
+              <DoubleThumbsIcon gapColor="var(--accent)" />
+            </span>
+            <span className="[html[data-display-mode=lowVision]_&]:[word-break:keep-all]">
+              {pollLabel.startsWith("みんなで") ? (
+                <>
+                  みんなで
+                  <wbr />
+                  {pollLabel.slice("みんなで".length)}
+                </>
+              ) : (
+                pollLabel
+              )}
+            </span>
           </button>
         </div>
         {pollOpen && (

@@ -41,17 +41,21 @@ export function Header({ locationStatus, reach, maxPriceTier, onOpenConditions }
   return (
     // 狭い画面・大きい文字で1行に入らないときは、「…」で切らずに現在地の表示を下の行へ回す
     <Furi>
-      <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-2 gap-y-1.5 px-5 pt-5">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-2 gap-y-1.5 px-5 pt-[20px]">
         <button
           type="button"
           onClick={onOpenConditions}
           aria-label={`探す条件を変える（いまは ${conditions}）`}
-          className="flex min-h-11 max-w-full items-center gap-1.5 rounded-full border border-card-border bg-white px-3.5 text-xs font-bold text-text-primary shadow-[0_2px_8px_rgba(26,24,19,0.06)]"
+          className="flex min-h-[min(2.75rem,48px)] max-w-full items-center gap-1.5 rounded-full border border-card-border bg-white px-3.5 text-xs font-bold text-text-primary shadow-[0_2px_8px_rgba(26,24,19,0.06)]"
         >
           <SlidersIcon />
           <span className="font-mono">{conditions}</span>
         </button>
-        <p className="flex min-w-0 items-center gap-1.5 text-xs font-bold text-text-secondary">
+        {/* 見えにくい方モードでは、取れたあとの「現在地を取得しました」は出さない(写真の場所を空けるため)。
+            取れないとき・取っている途中は出す */}
+        <p
+          className={`flex min-w-0 items-center gap-1.5 text-xs font-bold text-text-secondary ${locationStatus === "granted" ? "lv-hide" : ""}`}
+        >
           <span
             aria-hidden
             className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[0.625rem] font-black leading-none ${STATUS_ICON[locationStatus].className}`}

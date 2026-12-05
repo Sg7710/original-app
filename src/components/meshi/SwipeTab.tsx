@@ -76,7 +76,7 @@ export function SwipeTab({
 
   return (
     <Furi>
-      <div className="flex flex-1 flex-col px-5 pt-4">
+      <div className="flex flex-1 flex-col px-5 pt-[16px]">
         {liveRegion}
         {/* カードを投げたとき、この枠の外まで切れずに飛んでいけるよう overflow は見せる */}
         <div className="relative flex-1">
@@ -95,7 +95,8 @@ export function SwipeTab({
             />
           ))}
         </div>
-        <div className="flex items-center justify-center gap-4 py-5">
+        {/* 上下のすき間は文字の大きさで広げない(文字を大きくすると、そのぶん写真が小さくなるので詰める) */}
+        <div className="flex items-center justify-center gap-4 py-[20px] [html[data-text-size]_&]:py-[12px]">
           <button
             type="button"
             aria-label={senior ? "見送る" : "パスする"}
@@ -113,7 +114,7 @@ export function SwipeTab({
             👍 食べたい
           </button>
         </div>
-        <p className="pb-4 text-center font-mono text-xs text-text-tertiary">
+        <p className="pb-[16px] text-center font-mono text-xs text-text-tertiary [html[data-text-size]_&]:pb-[8px]">
           {current}/{total}
         </p>
       </div>

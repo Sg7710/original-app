@@ -479,10 +479,11 @@ export const StoreCard = forwardRef<StoreCardHandle, StoreCardProps>(function St
       </div>
 
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[18px] bg-white">
-        {/* 文字を大きくしても写真が消えないように、最低でもカードの3割は写真にする */}
+        {/* 文字を大きくしても写真が消えないように、最低でもカードの3割は写真にする。
+            文字を大きくする設定(大・特大)では4割にして、入りきらないときは特徴のタグを出さない(店名と値段は切らない) */}
         <div
           ref={photoAreaRef}
-          className="relative min-h-[30%] flex-1 overflow-hidden bg-tab-active"
+          className="relative min-h-[30%] flex-1 overflow-hidden bg-tab-active [html[data-text-size]_&]:min-h-[40%]"
         >
           {hasGap && (
             // すき間を埋めるぼかし。強めにぼかして暗くし、モザイクっぽさを消す。
@@ -596,10 +597,10 @@ export const StoreCard = forwardRef<StoreCardHandle, StoreCardProps>(function St
             </>
           )}
         </div>
-        <div className="flex flex-col gap-1 px-5 py-[min(1rem,14px)]">
+        <div className="flex flex-col gap-1 px-5 py-[min(1rem,14px)] [html[data-text-size]_&]:min-h-0 [html[data-text-size]_&]:overflow-hidden [&>*]:shrink-0">
           {/* 店名は2行まで(長い店名・大きい文字で写真を押し出さないように)。文字を大きくする設定でも
               28px までにする(もともと大きい文字なので、それ以上は写真が小さくなりすぎる) */}
-          <h2 className="line-clamp-2 text-[min(1.625rem,28px)] font-black leading-tight text-text-primary">
+          <h2 className="name-wrap line-clamp-2 text-[min(1.625rem,28px)] font-black leading-tight text-text-primary">
             <NoFuri>{store.name}</NoFuri>
           </h2>
           {senior ? (
@@ -622,9 +623,11 @@ export const StoreCard = forwardRef<StoreCardHandle, StoreCardProps>(function St
                 ))}
             </p>
           ) : (
-            <p className="truncate font-mono text-sm text-text-secondary">
+            // 文字を大きくする設定では「…」で切らずに、値段を次の行へ回す(値段の途中では切らない)
+            <p className="truncate font-mono text-sm text-text-secondary [html[data-text-size]_&]:whitespace-normal">
               {showTravelTime ? <TravelTime store={store} /> : OPEN_STATUS_TEXT[status]}
-              {store.price ? ` / ${store.price}` : ""}
+              {store.price ? " " : ""}
+              {store.price && <span className="whitespace-nowrap">/ {store.price}</span>}
             </p>
           )}
           <TagRow good={goodTags} caution={oneLiners?.caution ?? null} />
@@ -638,12 +641,26 @@ export const StoreCard = forwardRef<StoreCardHandle, StoreCardProps>(function St
 /**
  * 店名の下のタグの行。良い特徴(最大3つ)と、注意タグ(「現金のみ」「行列あり」。1つまで、色を変える)。
  * 3つ並べて折り返してしまうときは、良い特徴を2つまでに減らす(画面に描いたあとで測る)。
+ * 文字を大きくして写真の場所を残したとき、カードの下にはみ出す(途中で切れる)なら、行ごと見せない
+ * (特徴は、お店の詳しい画面で見られる)。
  */
 function TagRow({ good, caution }: { good: string[]; caution: string | null }) {
   const listRef = useRef<HTMLUListElement>(null);
   const key = `${good.join("|")}#${caution ?? ""}`;
   const [fit, setFit] = useState<{ key: string; limit: number }>({ key, limit: MAX_GOOD_TAGS });
   const limit = fit.key === key ? fit.limit : MAX_GOOD_TAGS;
+  const [overflow, setOverflow] = useState(false);
+  useLayoutEffect(() => {
+    const list = listRef.current;
+    const box = list?.parentElement;
+    if (!list || !box) return;
+    const check = () =>
+      setOverflow(list.getBoundingClientRect().bottom > box.getBoundingClientRect().bottom + 0.5);
+    check();
+    const observer = new ResizeObserver(check);
+    observer.observe(box);
+    return () => observer.disconnect();
+  }, [key]);
   useLayoutEffect(() => {
     const list = listRef.current;
     if (!list || limit <= 2 || good.length <= 2) return;
@@ -653,7 +670,11 @@ function TagRow({ good, caution }: { good: string[]; caution: string | null }) {
   if (good.length === 0 && !caution) return null;
   return (
     <Furi>
-      <ul ref={listRef} className="mt-1 flex flex-wrap gap-1.5" aria-label="お店の特徴">
+      <ul
+        ref={listRef}
+        className={`mt-1 flex flex-wrap gap-1.5 ${overflow ? "invisible" : ""}`}
+        aria-label="お店の特徴"
+      >
         {good.slice(0, limit).map((tag) => (
           <li
             key={tag}

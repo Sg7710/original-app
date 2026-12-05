@@ -201,3 +201,15 @@ label,
     animation-duration: 0.001ms !important;
   }
 }
+
+/* 店名の折り返し: 文字を大きくしたとき、店名がスペースのところで折り返すようにする
+   (「ラーメン山岡家 越前／店」ではなく「ラーメン山岡家／越前店」)。スペースのない長い店名は、入りきらないところで折り返す */
+html[data-text-size] .name-wrap {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* 見えにくい方モード: 数字だけ別の字体(等幅)にすると漢字とのバランスが悪いので、普通の文字と同じ字体にする */
+html[data-display-mode="lowVision"] .font-mono {
+  font-family: var(--font-sans);
+}

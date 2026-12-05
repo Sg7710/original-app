@@ -72,7 +72,7 @@ export function QuickPickBar({
     <Furi>
       <div className="shrink-0">
         <div
-          className="flex gap-2 overflow-x-auto px-5 pb-1 pt-2 [scrollbar-width:none]"
+          className="flex gap-2 overflow-x-auto px-5 pb-[4px] pt-[8px] [scrollbar-width:none]"
           role="group"
           aria-label="条件のボタン"
         >
@@ -96,7 +96,7 @@ export function QuickPickBar({
                   setNotice(null);
                   onPick(id);
                 }}
-                className={`flex h-9 shrink-0 items-center gap-1 rounded-full px-3.5 text-xs font-bold ${
+                className={`flex h-[min(2.25rem,40px)] shrink-0 items-center gap-1 rounded-full px-3.5 text-xs font-bold ${
                   active
                     ? "bg-text-primary text-white"
                     : usable

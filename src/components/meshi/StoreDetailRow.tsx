@@ -124,7 +124,7 @@ export function StoreDetailRow({
     <Furi>
       <>
         <div className="flex items-start gap-2 px-0.5">
-          <p className="min-w-0 flex-1 text-[0.9375rem] font-bold leading-snug text-text-primary">
+          <p className="name-wrap min-w-0 flex-1 text-[0.9375rem] font-bold leading-snug text-text-primary">
             <NoFuri>{store.name}</NoFuri>
             {badge && <span className="ml-1.5 inline-block align-middle">{badge}</span>}
           </p>
@@ -132,7 +132,8 @@ export function StoreDetailRow({
             <NoFuri>{store.genre}</NoFuri>
           </span>
         </div>
-        <div className="flex items-center gap-[14px]">
+        {/* 見えにくい方モードでは、右のボタンを下の行に横並びにする(大きい文字の値段とボタンが重ならないように) */}
+        <div className="flex items-center gap-[14px] [html[data-display-mode=lowVision]_&]:flex-wrap">
           {leading}
           {/* 営業時間外の店は写真も少し薄くして、営業中の店を目立たせる */}
           <div className={status === "closed" && !dimmed ? "opacity-70" : undefined}>
@@ -170,7 +171,11 @@ export function StoreDetailRow({
             )}
             {footer}
           </div>
-          {actions && <div className="flex shrink-0 flex-col gap-2">{actions}</div>}
+          {actions && (
+            <div className="flex shrink-0 flex-col gap-2 [html[data-display-mode=lowVision]_&]:basis-full [html[data-display-mode=lowVision]_&]:flex-row [html[data-display-mode=lowVision]_&]:[&>*]:flex-1">
+              {actions}
+            </div>
+          )}
         </div>
       </>
     </Furi>
